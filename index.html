@@ -1507,7 +1507,7 @@ const POWER_DEFS={
  shield:{name:'SHIELD',duration:10,color:'#73d8f1',code:'SH'},boost:{name:'SPEED',duration:8,color:'#ffd75d',code:'SP'},magnet:{name:'MAGNET',duration:10,color:'#d1a0ff',code:'MG'},
  spring:{name:'JUMP',duration:10,color:'#8be896',code:'JB'},feather:{name:'FLOAT',duration:10,color:'#d9f6ff',code:'FL'},triple:{name:'TRIPLE',duration:10,color:'#8ebcff',code:'TJ'},
  star:{name:'STAR',duration:8,color:'#fff19a',code:'ST'},fire:{name:'FIRE',duration:8,color:'#ff985d',code:'FR'},ice:{name:'ICE',duration:8,color:'#86e9ef',code:'IC'},
- slow:{name:'SLOW',duration:10,color:'#bd9aea',code:'SL'},double:{name:'2X',duration:10,color:'#ffc3e5',code:'2X'},rescue:{name:'RESCUE',duration:12,color:'#ffb5aa',code:'RS'},compass:{name:'COMPASS',duration:12,color:'#b0e8c6',code:'CP'},bridge:{name:'GHOST BRIDGE',duration:12,color:'#c6dcff',code:'GB'},electric:{name:'ELECTRIC',duration:10,color:'#7ff3ff',code:'EL'},water:{name:'WATER',duration:10,color:'#5faeff',code:'WA'},air:{name:'AIR',duration:10,color:'#d9ffff',code:'AI'},earth:{name:'EARTH',duration:10,color:'#b5cb79',code:'EA'},strength:{name:'STRENGTH',duration:10,color:'#ff849a',code:'STG'},flipkick:{name:'FLIP KICK',duration:10,color:'#ffc679',code:'FK'},corkscrew:{name:'CORKSCREW',duration:10,color:'#b9a1ff',code:'CS'}
+ slow:{name:'SLOW',duration:10,color:'#bd9aea',code:'SL'},double:{name:'2X',duration:10,color:'#ffc3e5',code:'2X'},rescue:{name:'RESCUE',duration:12,color:'#ffb5aa',code:'RS'},compass:{name:'COMPASS',duration:12,color:'#b0e8c6',code:'CP'},bridge:{name:'GHOST BRIDGE',duration:12,color:'#c6dcff',code:'GB'},electric:{name:'ELECTRIC',duration:10,color:'#7ff3ff',code:'EL'},water:{name:'WATER',duration:10,color:'#5faeff',code:'WA'},air:{name:'AIR',duration:10,color:'#d9ffff',code:'AI'},earth:{name:'EARTH',duration:10,color:'#b5cb79',code:'EA'},strength:{name:'STRENGTH',duration:10,color:'#ff849a',code:'STG'},flipkick:{name:'FLIP KICK',duration:10,color:'#ffc679',code:'FK'},corkscrew:{name:'CORKSCREW',duration:10,color:'#b9a1ff',code:'CS'},sleep:{name:'SLEEP',duration:10,color:'#a9baff',code:'ZZ'}
 };
 function freshPowers(){return Object.fromEntries(Object.keys(POWER_DEFS).map(k=>[k,0]));}
 function maxJumps(a){return a.powers?.triple>0?3:2;}
@@ -1519,7 +1519,17 @@ function auraNear(a,e,r){return Math.hypot(a.x+5-(e.x+e.w/2),a.y+(a.h||20)/2-(e.
 function enemyPowerScale(e){const actors=[P,...sibs];if(actors.some(a=>a.powers?.ice>0&&auraNear(a,e,96)))return 0;return actors.some(a=>a.powers?.slow>0&&auraNear(a,e,96))?0.35:1;}
 function defeatWithPower(e,a,effect=null){if(!e.alive)return;e.alive=false;e.dead=effect?1.5:.5;if(effect)e.auraDefeat={kind:effect,duration:1.5,floor:Math.min(H-4,groundBelow(e.x+e.w/2,e.y+e.h-2)??e.y+e.h)};const points=100*pointMultiplier(a)*(a.powers?.strength>0?2:1);score+=points;levelScore+=points;SFX.boing();puff(e.x+7,e.y+6,a.powers?.electric>0?'#7ff3ff':a.powers?.fire>0?'#ff985d':'#fff19a',10,65);popText(e.x,e.y-8,'+'+points,'#fff19a');}
 function auraRange(a){const p=a.powers||{};return Math.max(p.fire>0?44:0,p.electric>0?64:0,p.water>0?56:0,p.air>0?72:0,p.earth>0?40:0,p.strength>0?32:0,p.flipkick>0?48:0,p.corkscrew>0?52:0);}
-function updatePowerAuras(){for(const a of [P,...sibs]){const range=auraRange(a);if(range)for(const e of lvl.enemies)if(e.alive&&auraNear(a,e,range)){const effect=['corkscrew','flipkick','earth','water','air','electric','strength','fire'].find(k=>a.powers[k]>0&&auraNear(a,e,{corkscrew:52,flipkick:48,earth:40,water:56,air:72,electric:64,strength:32,fire:44}[k]));if(effect==='corkscrew'&&!(a.corkscrewT>0)){a.corkscrewT=1;a.corkscrewFace=e.x>=a.x?1:-1;}if(effect==='flipkick'&&!(a.flipKickT>0)){a.flipKickT=.9;a.flipKickFace=e.x>=a.x?1:-1;}defeatWithPower(e,a,effect);}}}
+let sleepCastSerial=0;
+function updateSleepPowers(){
+ for(const a of [P,...sibs])if(a.powers?.sleep>0){
+  if(!a.sleepCast)a.sleepCast=++sleepCastSerial;
+  for(const e of lvl.enemies)if(e.alive&&auraNear(a,e,88)){
+   const sources=e.sleepSources||(e.sleepSources=new Set());
+   if(!sources.has(a.sleepCast)){sources.add(a.sleepCast);e.sleepT=5;puff(e.x+7,e.y-3,'#a9baff',6,20);}
+  }
+ }
+}
+function updatePowerAuras(){updateSleepPowers();for(const a of [P,...sibs]){const range=auraRange(a);if(range)for(const e of lvl.enemies)if(e.alive&&auraNear(a,e,range)){const effect=['corkscrew','flipkick','earth','water','air','electric','strength','fire'].find(k=>a.powers[k]>0&&auraNear(a,e,{corkscrew:52,flipkick:48,earth:40,water:56,air:72,electric:64,strength:32,fire:44}[k]));if(effect==='corkscrew'&&!(a.corkscrewT>0)){a.corkscrewT=1;a.corkscrewFace=e.x>=a.x?1:-1;}if(effect==='flipkick'&&!(a.flipKickT>0)){a.flipKickT=.9;a.flipKickFace=e.x>=a.x?1:-1;}defeatWithPower(e,a,effect);}}}
 
 
 // Personal one-way surfaces span only actual pits; the room map stays unchanged.
@@ -1648,7 +1658,7 @@ const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function puff(x,y,col,n=8,sp=80){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*sp*2,vy:(Math.random()-.8)*sp*1.5,life:0.6+Math.random()*0.4,col});}
 function popText(x,y,txt,col='#fff'){parts.push({x,y,vx:0,vy:-40,life:1,txt,col});}
 
-const POWER_TEST_NAMES={boost:'Speed Boost',spring:'Jump Boots',feather:'Feather Float',triple:'Triple Jump',double:'Double Points',rescue:'Rescue Balloon',compass:'Item Compass',bridge:'Ghost Bridge',shield:'Shield',magnet:'Magnet',star:'Star',fire:'Fire Aura',ice:'Ice Aura',slow:'Slow Aura',electric:'Electric Aura',water:'Water Aura',air:'Air Aura',earth:'Earth Aura',corkscrew:'Corkscrew Aura',flipkick:'Flip Kick Aura',strength:'Strength Aura'};
+const POWER_TEST_NAMES={boost:'Speed Boost',spring:'Jump Boots',feather:'Feather Float',triple:'Triple Jump',double:'Double Points',rescue:'Rescue Balloon',compass:'Item Compass',bridge:'Ghost Bridge',shield:'Shield',magnet:'Magnet',star:'Star',fire:'Fire Aura',ice:'Ice Aura',slow:'Slow Aura',electric:'Electric Aura',water:'Water Aura',air:'Air Aura',earth:'Earth Aura',sleep:'Sleep',corkscrew:'Corkscrew Aura',flipkick:'Flip Kick Aura',strength:'Strength Aura'};
 function labAndrew(){
  let a=sibs.find(s=>s.d.name==='ANDREW');
  if(!a){const k=SIBS.findIndex(d=>d.name==='ANDREW');a={k,d:SIBS[k],powers:freshPowers(),x:P.x+88,y:148,h:20,face:-1,anim:0,on:false,inv:0,observer:true};sibs.push(a);}
@@ -1669,7 +1679,7 @@ function testPower(kind){
   P.on=false;P.coyote=0;P.ride=null;
   say('GAP TEST! THE BALLOON WILL CATCH YOU.',2.5);
  }
- if(['star','fire','electric','water','air','earth','strength','flipkick','corkscrew','ice','slow'].includes(kind)){
+ if(['star','fire','electric','water','air','earth','strength','flipkick','corkscrew','sleep','ice','slow'].includes(kind)){
   const range=auraRange(P)||44;
   lvl.enemies=[{type:'roach',x:P.x+Math.min(22,range-8),y:P.y+P.h-12,w:14,h:12,vx:-1,vy:0,alive:true,t:0,dead:0}];
  }
@@ -1690,6 +1700,7 @@ function tapPlayerPower(x,y){
 }
 function grantPower(kind,collector=P){
  const def=POWER_DEFS[kind];if(!def)return;
+ if(kind==='sleep')collector.sleepCast=++sleepCastSerial;
  const saved=collector===P&&P.storedPowers[kind]>0;
  (saved?P.storedPowers:(collector.powers||(collector.powers=freshPowers())))[kind]=def.duration;if(collector.d)helperSays(collector,'FOUND '+def.name+'!',1.8);else say(def.name+(saved?' SAVED!':' ON!'),1.8);puff(collector.x+5,collector.y+5,def.color,14,75);
  if(AC)[76,80,83].forEach((note,i)=>tone(mtof(note),.12,'sine',.08,null,AC.currentTime+i*.07));
@@ -1835,6 +1846,7 @@ function updatePlayer(dt){
 function updateEnemies(dt){
   for(const e of lvl.enemies){
     if(!e.alive){e.dead-=dt;continue;}
+    if(e.sleepT>0){e.sleepT=Math.max(0,e.sleepT-dt);if(e.sleepT>0)continue;}
     if(Math.abs(e.x-P.x)>W)continue;
     const enemyDt=dt*enemyPowerScale(e);
     e.t+=enemyDt;
@@ -1868,7 +1880,7 @@ function hurtSibling(s){
 }
 function siblingCritters(s,prevB){
   const body=s.d.ace?{x:s.x-6,y:s.y-6,w:22,h:(s.h||20)+6}:{x:s.x,y:s.y,w:10,h:s.h||20}; // ace siblings' zap reaches a little further
-  for(const e of lvl.enemies){if(!e.alive||!overlap(body,e))continue;
+  for(const e of lvl.enemies){if(!e.alive||e.sleepT>0||!overlap(body,e))continue;
     if(s.powers?.star>0){defeatWithPower(e,s);continue;}
     if(s.d.ace&&!(s.vy>40&&prevB<=e.y+10)){ // ace siblings zap critters on contact
       e.alive=false;e.dead=0.5;SFX.boing();score+=100*pointMultiplier(s);levelScore+=100*pointMultiplier(s);puff(e.x+7,e.y+6,"#ff1744",12,120);popText(e.x,e.y-4,"ZAP! +100","#ff8a80");continue;}
@@ -2017,7 +2029,7 @@ function updateSibs(dt){
     if(rush&&!s.rushing){say(s.d.name+": "+(ownRoom?"MY ROOM, MY CHORES!":wholeHouse?"WHOLE HOUSE CLEANUP CREW!":"TURBO MODE! I'LL GRAB SOME!"),2);}
     s.rushing=rush;
     let tx,moving;
-    const prey=s.d.ace&&!fullTime&&!s.d.fly?lvl.enemies.find(e=>e.alive&&Math.abs(e.x-P.x)<280&&Math.abs(e.x-s.x)<320&&Math.abs(e.y-s.y)<90):null;
+    const prey=s.d.ace&&!fullTime&&!s.d.fly?lvl.enemies.find(e=>e.alive&&!(e.sleepT>0)&&Math.abs(e.x-P.x)<280&&Math.abs(e.x-s.x)<320&&Math.abs(e.y-s.y)<90):null;
     if(prey&&!resting){tx=prey.x;moving=true;}                                                         // both siblings hunt nearby bad guys
     else if(rush){chooseSiblingTarget(s,dt);tx=s.target?s.target.x:P.x;moving=!resting;}
     else{s.target=null;tx=P.x-s.d.follow*P.face;moving=!resting&&Math.abs(tx-s.x)>6;if(!moving)s.face=P.face;}
@@ -2800,6 +2812,11 @@ function drawAuraDefeat(e,t){
  g.restore();
 }
 function drawEnemy(e,t){
+  if(e.alive&&e.sleepT>0){
+    outlined(e.x,e.y,(ox,oy)=>drawEnemyRaw(e,t,ox,oy),1,1);
+    text('Z',e.x+10,e.y-10-Math.sin(t*2)*2,8,'#a9baff','center',false);
+    text('z',e.x+20,e.y-17-Math.sin(t*2+.7)*2,6,'#dce3ff','center',false);return;
+  }
   if(!e.alive&&e.auraDefeat){drawAuraDefeat(e,t);return;}
   if(!e.alive){if(e.dead>0){g.globalAlpha=e.dead*2;R(Math.round(e.x),Math.round(e.y)+8,14,4,"#999");g.globalAlpha=1;}return;}
   const gy=groundBelow(e.x+7,e.y+e.h-2);if(gy!==null)shadow(e.x+7,gy,7,((e.type==='bee'||e.type==='bat'||e.type==='bubble'||e.type==='zap'||e.type==='invader'))?0.18:0.3);
@@ -2808,7 +2825,7 @@ function drawEnemy(e,t){
 }
 function drawEnemyRaw(e,t,x,y){
   const f=e.vx>0;
-  const eye=(ex,ey)=>{R(x+ex,y+ey,3,3,"#fff");R(x+ex+(f?2:0),y+ey+1,1,2,"#000");};
+  const eye=(ex,ey)=>{if(e.sleepT>0){R(x+ex,y+ey+1,3,1,'#26324d');return;}R(x+ex,y+ey,3,3,"#fff");R(x+ex+(f?2:0),y+ey+1,1,2,"#000");};
   const bob=Math.floor(t*8)%2;
   switch(e.type){
     case'slime':R(x,y+5+bob,14,7-bob,"#64dd17");R(x+2,y+2+bob,10,5,"#76ff03");R(x+4,y+1+bob,6,2,"#b2ff59");R(x+1,y+11,12,1,"#33691e");eye(3,5+bob);eye(8,5+bob);R(x+6,y+9,3,1,"#1b5e20");break;
@@ -3304,7 +3321,8 @@ function drawTiles(th,t){
 
 function drawPowerIcon(kind,x,y){
  const color=POWER_DEFS[kind].color;
- if(kind==='corkscrew'){for(let n=0;n<13;n++){const a=n*.65,px=x+8+Math.cos(a)*(6-n*.2),py=y+2+n;R(px,py,3,2,n%2?color:'#eee6ff');}R(x+1,y+11,4,2,color);R(x+3,y+13,2,2,color);}
+ if(kind==='sleep'){R(x+2,y+2,10,12,color);R(x+5,y+1,6,2,color);R(x+6,y+2,8,10,'#1a203b');R(x+10,y+10,4,1,'#fff2b0');R(x+12,y+12,2,1,'#fff2b0');R(x+10,y+14,4,1,'#fff2b0');}
+ else if(kind==='corkscrew'){for(let n=0;n<13;n++){const a=n*.65,px=x+8+Math.cos(a)*(6-n*.2),py=y+2+n;R(px,py,3,2,n%2?color:'#eee6ff');}R(x+1,y+11,4,2,color);R(x+3,y+13,2,2,color);}
  else if(kind==='flipkick'){R(x+2,y+2,3,2,color);R(x+1,y+4,2,5,color);R(x+3,y+9,4,2,color);R(x+6,y+4,4,3,'#fff0c5');R(x+8,y+7,3,6,color);R(x+10,y+11,5,3,'#fff');R(x+11,y+1,3,2,color);}
  else if(kind==='water'){R(x+6,y+1,4,3,color);R(x+4,y+4,8,3,color);R(x+2,y+7,12,6,color);R(x+4,y+13,8,2,color);R(x+4,y+8,2,4,'#d7f5ff');}
  else if(kind==='air'){for(let n=0;n<3;n++){R(x+1,y+3+n*4,11-n*2,2,color);R(x+11-n*2,y+2+n*4,3,4,color);}R(x+3,y+14,6,1,'#8bcbd6');}
@@ -3348,6 +3366,7 @@ function drawPowerEffects(t,actor=P){
  for(const key of ['water','air','earth','strength','flipkick','corkscrew'])if(powers[key]>0){const c=POWER_DEFS[key].color;
   for(let n=0;n<5;n++){const a=t*(key==='air'?4:2)+n*Math.PI*2/5,x=cx+Math.cos(a)*25,y=cy+Math.sin(a)*20;
    if(key==='water'){R(x,y,3,5,c);R(x+1,y-2,1,2,c);}else if(key==='air'){R(x-4,y,8,1,c);R(x+2,y-2,3,1,c);}else if(key==='earth'){R(x-2,y-2,5,4,c);R(x,y+2,3,1,'#927552');}else{R(x-3,y,7,2,c);R(x,y-3,2,7,c);}}}
+ if(powers.sleep>0){text('Zz',cx+19,cy-16,6,'#a9baff','center',false);}
  if(powers.compass>0){const target=nearestChore(actor);if(target){const dx=target.x-actor.x,dy=target.y-actor.y,vertical=Math.abs(dy)>Math.abs(dx);text(vertical?(dy<0?'^':'v'):(dx<0?'<':'>'),cx+(vertical?0:Math.sign(dx)*24),cy+(vertical?Math.sign(dy)*24:-4),8,POWER_DEFS.compass.color,'center');}}
 
 }

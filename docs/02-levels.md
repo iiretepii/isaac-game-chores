@@ -140,7 +140,7 @@ Collect 11 newspapers and 11 magazines left from earlier reading and put them in
 
 ## Power-Up Testing Room
 
-Open **Power-Up Lab (B)** on the title screen or choose it in Level Select. Pick any of the 21 powers from the selector; **Test Again** resets the practice area and refreshes it, and **Exit Lab** returns to the title. Combat auras, Star, Ice and Slow spawn a practice roach. Other powers can be tried on the room’s chores, shelves and gaps. The timer is unlimited, helpers stay outside the lab, and collecting all six toys and touching the chest completes the optional lab session. Your normal power ON/OFF controls still work. The 45-room adventure and optional Training Room keep their existing order.
+Open **Power-Up Lab (B)** on the title screen or choose it in Level Select. Pick any of the 22 powers from the selector; **Test Again** resets the practice area and refreshes it, and **Exit Lab** returns to the title. Combat auras, Star, Ice and Slow spawn a practice roach. Other powers can be tried on the room’s chores, shelves and gaps. The timer is unlimited, helpers stay outside the lab, and collecting all six toys and touching the chest completes the optional lab session. Your normal power ON/OFF controls still work. The 45-room adventure and optional Training Room keep their existing order.
 
 The lab now opens its dedicated **Choose a Power-Up to Test** screen immediately after the about-to-start screen; testing begins only after a selection. Andrew built the lab and watches from beside the practice area. He does not attack the test critter or interrupt experiments with rescues.
 
@@ -149,3 +149,5 @@ Choosing **Rescue Balloon** in the Power-Up Lab opens a gap directly under the p
 The toy chest accepts delivery on contact with its visible lid or body once all items are collected. This also works in the Power-Up Lab: delivering all six toys completes the session and lets you return to the title. Test Again still resets experiments while playing.
 
 **Corkscrew Aura** lasts 10 seconds. Its collector performs a twisting corkscrew trick and defeats critters within 52 pixels through clear paths, with a spinning knockback and purple spiral trail. It works for the player and helpers, rotates through room bonuses, supports saved ON/OFF timers and can be selected in the Power-Up Lab. The trick animation does not alter movement physics.
+
+**Sleep** lasts 10 seconds and puts nearby critters (within 88 pixels through a clear path) to sleep for **5 seconds**. Sleep itself never defeats them or awards points. Sleeping critters stop moving and cannot hurt anyone; helpers leave them alone. They show closed eyes and floating Zzz, then wake up. Each critter is affected once per Sleep pickup, so standing nearby does not keep resetting its nap. Sleep is selectable in the lab with a practice critter, works for all collectors and supports saved ON/OFF timers.

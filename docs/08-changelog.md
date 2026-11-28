@@ -556,3 +556,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Corkscrew Aura
 
 - Added a 10-second Corkscrew Aura with twisting collector animation, spiral trails and spinning critter defeat. Included normal pickup placement, helper ownership, timer toggles, icon and lab practice critter.
+
+## 2026-11-28 — Sleep power-up
+
+- Added a non-defeating Sleep power: nearby critters nap for five seconds, show Zzz and wake afterward. Nap timers do not refresh continuously, sleepers cannot hurt characters and helpers do not zap them. Added icon, normal placement, timer toggles and lab critter.
