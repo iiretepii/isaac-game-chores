@@ -156,4 +156,4 @@ The toy chest accepts delivery on contact with its visible lid or body once all 
 
 ## Bad Pickup Testing Lab
 
-Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. After the intro, choose any of the six bad effects and a tester: you, Isaac, Annie, Daniel, Colin or Andrew. The effect applies only to that tester. **Test Again** resets and repeats it; **Exit Lab** returns to the title. Andrew watches unless he is the tester. The timer is unlimited, and blackout keeps the test controls, movement, Pause and Mute visible. No random pickups or enemies interrupt the test. Existing rooms keep their order.
+Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. After the intro, choose any of the 23 bad effects and a tester: you, Isaac, Annie, Daniel, Colin or Andrew. The effect applies only to that tester. **Test Again** resets and repeats it; **Exit Lab** returns to the title. Andrew watches unless he is the tester. The timer is unlimited, and blackout keeps the test controls, movement, Pause and Mute visible. No random pickups or enemies interrupt the test. Existing rooms keep their order.

@@ -395,4 +395,33 @@ Bad-effect timers pause with the game and clear on room restart. Training and th
 
 ## Bad Pickup Testing Lab
 
-Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. After the intro, choose any of the six bad effects and a tester: you, Isaac, Annie, Daniel, Colin or Andrew. The effect applies only to that tester. **Test Again** resets and repeats it; **Exit Lab** returns to the title. Andrew watches unless he is the tester. The timer is unlimited, and blackout keeps the test controls, movement, Pause and Mute visible. No random pickups or enemies interrupt the test. Existing rooms keep their order.
+Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. After the intro, choose any of the 23 bad effects and a tester: you, Isaac, Annie, Daniel, Colin or Andrew. The effect applies only to that tester. **Test Again** resets and repeats it; **Exit Lab** returns to the title. Andrew watches unless he is the tester. The timer is unlimited, and blackout keeps the test controls, movement, Pause and Mute visible. No random pickups or enemies interrupt the test. Existing rooms keep their order.
+
+### 15 more bad pickups
+
+These bring the total to **23 bad pickups**. Each penalty belongs only to its collector. All are selectable for any tester in the Bad Pickup Lab. Jump, crouch and gravity effects apply to grounded characters; Andrew keeps normal flight except where specifically noted.
+
+| Pickup | Effect | Seconds |
+|---|---|---|
+| Ice Feet | Slippery braking; helpers respond more slowly to turns. | 6 |
+| Heavy Gravity | Falls faster; flying Andrew is pulled lower. | 6 |
+| Weak Jump | Much weaker jumps. | 6 |
+| Single Jump | Only one jump before landing. | 6 |
+| Forced Duck | Stays crouched while grounded. | 5 |
+| Runaway | Runs or flies forward uncontrollably at 1.8× speed. | 5 |
+| Blindfold | Almost-black player screen; affected helpers stop because they cannot see. | 5 |
+| Fog | Foggy player view; affected helpers move at 60% speed. | 5 |
+| Shaky | Affected character visibly jitters. | 5 |
+| Butterfingers | Cannot collect chore items. | 5 |
+| Aura Jam | Offensive aura attacks and Sleep stop working temporarily. | 5 |
+| Tired | Movement and flight slow to 60%. | 6 |
+| Anchor | Cannot move horizontally; jumping is still possible. | 4 |
+| Gust | Wind pushes movement to the right. | 5 |
+| Floaty | Low gravity makes grounded characters fall slowly. | 5 |
+
+| Two additional bad pickups | Effect | Seconds |
+|---|---|---|
+| Power Drain | Active good-power timers run twice as fast. Disabled powers keep their saved time. | 5 |
+| Critter Lure | Nearby awake critters move toward the collector through clear paths. | 6 |
+
+There are now **23 good power-up types and 23 bad pickup types**. Normal rooms still contain equal numbers of good and bad pickups. In the bad lab, Power Drain grants the tester Speed Boost so its faster timer is visible, and Critter Lure spawns a practice critter.

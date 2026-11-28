@@ -576,3 +576,11 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Bad Pickup Testing Lab
 
 - Added a separate optional lab with all six bad effects, a player/helper tester selector, repeat/reset and exit controls. Andrew observes unless selected to test. Added title button / V and Level Select access.
+
+## 2026-11-28 — Fifteen more bad pickups
+
+- Added Ice Feet, Heavy Gravity, Weak Jump, Single Jump, Forced Duck, Runaway, Blindfold, Fog, Shaky, Butterfingers, Aura Jam, Tired, Anchor, Gust and Floaty. All are personal effects with automatic expiry, room reset and Bad Pickup Lab support. Normal rooms still have equal good/bad counts.
+
+## 2026-11-28 — Twenty-three bad pickup types
+
+- Added Power Drain and Critter Lure, bringing bad types to 23 to match the 23 good power-up types. Included illustrative lab setups and retained equal per-room good/bad counts.
