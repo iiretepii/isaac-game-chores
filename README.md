@@ -63,7 +63,7 @@ The bar at the top of the screen shows the parents' car driving toward the house
 
 ### Power-ups
 
-Each 2D room has five optional bonus pickups: shield, speed and magnet plus two rotating powers from the seventeen extra types. Whole House also has three extra Ghost Bridge pickups spread through the room. You, Isaac, Annie, Daniel, Colin or Andrew can collect the unframed icons to power themselves up:
+Each 2D room has five optional bonus pickups: shield, speed and magnet plus two rotating powers from the eighteen extra types. Whole House also has three extra Ghost Bridge pickups spread through the room. You, Isaac, Annie, Daniel, Colin or Andrew can collect the unframed icons to power themselves up:
 
 | Power-up | Effect | Lasts |
 |---|---|---|
@@ -81,6 +81,7 @@ Each 2D room has five optional bonus pickups: shield, speed and magnet plus two 
 | Earth Aura | Defeats nearby critters and blocks critter/LEGO hits | 10 seconds |
 | Strength Aura | Defeats close critters for twice the normal critter points | 10 seconds |
 | Flip Kick Aura | Backflip, then kick nearby critters away | 10 seconds |
+| Corkscrew Aura | Perform a twisting corkscrew trick that defeats nearby critters | 10 seconds |
 | Ice Aura | Freezes nearby critters with a clear path | 8 seconds |
 | Slow Aura | Slows nearby critters with a clear path | 10 seconds |
 | Double Points | Doubles the collector’s chore and critter points | 10 seconds |
@@ -357,7 +358,7 @@ Strength Aura delivers a big cartoon fist punch that knocks nearby critters back
 
 ## Power-Up Testing Room
 
-Open **Power-Up Lab (B)** on the title screen or choose it in Level Select. Pick any of the 20 powers from the selector; **Test Again** resets the practice area and refreshes it, and **Exit Lab** returns to the title. Combat auras, Star, Ice and Slow spawn a practice roach. Other powers can be tried on the room’s chores, shelves and gaps. The timer is unlimited, helpers stay outside the lab, and collecting all six toys and touching the chest completes the optional lab session. Your normal power ON/OFF controls still work. The 45-room adventure and optional Training Room keep their existing order.
+Open **Power-Up Lab (B)** on the title screen or choose it in Level Select. Pick any of the 21 powers from the selector; **Test Again** resets the practice area and refreshes it, and **Exit Lab** returns to the title. Combat auras, Star, Ice and Slow spawn a practice roach. Other powers can be tried on the room’s chores, shelves and gaps. The timer is unlimited, helpers stay outside the lab, and collecting all six toys and touching the chest completes the optional lab session. Your normal power ON/OFF controls still work. The 45-room adventure and optional Training Room keep their existing order.
 
 The lab now opens its dedicated **Choose a Power-Up to Test** screen immediately after the about-to-start screen; testing begins only after a selection. Andrew built the lab and watches from beside the practice area. He does not attack the test critter or interrupt experiments with rescues.
 
@@ -368,3 +369,5 @@ Fire Aura now visibly burns defeated critters up in flickering orange/yellow fla
 The toy chest accepts delivery on contact with its visible lid or body once all items are collected. This also works in the Power-Up Lab: delivering all six toys completes the session and lets you return to the title. Test Again still resets experiments while playing.
 
 **Flip Kick Aura** lasts 10 seconds. Its collector visibly backflips, then kicks a nearby critter away with an impact burst and stars (48-pixel clear-path range). The animation leaves movement physics unchanged. It rotates through normal room bonuses, works for all helpers, supports saved ON/OFF timers, and is selectable in the Power-Up Lab with a practice critter.
+
+**Corkscrew Aura** lasts 10 seconds. Its collector performs a twisting corkscrew trick and defeats critters within 52 pixels through clear paths, with a spinning knockback and purple spiral trail. It works for the player and helpers, rotates through room bonuses, supports saved ON/OFF timers and can be selected in the Power-Up Lab. The trick animation does not alter movement physics.

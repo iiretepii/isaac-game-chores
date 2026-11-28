@@ -552,3 +552,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Flip Kick Aura
 
 - Added a 10-second Flip Kick Aura with collector backflip/kick animation and critter knockback/stars. Added room placement, icon/effects, timer toggles, helper support and lab practice.
+
+## 2026-11-28 — Corkscrew Aura
+
+- Added a 10-second Corkscrew Aura with twisting collector animation, spiral trails and spinning critter defeat. Included normal pickup placement, helper ownership, timer toggles, icon and lab practice critter.
