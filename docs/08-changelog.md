@@ -548,3 +548,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-27 — Toy chest delivery fix
 
 - Removed the lab-only delivery block so its chest accepts all six toys. Included the toy chest’s visible raised lid in delivery contact, with a small touch margin. Normal item-count requirements remain.
+
+## 2026-11-28 — Flip Kick Aura
+
+- Added a 10-second Flip Kick Aura with collector backflip/kick animation and critter knockback/stars. Added room placement, icon/effects, timer toggles, helper support and lab practice.
