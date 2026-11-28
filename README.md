@@ -380,7 +380,7 @@ The toy chest accepts delivery on contact with its visible lid or body once all 
 
 ### Bad pickups
 
-Normal chore rooms now have up to three bad pickups, separate from chores and power-ups. They have a red warning mark. Whoever touches one gets its penalty; helpers never pass theirs to the player.
+Normal chore rooms now have the same number of bad pickups as good power-up pickups, separate from chores and power-ups. They have a red warning mark. Whoever touches one gets its penalty; helpers never pass theirs to the player.
 
 | Bad pickup | Effect | Time |
 |---|---|---|

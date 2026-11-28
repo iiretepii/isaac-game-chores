@@ -568,3 +568,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Personal bad pickups
 
 - Added Blackout (3s), Glue (5s), Slow Feet (6s), Reverse (5s), No Jump (5s), and Bounce (5s). The player or any helper can collect them, with effects only on their owner. Blackout keeps touch controls visible. Deterministic safe placements in normal rooms; none in Training or the lab.
+
+## 2026-11-28 — Equal good and bad pickup counts
+
+- Balanced each ordinary room with an equal number of good power-ups and bad pickups. Training and the lab remain free of bad pickups.

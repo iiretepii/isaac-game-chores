@@ -1629,10 +1629,13 @@ function badOn(a,kind){return (a.bad?.[kind]||0)>0;}
 function makeBadPickups(level){
  if(level.L.training)return [];
  const out=[],kinds=Object.keys(BAD_DEFS),used=[];
- for(let i=0;i<3;i++){
-  const desired=Math.round(level.cols*[.28,.54,.82][i]),options=[];
+ const count=level.powerups.length;
+ for(let i=0;i<count;i++){
+  const desired=Math.round(level.cols*(i+1)/(count+1)),options=[];
   for(let c=12;c<level.cols-14;c++){const h=level.ground[c],r=ROWS-h;
    if(h&&level.ground[c-1]===h&&level.ground[c+1]===h&&level.map[r-1][c]==='.'&&level.map[r-2][c]==='.'&&used.every(q=>Math.abs(q-c)>4)&&level.powerups.every(p=>Math.abs(p.x-c*T)>24)&&!level.items.some(it=>Math.abs(it.x-c*T)<20&&Math.abs(it.y-(r*T-18))<20))options.push({c,y:r*T-18});}
+    if(!options.length)for(let c=6;c<level.cols-8;c++){const h=level.ground[c],r=ROWS-h;
+   if(h&&level.map[r-1][c]==='.'&&level.map[r-2][c]==='.'&&used.every(q=>Math.abs(q-c)>=2)&&level.powerups.every(p=>Math.abs(p.x-c*T)>=16))options.push({c,y:r*T-18});}
   options.sort((a,b)=>Math.abs(a.c-desired)-Math.abs(b.c-desired));const spot=options[0];if(!spot)continue;
   used.push(spot.c);out.push({kind:kinds[(level.idx*3+i)%kinds.length],x:spot.c*T,y:spot.y,w:16,h:16,got:false});
  }
