@@ -392,3 +392,7 @@ Normal chore rooms now have the same number of bad pickups as good power-up pick
 | Bounce | Makes the collector hop uncontrollably; flying Andrew bobs up and down. | 5 seconds |
 
 Bad-effect timers pause with the game and clear on room restart. Training and the Power-Up Lab have no bad pickups.
+
+## Bad Pickup Testing Lab
+
+Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. After the intro, choose any of the six bad effects and a tester: you, Isaac, Annie, Daniel, Colin or Andrew. The effect applies only to that tester. **Test Again** resets and repeats it; **Exit Lab** returns to the title. Andrew watches unless he is the tester. The timer is unlimited, and blackout keeps the test controls, movement, Pause and Mute visible. No random pickups or enemies interrupt the test. Existing rooms keep their order.

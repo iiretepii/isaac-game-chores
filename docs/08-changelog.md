@@ -572,3 +572,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Equal good and bad pickup counts
 
 - Balanced each ordinary room with an equal number of good power-ups and bad pickups. Training and the lab remain free of bad pickups.
+
+## 2026-11-28 — Bad Pickup Testing Lab
+
+- Added a separate optional lab with all six bad effects, a player/helper tester selector, repeat/reset and exit controls. Andrew observes unless selected to test. Added title button / V and Level Select access.

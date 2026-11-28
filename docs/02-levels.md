@@ -153,3 +153,7 @@ The toy chest accepts delivery on contact with its visible lid or body once all 
 **Sleep** lasts 10 seconds and puts nearby critters (within 88 pixels through a clear path) to sleep for **5 seconds**. Sleep itself never defeats them or awards points. Sleeping critters stop moving and cannot hurt anyone; helpers leave them alone. They show closed eyes and floating Zzz, then wake up. Each critter is affected once per Sleep pickup, so standing nearby does not keep resetting its nap. Sleep is selectable in the lab with a practice critter, works for all collectors and supports saved ON/OFF timers.
 
 **1080 Spin Aura** lasts 10 seconds. Its collector performs three full rotations (1080 degrees) over a 1.2-second trick, with mint-green trails, and defeats nearby critters within 56 pixels through clear paths. It works for all collectors, rotates through room bonuses, supports saved ON/OFF timers, and has a lab practice critter. The trick leaves collision physics unchanged.
+
+## Bad Pickup Testing Lab
+
+Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. After the intro, choose any of the six bad effects and a tester: you, Isaac, Annie, Daniel, Colin or Andrew. The effect applies only to that tester. **Test Again** resets and repeats it; **Exit Lab** returns to the title. Andrew watches unless he is the tester. The timer is unlimited, and blackout keeps the test controls, movement, Pause and Mute visible. No random pickups or enemies interrupt the test. Existing rooms keep their order.

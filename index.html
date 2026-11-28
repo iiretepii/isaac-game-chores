@@ -21,6 +21,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box
 #power-lab{position:fixed;left:12px;top:max(60px,env(safe-area-inset-top));z-index:11;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 24px)}
 #power-lab.choosing{left:50%;top:45%;transform:translate(-50%,-50%);justify-content:center;width:max-content;max-width:calc(100vw - 24px)}
 #power-lab.choosing #test-again{display:none}
+#test-target{display:none}
+#power-lab.bad-lab #test-target{display:block}
 #power-lab select,#power-lab button{min-height:44px;max-width:210px;padding:8px;border:2px solid #9ee9f0;border-radius:8px;background:#172d48;color:#fff;font:14px sans-serif;touch-action:manipulation}
 #play-tools button{min-width:76px;min-height:44px;padding:8px;border:2px solid #fff;border-radius:10px;background:#21163f;color:#fff;font:10px "Press Start 2P",monospace;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #play-tools button:focus-visible{outline:3px solid #ffeb3b;outline-offset:3px}
@@ -40,6 +42,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box
 </div>
 <div id="power-lab" hidden aria-label="Power-up testing controls">
  <select id="test-power" aria-label="Choose a power-up to test"></select>
+ <select id="test-target" aria-label="Who should test the bad pickup"><option value="player">You</option><option value="1">Isaac</option><option value="0">Annie</option><option value="2">Daniel</option><option value="3">Colin</option><option value="4">Andrew</option></select>
  <button id="test-again" type="button">Test Again</button>
  <button id="exit-lab" type="button">Exit Lab</button>
 </div>
@@ -63,6 +66,7 @@ addEventListener('keydown',e=>{
   if(k){if(k==='jump'&&!keys.jump)jumpPressed=true;keys[k]=true;e.preventDefault();}
   if(e.code==='Enter'||e.code==='Space')anyPress=true;
   if(e.code==='KeyM')toggleMute();
+  if(state==='title'&&!soundGate&&e.code==='KeyV'){playFromSelect(BAD_LAB_IDX);return;}
   if(state==='title'&&!soundGate&&e.code==='KeyB'){playFromSelect(POWER_LAB_IDX);return;}
   if(state==='title'&&!soundGate&&e.code==='KeyT'){playFromSelect(TRAINING_IDX);return;}
   if(state==='title'&&!soundGate&&e.code==='KeyL'){openSelect();return;}
@@ -86,13 +90,14 @@ document.querySelectorAll('#touch button').forEach(b=>{
   b.addEventListener('click',e=>{e.preventDefault();b.blur();});
 });
 const blackoutScreen=document.getElementById('blackout-screen');
-const labTools=document.getElementById('power-lab'),powerSelect=document.getElementById('test-power');
+const labTools=document.getElementById('power-lab'),powerSelect=document.getElementById('test-power'),testTarget=document.getElementById('test-target');
 const playTools=document.getElementById('play-tools'),pauseButton=document.getElementById('pause-game'),muteButton=document.getElementById('mute-game');
 function syncPlayTools(){
  blackoutScreen.hidden=!(P.bad?.dark>0&&['play','pause'].includes(state));
  playTools.hidden=!['play','pause'].includes(state);
  labTools.hidden=!(lvl?.L.testLab&&['play','labchoose'].includes(state));
  labTools.classList?.toggle('choosing',state==='labchoose');
+ labTools.classList?.toggle('bad-lab',!!lvl?.L.badLab);
  pauseButton.textContent=state==='pause'?'RESUME':'PAUSE';
  pauseButton.setAttribute?.('aria-label',state==='pause'?'Resume game':'Pause game');pauseButton.setAttribute?.('aria-pressed',String(state==='pause'));
  muteButton.textContent=muted?'UNMUTE':'MUTE';muteButton.setAttribute?.('aria-label',muted?'Unmute sound':'Mute sound');muteButton.setAttribute?.('aria-pressed',String(muted));
@@ -107,14 +112,17 @@ for(const [button,action] of [[pauseButton,()=>togglePause()],[muteButton,()=>{i
  button.addEventListener('dblclick',e=>e.preventDefault());
 }
 labTools.addEventListener('pointerdown',e=>e.stopPropagation());
-powerSelect.addEventListener('change',()=>testPower(powerSelect.value));
-document.getElementById('test-again').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();testPower(powerSelect.value);});
+function chooseLabTest(){return lvl?.L.badLab?testBadPower(powerSelect.value,testTarget.value):testPower(powerSelect.value);}
+powerSelect.addEventListener('change',chooseLabTest);
+testTarget.addEventListener('change',chooseLabTest);
+document.getElementById('test-again').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();chooseLabTest();});
 document.getElementById('exit-lab').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();state='title';stateT=0;stopMusic();syncPlayTools();});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;jumpPressed=false;});
 
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#touch, #play-tools, #power-lab'))return;initAudio();
   const r=cv.getBoundingClientRect(),cx=(e.clientX-r.left)*W/r.width,cy=(e.clientY-r.top)*H/r.height;
   if(tapPlayerPower(cx,cy)){e.preventDefault();return;}
+  if(state==='title'&&!soundGate&&inBox(cx,cy,BAD_LAB_BTN)){playFromSelect(BAD_LAB_IDX);return;}
   if(state==='title'&&!soundGate&&inBox(cx,cy,POWER_LAB_BTN)){playFromSelect(POWER_LAB_IDX);return;}
   if(state==='title'&&!soundGate&&inBox(cx,cy,TRAINING_BTN)){playFromSelect(TRAINING_IDX);return;}
   if(state==='title'&&!soundGate&&inBox(cx,cy,SELECT_BTN)){openSelect();return;}
@@ -1351,6 +1359,8 @@ LEVELS.push({name:'TRAINING ROOM',training:true,chore:'Collect 6 toys and put th
 const TRAINING_IDX=LEVELS.length-1;
 LEVELS.push({...LEVELS[TRAINING_IDX],name:'POWER-UP TESTING ROOM',testLab:true,chore:'Choose a power-up and test its powers',text:'ANDREW: I made this lab! Choose a power after this screen. I will watch your tests. Combat powers get a practice critter!'});
 const POWER_LAB_IDX=LEVELS.length-1;
+LEVELS.push({...LEVELS[POWER_LAB_IDX],name:'BAD PICKUP TESTING LAB',badLab:true,chore:'Choose a bad pickup and who should test it',text:'ANDREW: I made a bad-pickup lab too! Pick an effect and a tester. I will watch unless you choose me!'});
+const BAD_LAB_IDX=LEVELS.length-1;
 
 const THEMES={
  balcony:{sky:"#b7dcf2",wall2:"#91bad8",ground:"#a87953",top:"#e8bd87",plat:"#8f714f",ptop:"#f0d4aa"},
@@ -1671,7 +1681,7 @@ function startLevel(i){
   P.x=2*T;P.y=(ROWS-lvl.ground[2])*T-P.h;P.vx=P.vy=0;P.inv=0;P.ride=null;P.carry=0;P.face=1;
   lastSafe={x:P.x,y:P.y};
   state='intro';stateT=0;stopMusic();
-  if(lvl.L.testLab){powerSelect.innerHTML='<option value="">Choose a power-up...</option>'+Object.keys(POWER_DEFS).map(k=>'<option value="'+k+'">'+POWER_TEST_NAMES[k]+'</option>').join('');powerSelect.value='';lvl.powerups=[];}
+  if(lvl.L.testLab){const defs=lvl.L.badLab?BAD_DEFS:POWER_DEFS;powerSelect.innerHTML='<option value="">Choose '+(lvl.L.badLab?'a bad pickup':'a power-up')+'...</option>'+Object.keys(defs).map(k=>'<option value="'+k+'">'+(lvl.L.badLab?defs[k].name:POWER_TEST_NAMES[k])+'</option>').join('');powerSelect.value='';testTarget.value='player';lvl.powerups=[];}
   say(SIBS.find(d=>d.name==='COLIN').line,2.5);
 }
 // Speech: helpers take turns, so only one helper bubble shows at a time. New lines wait in a short queue (the oldest
@@ -1706,8 +1716,30 @@ function labAndrew(){
  if(!a){const k=SIBS.findIndex(d=>d.name==='ANDREW');a={k,d:SIBS[k],powers:freshPowers(),x:P.x+88,y:148,h:20,face:-1,anim:0,on:false,inv:0,observer:true};sibs.push(a);}
  a.x=Math.max(12,Math.min(lvl.cols*T-20,P.x+88));a.y=Math.max(28,Math.min(H-70,P.y-34));a.face=-1;return a;
 }
+function testBadPower(kind,target='player'){
+ if(!lvl?.L.badLab||!BAD_DEFS[kind]||(target!=='player'&&!SIBS[Number(target)]))return false;
+ lvl=buildTrainingLevel(BAD_LAB_IDX);lvl.powerups=[];lvl.badPickups=[];lvl.enemies=[];sibs=[];parts=[];
+ P.bad=freshBad();P.powers=freshPowers();P.storedPowers=freshPowers();P.rescueCarry=null;P.rescueThanks=0;P.flipKickT=P.corkscrewT=P.spin1080T=0;P.carry=0;
+ P.h=14;P.x=10*T;P.y=(ROWS-lvl.ground[10])*T-14;P.vx=P.vy=0;P.on=true;P.ride=null;P.buf=0;P.coyote=0;P.jumps=0;P.inv=0;P.duck=false;
+ lastSafe={x:P.x,y:P.y};cam=0;timeLeft=lvl.L.time;score=levelScore=0;
+ for(const k in keys)keys[k]=false;jumpPressed=false;anyPress=false;
+ let actor=P;
+ if(target!=='player'){const k=Number(target);actor={k,d:SIBS[k],bad:freshBad(),powers:freshPowers(),x:P.x+64,y:P.y-6,h:20,vy:0,on:true,ride:null,face:1,anim:0,target:null,observer:false,testSubject:true};sibs.push(actor);}
+ if(target!=='4')labAndrew();
+ lvl.badPickups=[{kind,x:actor.x,y:actor.y,w:16,h:16,got:false}];collectBadPickups();
+ powerSelect.value=kind;testTarget.value=target;state='play';stateT=0;syncPlayTools();startMusic(lvl.L.music);return true;
+}
+function updateBadLab(dt){
+ for(const actor of sibs){
+  if(actor.observer){labAndrew();continue;}
+  if(badOn(actor,'glue')||badOn(actor,'dark')){actor.vy=0;continue;}
+  if(actor.x>=24*T)actor.testDir=-1;if(actor.x<=12*T)actor.testDir=1;
+  let dir=actor.testDir||1;if(badOn(actor,'reverse'))dir=-dir;
+  moveSibling(actor,dt,actor.x+dir*80,true);
+ }
+}
 function testPower(kind){
- if(!lvl?.L.testLab||!POWER_DEFS[kind])return false;
+ if(!lvl?.L.testLab||lvl.L.badLab||!POWER_DEFS[kind])return false;
  lvl=buildTrainingLevel(POWER_LAB_IDX);lvl.powerups=[];sibs=[];parts=[];
  P.bad=freshBad();P.powers=freshPowers();P.storedPowers=freshPowers();P.flipKickT=0;P.corkscrewT=0;P.spin1080T=0;P.rescueCarry=null;P.rescueThanks=0;P.carry=0;
  P.h=14;P.duck=false;P.x=10*T;P.y=(ROWS-lvl.ground[10])*T-P.h;P.vx=P.vy=0;P.on=true;P.ride=null;P.jumps=0;P.inv=0;P.buf=0;
@@ -2053,7 +2085,7 @@ function chooseSiblingTarget(s,dt){
   }
 }
 function updateSibs(dt){
-  if(lvl.L.testLab){labAndrew();return;}
+  if(lvl.L.testLab){if(lvl.L.badLab)updateBadLab(dt);else labAndrew();return;}
   let colinArrived=false;
   if(P.speechT>0)P.speechT-=dt;
   const played=lvl.L.time-timeLeft; // all five helpers appear immediately
@@ -3637,6 +3669,7 @@ function drawTitle(t){
   drawItem("toy",W/2-200,160+Math.cos(t*3)*3);drawItem("leaf",W/2+150,160+Math.sin(t*3)*3);
   if(!soundGate){const b=TRAINING_BTN;R(b.x,b.y,b.w,b.h,"#17635b");text("TRAINING ROOM (T)",W/2,b.y+4,6,"#b6fff1","center",false);}
   if(!soundGate){const b=POWER_LAB_BTN;R(b.x,b.y,b.w,b.h,"#274c73");text("POWER-UP LAB (B)",b.x+b.w/2,b.y+4,6,"#b6fff1","center",false);}
+  if(!soundGate){const b=BAD_LAB_BTN;R(b.x,b.y,b.w,b.h,"#653753");text("BAD PICKUP LAB (V)",b.x+b.w/2,b.y+4,6,"#ffd4e9","center",false);}
   if(soundGate)text("CLICK OR PRESS ANY KEY FOR SOUND",W/2,200,8,Math.floor(t*2)%2?"#ffeb3b":"#fff","center");
   else if(Math.floor(t*2)%2)text("PRESS ENTER / TAP TO START",W/2,200,8,"#76ff03","center");
   if(!soundGate){const b=SELECT_BTN;R(b.x-1,b.y-1,b.w+2,b.h+2,"#ffeb3b");R(b.x,b.y,b.w,b.h,"#3d2a8a");text("LEVEL SELECT (L)",W/2,b.y+3,6,"#ffeb3b","center",false);}
@@ -3648,9 +3681,9 @@ function drawTitle(t){
 
 function drawLabChoose(t){
  drawPlay(t);panel();
- text('POWER-UP LAB',W/2,52,16,'#7ff3ff','center');
- text('CHOOSE A POWER-UP TO TEST',W/2,84,8,'#fff','center');
- text('COMBAT POWERS SPAWN A PRACTICE CRITTER',W/2,105,6,'#ffeaaa','center',false);
+ text(lvl.L.badLab?'BAD PICKUP LAB':'POWER-UP LAB',W/2,52,16,'#7ff3ff','center');
+ text(lvl.L.badLab?'CHOOSE AN EFFECT AND A TESTER':'CHOOSE A POWER-UP TO TEST',W/2,84,8,'#fff','center');
+ text(lvl.L.badLab?'EFFECTS ONLY APPLY TO YOUR CHOSEN TESTER':'COMBAT POWERS SPAWN A PRACTICE CRITTER',W/2,105,6,'#ffeaaa','center',false);
  const k=SIBS.findIndex(d=>d.name==='ANDREW');
  drawSibling({k,d:SIBS[k],x:W/2-5,y:195,face:1,anim:t*20,on:false,inv:0},t);
  drawSpeechBubble({x:W/2-5,y:191},'I made this lab! I will watch.',false,220,6);
@@ -3775,6 +3808,7 @@ function drawEnd(t){
 
 // ================= LEVEL SELECT =================
 // Pick any level from the title screen: press L or tap the LEVEL SELECT button. Arrows + Enter, or tap a level.
+const BAD_LAB_BTN={x:30,y:180,w:132,h:14};
 const POWER_LAB_BTN={x:W/2+78,y:180,w:132,h:14};
 const TRAINING_BTN={x:W/2-66,y:180,w:132,h:14};
 const SELECT_BTN={x:W/2-62,y:209,w:124,h:13},CLEAR_SEL_BTN={x:W/2-62,y:232,w:124,h:13},SEL_COLS=6,SEL_W=78,SEL_H=Math.min(46,Math.floor((H-70)/Math.ceil(LEVELS.length/SEL_COLS))),SEL_X=(W-SEL_COLS*SEL_W)/2+2,SEL_Y=40;
