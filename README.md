@@ -63,7 +63,7 @@ The bar at the top of the screen shows the parents' car driving toward the house
 
 ### Power-ups
 
-Each 2D room has five optional bonus pickups: shield, speed and magnet plus two rotating powers from the nineteen extra types. Whole House also has three extra Ghost Bridge pickups spread through the room. You, Isaac, Annie, Daniel, Colin or Andrew can collect the unframed icons to power themselves up:
+Each 2D room has five optional bonus pickups: shield, speed and magnet plus two rotating powers from the twenty extra types. Whole House also has three extra Ghost Bridge pickups spread through the room. You, Isaac, Annie, Daniel, Colin or Andrew can collect the unframed icons to power themselves up:
 
 | Power-up | Effect | Lasts |
 |---|---|---|
@@ -83,6 +83,7 @@ Each 2D room has five optional bonus pickups: shield, speed and magnet plus two 
 | Flip Kick Aura | Backflip, then kick nearby critters away | 10 seconds |
 | Corkscrew Aura | Perform a twisting corkscrew trick that defeats nearby critters | 10 seconds |
 | Sleep | Puts nearby critters to sleep for 5 seconds without defeating them | 10 seconds |
+| 1080 Spin Aura | Three full spins defeat a nearby critter | 10 seconds |
 | Ice Aura | Freezes nearby critters with a clear path | 8 seconds |
 | Slow Aura | Slows nearby critters with a clear path | 10 seconds |
 | Double Points | Doubles the collector’s chore and critter points | 10 seconds |
@@ -359,7 +360,7 @@ Strength Aura delivers a big cartoon fist punch that knocks nearby critters back
 
 ## Power-Up Testing Room
 
-Open **Power-Up Lab (B)** on the title screen or choose it in Level Select. Pick any of the 22 powers from the selector; **Test Again** resets the practice area and refreshes it, and **Exit Lab** returns to the title. Combat auras, Star, Ice and Slow spawn a practice roach. Other powers can be tried on the room’s chores, shelves and gaps. The timer is unlimited, helpers stay outside the lab, and collecting all six toys and touching the chest completes the optional lab session. Your normal power ON/OFF controls still work. The 45-room adventure and optional Training Room keep their existing order.
+Open **Power-Up Lab (B)** on the title screen or choose it in Level Select. Pick any of the 23 powers from the selector; **Test Again** resets the practice area and refreshes it, and **Exit Lab** returns to the title. Combat auras, Star, Ice and Slow spawn a practice roach. Other powers can be tried on the room’s chores, shelves and gaps. The timer is unlimited, helpers stay outside the lab, and collecting all six toys and touching the chest completes the optional lab session. Your normal power ON/OFF controls still work. The 45-room adventure and optional Training Room keep their existing order.
 
 The lab now opens its dedicated **Choose a Power-Up to Test** screen immediately after the about-to-start screen; testing begins only after a selection. Andrew built the lab and watches from beside the practice area. He does not attack the test critter or interrupt experiments with rescues.
 
@@ -374,3 +375,5 @@ The toy chest accepts delivery on contact with its visible lid or body once all 
 **Corkscrew Aura** lasts 10 seconds. Its collector performs a twisting corkscrew trick and defeats critters within 52 pixels through clear paths, with a spinning knockback and purple spiral trail. It works for the player and helpers, rotates through room bonuses, supports saved ON/OFF timers and can be selected in the Power-Up Lab. The trick animation does not alter movement physics.
 
 **Sleep** lasts 10 seconds and puts nearby critters (within 88 pixels through a clear path) to sleep for **5 seconds**. Sleep itself never defeats them or awards points. Sleeping critters stop moving and cannot hurt anyone; helpers leave them alone. They show closed eyes and floating Zzz, then wake up. Each critter is affected once per Sleep pickup, so standing nearby does not keep resetting its nap. Sleep is selectable in the lab with a practice critter, works for all collectors and supports saved ON/OFF timers.
+
+**1080 Spin Aura** lasts 10 seconds. Its collector performs three full rotations (1080 degrees) over a 1.2-second trick, with mint-green trails, and defeats nearby critters within 56 pixels through clear paths. It works for all collectors, rotates through room bonuses, supports saved ON/OFF timers, and has a lab practice critter. The trick leaves collision physics unchanged.

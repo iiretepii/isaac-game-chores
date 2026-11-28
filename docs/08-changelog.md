@@ -560,3 +560,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Sleep power-up
 
 - Added a non-defeating Sleep power: nearby critters nap for five seconds, show Zzz and wake afterward. Nap timers do not refresh continuously, sleepers cannot hurt characters and helpers do not zap them. Added icon, normal placement, timer toggles and lab critter.
+
+## 2026-11-28 — 1080 Spin Aura
+
+- Added a 10-second aura with three full rotations, mint-green trails and a spinning critter defeat. Includes normal placement, helper support, timer toggles, icon and Power-Up Lab test.
