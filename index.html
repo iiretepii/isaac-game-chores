@@ -11,12 +11,13 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
 body{display:flex;align-items:center;justify-content:center;font-family:"Press Start 2P",monospace}
 canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box-shadow:0 0 0 4px #fff,0 0 0 8px #e53935,0 0 40px #000}
-#touch{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;padding:16px;pointer-events:none}
+#touch{z-index:12;position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;padding:16px;pointer-events:none}
 #touch .grp{display:flex;gap:14px}
 #touch button{pointer-events:auto;width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(229,57,53,.55);color:#fff;font:16px "Press Start 2P",monospace;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #touch button.j{background:rgba(255,193,7,.6);width:88px;height:88px}
 #play-tools{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px;z-index:10}
-#play-tools[hidden],#power-lab[hidden]{display:none}
+#play-tools[hidden],#power-lab[hidden],#blackout-screen[hidden]{display:none}
+#blackout-screen{position:fixed;inset:0;background:#000;z-index:9;pointer-events:none}
 #power-lab{position:fixed;left:12px;top:max(60px,env(safe-area-inset-top));z-index:11;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 24px)}
 #power-lab.choosing{left:50%;top:45%;transform:translate(-50%,-50%);justify-content:center;width:max-content;max-width:calc(100vw - 24px)}
 #power-lab.choosing #test-again{display:none}
@@ -27,6 +28,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box
 </style>
 </head>
 <body>
+<div id="blackout-screen" hidden aria-hidden="true"></div>
 <canvas id="c" width="480" height="272"></canvas>
 <div id="touch">
   <div class="grp"><button type="button" data-k="left">&#9664;</button><button type="button" data-k="right">&#9654;</button></div>
@@ -83,9 +85,11 @@ document.querySelectorAll('#touch button').forEach(b=>{
   ['dblclick','contextmenu'].forEach(type=>b.addEventListener(type,e=>e.preventDefault()));
   b.addEventListener('click',e=>{e.preventDefault();b.blur();});
 });
+const blackoutScreen=document.getElementById('blackout-screen');
 const labTools=document.getElementById('power-lab'),powerSelect=document.getElementById('test-power');
 const playTools=document.getElementById('play-tools'),pauseButton=document.getElementById('pause-game'),muteButton=document.getElementById('mute-game');
 function syncPlayTools(){
+ blackoutScreen.hidden=!(P.bad?.dark>0&&['play','pause'].includes(state));
  playTools.hidden=!['play','pause'].includes(state);
  labTools.hidden=!(lvl?.L.testLab&&['play','labchoose'].includes(state));
  labTools.classList?.toggle('choosing',state==='labchoose');
@@ -1499,7 +1503,7 @@ function buildLevel(idx){
   const dw=DROP_W[L.drop]||56; // every drop-off is about as wide as the couch
   const drop={x:(cols-6)*T-4-(dw-28),y:(ROWS-dh)*T-24,w:dw,h:24,kind:L.drop};
   const level={L,idx,cols,map,ground,items,enemies,movers,drop,theme:THEMES[L.theme],total:items.length};
-  level.powerups=makePowerups(level);return level;
+  level.powerups=makePowerups(level);level.badPickups=makeBadPickups(level);return level;
 }
 
 // Bonus pickups use no room RNG, so terrain, enemies and chores stay unchanged.
@@ -1618,13 +1622,48 @@ function makePowerups(level){
  return bonuses;
 }
 
+// Bad pickups are personal temporary effects, separate from owned power-up timers.
+const BAD_DEFS={dark:{name:'BLACKOUT',duration:3,color:'#9b83cd'},glue:{name:'GLUE',duration:5,color:'#e7d499'},slow:{name:'SLOW FEET',duration:6,color:'#bfaa76'},reverse:{name:'REVERSE',duration:5,color:'#ed91d1'},nojump:{name:'NO JUMP',duration:5,color:'#ef986e'},bounce:{name:'BOUNCE',duration:5,color:'#9ce171'}};
+function freshBad(){return Object.fromEntries(Object.keys(BAD_DEFS).map(k=>[k,0]));}
+function badOn(a,kind){return (a.bad?.[kind]||0)>0;}
+function makeBadPickups(level){
+ if(level.L.training)return [];
+ const out=[],kinds=Object.keys(BAD_DEFS),used=[];
+ for(let i=0;i<3;i++){
+  const desired=Math.round(level.cols*[.28,.54,.82][i]),options=[];
+  for(let c=12;c<level.cols-14;c++){const h=level.ground[c],r=ROWS-h;
+   if(h&&level.ground[c-1]===h&&level.ground[c+1]===h&&level.map[r-1][c]==='.'&&level.map[r-2][c]==='.'&&used.every(q=>Math.abs(q-c)>4)&&level.powerups.every(p=>Math.abs(p.x-c*T)>24)&&!level.items.some(it=>Math.abs(it.x-c*T)<20&&Math.abs(it.y-(r*T-18))<20))options.push({c,y:r*T-18});}
+  options.sort((a,b)=>Math.abs(a.c-desired)-Math.abs(b.c-desired));const spot=options[0];if(!spot)continue;
+  used.push(spot.c);out.push({kind:kinds[(level.idx*3+i)%kinds.length],x:spot.c*T,y:spot.y,w:16,h:16,got:false});
+ }
+ return out;
+}
+function collectBadPickups(){
+ for(const pickup of lvl.badPickups||[]){if(pickup.got)continue;
+  const a=overlap(P,pickup)?P:sibs.find(s=>!s.observer&&overlap({x:s.x,y:s.y,w:10,h:s.h||20},pickup));if(!a)continue;
+  pickup.got=true;(a.bad||(a.bad=freshBad()))[pickup.kind]=BAD_DEFS[pickup.kind].duration;
+  if(pickup.kind==='glue'){a.vx=a.vy=0;a.ride=null;}
+  const line=BAD_DEFS[pickup.kind].name+'!';if(a.d)helperSays(a,line,2);else say(line,2);
+  popText(a.x,a.y-10,line,BAD_DEFS[pickup.kind].color);
+ }
+}
+function drawBadIcon(kind,x,y){
+ const c=BAD_DEFS[kind].color;
+ if(kind==='dark'){R(x+2,y+2,12,12,'#21172d');R(x+4,y+5,3,2,c);R(x+10,y+5,3,2,c);}
+ else if(kind==='glue'){R(x+5,y+1,6,3,'#eee');R(x+3,y+4,10,9,c);R(x+1,y+12,14,3,c);R(x+6,y+6,4,4,'#fff2c9');}
+ else if(kind==='slow'){R(x+2,y+7,12,6,c);R(x+4,y+3,7,7,c);R(x+12,y+5,3,3,'#fff0cf');}
+ else if(kind==='reverse'){R(x+1,y+4,13,2,c);R(x+1,y+2,3,6,c);R(x+2,y+10,13,2,c);R(x+12,y+8,3,6,c);}
+ else if(kind==='nojump'){R(x+6,y+2,4,11,c);R(x+3,y+4,10,3,c);}
+ else{for(let n=0;n<4;n++)R(x+3+(n%2)*4,y+2+n*3,7,2,c);}
+ R(x+11,y+11,4,1,'#ff4242');R(x+12,y+10,1,4,'#ff4242');
+}
 // ================= GAME STATE =================
 let sibs=[],state='splash',lvl=null,levelIdx=0,score=0,timeLeft=0,cam=0,msg=null,msgT=0,stateT=0,parts=[],honked=false,levelScore=0,lastSafe={x:32,y:0};
-const P={storedPowers:freshPowers(),powers:freshPowers(),x:0,y:0,w:10,h:14,duck:false,jumps:0,vx:0,vy:0,on:false,face:1,coyote:0,buf:0,inv:0,ride:null,anim:0,carry:0};
+const P={bad:freshBad(),storedPowers:freshPowers(),powers:freshPowers(),x:0,y:0,w:10,h:14,duck:false,jumps:0,vx:0,vy:0,on:false,face:1,coyote:0,buf:0,inv:0,ride:null,anim:0,carry:0};
 
 function startLevel(i){
   levelIdx=i;lvl=buildLevel(i);timeLeft=lvl.L.time;cam=0;parts=[];honked=false;levelScore=0;sibs=[];
-  P.powers=freshPowers();P.storedPowers=freshPowers();P.flipKickT=0;P.corkscrewT=0;P.spin1080T=0;P.rescueCarry=null;P.rescueThanks=0;
+  P.bad=freshBad();P.powers=freshPowers();P.storedPowers=freshPowers();P.flipKickT=0;P.corkscrewT=0;P.spin1080T=0;P.rescueCarry=null;P.rescueThanks=0;
   P.h=14;P.duck=false;P.jumps=0;
   P.x=2*T;P.y=(ROWS-lvl.ground[2])*T-P.h;P.vx=P.vy=0;P.inv=0;P.ride=null;P.carry=0;P.face=1;
   lastSafe={x:P.x,y:P.y};
@@ -1667,7 +1706,7 @@ function labAndrew(){
 function testPower(kind){
  if(!lvl?.L.testLab||!POWER_DEFS[kind])return false;
  lvl=buildTrainingLevel(POWER_LAB_IDX);lvl.powerups=[];sibs=[];parts=[];
- P.powers=freshPowers();P.storedPowers=freshPowers();P.flipKickT=0;P.corkscrewT=0;P.spin1080T=0;P.rescueCarry=null;P.rescueThanks=0;P.carry=0;
+ P.bad=freshBad();P.powers=freshPowers();P.storedPowers=freshPowers();P.flipKickT=0;P.corkscrewT=0;P.spin1080T=0;P.rescueCarry=null;P.rescueThanks=0;P.carry=0;
  P.h=14;P.duck=false;P.x=10*T;P.y=(ROWS-lvl.ground[10])*T-P.h;P.vx=P.vy=0;P.on=true;P.ride=null;P.jumps=0;P.inv=0;P.buf=0;
  lastSafe={x:P.x,y:P.y};cam=0;score=levelScore=0;timeLeft=lvl.L.time;
  for(const k in keys)keys[k]=false;jumpPressed=false;anyPress=false;
@@ -1713,6 +1752,7 @@ function collectPowerups(){
  }
 }
 function tickPowers(dt){updateTalk(dt);for(const actor of [P,...sibs]){
+ const bad=actor.bad||(actor.bad=freshBad());for(const kind in BAD_DEFS)bad[kind]=Math.max(0,bad[kind]-dt);
  actor.spin1080T=Math.max(0,(actor.spin1080T||0)-dt);
  actor.corkscrewT=Math.max(0,(actor.corkscrewT||0)-dt);
  actor.flipKickT=Math.max(0,(actor.flipKickT||0)-dt);
@@ -1792,22 +1832,23 @@ function hurt(fromX){
 
 function updatePlayer(dt){
   if(P.rescueCarry)return;
+  if(badOn(P,'glue')){P.vx=P.vy=0;return;}
   // Preserve the wheel contact point when crouching; stand only with headroom.
   const desiredH=keys.duck?8:14,feet=P.y+P.h,newY=feet-desiredH;
   let blocked=false;
   if(desiredH>P.h)for(let r=Math.floor(newY/T);r<=Math.floor((feet-0.01)/T);r++)for(let c=Math.floor(P.x/T);c<=Math.floor((P.x+P.w-0.01)/T);c++)if(solid(c,r))blocked=true;
   if(!blocked){P.h=desiredH;P.y=newY;}
   P.duck=P.h<14;
-  const dir=(keys.right?1:0)-(keys.left?1:0);
+  const dir=((keys.right?1:0)-(keys.left?1:0))*(badOn(P,'reverse')?-1:1);
   if(P.ride){P.x+=P.ride.dx;}
-  const boost=P.powers.boost>0?1.5:1,max=150*boost,acc=(P.on?1400:900)*boost;
+  const boost=(P.powers.boost>0?1.5:1)*(badOn(P,'slow')?0.4:1),max=150*boost,acc=(P.on?1400:900)*boost;
   if(dir){P.vx+=dir*acc*dt;P.face=dir;}else{const f=(P.on?1600:400)*dt;P.vx=Math.abs(P.vx)<=f?0:P.vx-Math.sign(P.vx)*f;}
   if(Math.abs(P.vx)>max&&P.inv<1.2)P.vx=Math.sign(P.vx)*max;
   P.coyote-=dt;P.buf-=dt;if(jumpPressed)P.buf=0.12;
-  if(P.on){P.coyote=0.1;P.jumps=0;}
+  if(P.on){P.coyote=0.1;P.jumps=0;if(badOn(P,'bounce'))P.buf=.12;}
   else if(P.coyote<=0)P.jumps=Math.max(1,P.jumps);
   P.sq=Math.max(0,(P.sq||0)-dt*5);
-  if(P.buf>0&&(P.coyote>0||P.jumps<maxJumps(P))){
+  if(!badOn(P,'nojump')&&P.buf>0&&(P.coyote>0||P.jumps<maxJumps(P))){
     const second=P.coyote<=0;P.jumps=second?P.jumps+1:1;P.vy=jumpVelocity(P);P.on=false;P.coyote=0;P.buf=0;P.ride=null;
     SFX.jump();puff(P.x+P.w/2,P.y+P.h,second?"#80deea":"#fff",second?10:4,second?75:40);
   }
@@ -1896,8 +1937,8 @@ function moveFlyingHelper(s,dt,tx,moving){
   s.inv=Math.max(0,(s.inv||0)-dt);s.h=20;s.duck=false;s.on=false;s.ride=null;s.jumps=0;
   if(s.rest>0){s.vy=0;return;}
   const goalX=Math.max(0,Math.min(lvl.cols*T-10,tx));
-  const goalY=Math.max(4,Math.min(H-20,s.target?s.target.y+1:P.y-40));
-  const flySpeed=s.d.speed*(s.powers?.boost>0?1.5:1),steps=Math.max(1,Math.ceil(dt*flySpeed/3)),step=dt/steps;
+  const goalY=Math.max(4,Math.min(H-20,(s.target?s.target.y+1:P.y-40)+(badOn(s,'bounce')?Math.sin(clock*12)*28:0)));
+  const flySpeed=s.d.speed*(s.powers?.boost>0?1.5:1)*(badOn(s,'slow')?0.4:1),steps=Math.max(1,Math.ceil(dt*flySpeed/3)),step=dt/steps;
   const blocked=(nx,ny)=>{for(let r=Math.floor(ny/T);r<=Math.floor((ny+s.h-.01)/T);r++)for(let c=Math.floor(nx/T);c<=Math.floor((nx+9.99)/T);c++){
     const tile=tileAt(c,r);if(tile==='#'||(tile==='='&&ny>s.y&&s.y+s.h<=r*T+.5))return true;
   }return false;};
@@ -1929,7 +1970,7 @@ function moveSibling(s,dt,tx,moving){
   if(s.d.fly&&!['race','kartroom'].includes(lvl.L.theme)){moveFlyingHelper(s,dt,tx,moving);return;}
   s.inv=Math.max(0,(s.inv||0)-dt);
   s.h=s.h||20;s.jumps=s.jumps||0;
-  const w=10,sp=moving?s.d.speed*(s.powers?.boost>0?1.5:1)*(s.target?1:0.8):0;
+  const w=10,sp=moving?s.d.speed*(s.powers?.boost>0?1.5:1)*(badOn(s,'slow')?0.4:1)*(s.target?1:0.8):0;
   const steps=Math.max(1,Math.ceil(dt*Math.max(sp,600)/4)),step=dt/steps;
   for(let n=0;n<steps;n++){
     if(s.ride&&s.on)s.x+=s.ride.dx/steps;
@@ -1950,10 +1991,10 @@ function moveSibling(s,dt,tx,moving){
     const critter=lvl.enemies.some(e=>e.alive&&(e.x+e.w/2-(s.x+w/2))*dir>0&&Math.abs(e.x-s.x)<(s.d.ace?70:44)&&Math.abs(e.y-(s.y+h))<24);
     const legoCol=Math.floor((s.x+w/2+dir*(sp*0.14+8))/T);
     const lego=dir&&(tileAt(legoCol,foot-1)==='x'||tileAt(legoCol,foot-2)==='x');
-    const first=s.on&&((dir&&(wall||gap||critter||lego))||above);
+    const first=s.on&&((dir&&(wall||gap||critter||lego))||above||badOn(s,'bounce'));
     const overPit=groundBelow(s.x+w/2,s.y+h)===null&&ghostBridgeY(s,s.x+w/2)===null;
     const second=!s.on&&s.jumps<maxJumps(s)&&s.vy>=-60&&(above||(dir&&overPit));
-    if(moving&&!s.duck&&s.inv<=0&&(first||second)){
+    if(!badOn(s,'nojump')&&moving&&!s.duck&&s.inv<=0&&(first||second)){
       s.jumps=first?1:s.jumps+1;s.vy=jumpVelocity(s);s.on=false;s.ride=null;
       puff(s.x+w/2,s.y+h,second?"#80deea":"#fff",second?8:4,55);
     }
@@ -2022,6 +2063,7 @@ function updateSibs(dt){
   const frac=timeLeft/lvl.L.time,wholeHouse=lvl.L.theme==='house';
   for(const s of sibs){
     if(s.rescueT>0||s.rescueCarry)continue;
+    if(badOn(s,'glue')||badOn(s,'dark')){s.vy=0;continue;}
     const resting=s.rest>0;if(resting)s.rest=Math.max(0,s.rest-dt); // only pause briefly after taking damage
     // Each sibling owns their bedroom chore; both help throughout the Whole House.
     const ownRoom=s.d.ownTheme===lvl.L.theme;
@@ -2034,6 +2076,7 @@ function updateSibs(dt){
     if(prey&&!resting){tx=prey.x;moving=true;}                                                         // both siblings hunt nearby bad guys
     else if(rush){chooseSiblingTarget(s,dt);tx=s.target?s.target.x:P.x;moving=!resting;}
     else{s.target=null;tx=P.x-s.d.follow*P.face;moving=!resting&&Math.abs(tx-s.x)>6;if(!moving)s.face=P.face;}
+    if(badOn(s,'reverse'))tx=s.x-(tx-s.x);
     moveSibling(s,dt,tx,moving);
     if(s.target&&!s.target.got&&Math.abs(s.target.x+8-(s.x+5))<12&&Math.abs(s.target.y+8-(s.y+7))<14)collectHelperItem(s,s.target);
   }
@@ -2046,9 +2089,9 @@ function touchingDrop(actor,drop){
  return overlap(actor,{x:drop.x-3,y:drop.y-top-3,w:drop.w+6,h:drop.h+top+6});
 }
 function updatePlay(dt){
-  timeLeft=lvl.L.training?lvl.L.time:timeLeft-dt;tickPowers(dt);updateAndrewCarries(dt);collectPowerups();updateSibs(dt);
+  timeLeft=lvl.L.training?lvl.L.time:timeLeft-dt;tickPowers(dt);updateAndrewCarries(dt);collectBadPickups();collectPowerups();updateSibs(dt);
   if(timeLeft<=10&&!honked){honked=true;SFX.honk();say("HONK HONK! THEY'RE CLOSE!",2);}
-  updatePlayer(dt);collectPowerups();updatePowerAuras();updateEnemies(dt);
+  updatePlayer(dt);collectBadPickups();collectPowerups();updatePowerAuras();updateEnemies(dt);
   for(const it of lvl.items){pullWithMagnets(it,dt);if(!it.got&&overlap(P,it)){it.got=true;P.carry++;score+=50*pointMultiplier(P);levelScore+=50*pointMultiplier(P);SFX.collect();puff(it.x+8,it.y+8,"#ffeb3b",8);
     const left=lvl.total-P.carry;popText(it.x-6,it.y-4,left?left+" LEFT":"ALL DONE!","#fff");if(!left)say("NOW GET TO THE "+lvl.drop.kind.toUpperCase()+"! >>>",2.5);}
     else if(!it.got){const finder=sibs.find(s=>s.powers?.magnet>0&&overlap({x:s.x,y:s.y,w:10,h:s.h||20},it));if(finder)collectHelperItem(finder,it);}
@@ -3360,6 +3403,8 @@ function drawPowerHUD(){
  });
 }
 function drawPowerEffects(t,actor=P){
+ const badStatus=Object.keys(BAD_DEFS).filter(k=>badOn(actor,k)).map(k=>BAD_DEFS[k].name+' '+Math.ceil(actor.bad[k])+'s').join(' / ');
+ if(badStatus)text(badStatus,actor.x+5,actor.y+(actor.h||20)+34,6,'#ffb3bb','center',false);
  const powers=actor.powers;if(!powers)return;
  const cx=actor.x+(actor.w||10)/2,cy=actor.y+(actor.h||20)/2;
  if(powers.shield>0){g.save();g.strokeStyle='#8ce8ff';g.lineWidth=2;g.globalAlpha=.65+.2*Math.sin(t*6);g.beginPath();g.arc(cx,cy,actor===P?17:20,0,Math.PI*2);g.stroke();g.restore();}
@@ -3513,6 +3558,7 @@ function drawPlay(t){
   drawTiles(th,t);
   g.save();g.translate(-Math.round(cam),0);
   drawDrop(lvl.drop,P.carry>=lvl.total,t);
+  for(const trap of lvl.badPickups||[])if(!trap.got&&Math.abs(trap.x-cam-W/2)<W)outlined(trap.x,trap.y,(x,y)=>drawBadIcon(trap.kind,x,y));
   for(const bonus of lvl.powerups||[])if(!bonus.got&&Math.abs(bonus.x-cam-W/2)<W)outlined(bonus.x,bonus.y+Math.round(Math.sin(t*3)*1),(x,y)=>drawPowerIcon(bonus.kind,x,y));
   for(const it of lvl.items)if(!it.got&&Math.abs(it.x-cam-W/2)<W)drawItem(it.kind,it.x,it.y+Math.sin(t*4+it.bob)*2,t);
   for(const e of lvl.enemies)if(Math.abs(e.x-cam-W/2)<W)drawEnemy(e,t);

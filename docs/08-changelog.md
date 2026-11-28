@@ -564,3 +564,7 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — 1080 Spin Aura
 
 - Added a 10-second aura with three full rotations, mint-green trails and a spinning critter defeat. Includes normal placement, helper support, timer toggles, icon and Power-Up Lab test.
+
+## 2026-11-28 — Personal bad pickups
+
+- Added Blackout (3s), Glue (5s), Slow Feet (6s), Reverse (5s), No Jump (5s), and Bounce (5s). The player or any helper can collect them, with effects only on their owner. Blackout keeps touch controls visible. Deterministic safe placements in normal rooms; none in Training or the lab.
