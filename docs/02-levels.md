@@ -22,7 +22,7 @@ Generated from the `LEVELS` array in `index.html`.
 | 14 | Laundry Room Pee-Yew! | `laundry` | undies → washer | 18 | 119s | 189 | 5 | 0.64 | 0.3 | yes | bubble, dust, roach | `polka` |
 | 15 | Bathroom Blunder | `bathroom` | poop → toilet | 19 | 122s | 191 | 5 | 0.66 | 0.3 | yes | bubble, roach, spider | `crooner` |
 | 16 | Home Office Havoc | `office` | paper → recycle | 20 | 125s | 194 | 5 | 0.68 | 0.3 | yes | ant, spider, hamster | `muzak` |
-| 17 | Library Book Roundup | `library` | book → libraryshelf | 21 | 128s | 197 | 6 | 0.45 | 0 | yes | dust, spider, hamster | `library` |
+| 17 | Library Book Roundup | `library` | book → libraryshelf | 21 | 128s | 197 | 5 | 0.45 | 0 | yes | dust, spider, hamster | `library` |
 | 18 | Music Room Mayhem | `musicroom` | score → bookshelf | 22 | 131s | 197 | 6 | 0.7 | 0.3 | yes | cat, spider, roach | `practice` |
 | 19 | Arts & Crafts Chaos | `arts` | paint → paintshelf | 23 | 134s | 199 | 6 | 0.7 | 0.35 | yes | ant, cat, bubble | `punkska` |
 | 20 | Tech Room Trouble | `tech` | robot → workbench | 24 | 137s | 202 | 6 | 0.75 | 0.35 | yes | zap | `silly` |
@@ -41,15 +41,15 @@ Generated from the `LEVELS` array in `index.html`.
 | 33 | Charging Room Chaos | `chargingroom` | chargecable → cabledock | 37 | 175s | 310 | 8 | 0.7 | 0.2 | yes | zap, roomba, ant | `charging` |
 | 34 | Lego Builders Room | `legoroom` | legobrick → legobin | 20 | 180s | 230 | 8 | 0.5 | 0.15 | yes | roomba, slime | `legosnap` |
 | 35 | Halloween Haunt | `halloween` | carvedpumpkin → pumpkinbucket | 38 | 178s | 320 | 8 | 0.7 | 0.2 | yes | bat, spider, ghosty | `halloween` |
-| 36 | Thanksgiving Feast | `thanksgiving` | pieslice → pietable | 39 | 181s | 330 | 9 | 0.7 | 0.2 | yes | turkey | `thanksgiving` |
+| 36 | Thanksgiving Feast | `thanksgiving` | pieslice → pietable | 39 | 181s | 330 | 8 | 0.7 | 0.2 | yes | turkey | `thanksgiving` |
 | 37 | Christmas Cheer | `christmas` | gift → gifttree | 40 | 184s | 340 | 9 | 0.7 | 0.2 | yes | roomba, cat, hamster | `christmas` |
 | 38 | Valentines Day Love | `valentine` | valentinecard → heartbox | 41 | 187s | 350 | 9 | 0.7 | 0.2 | yes | bubble, hamster, cat | `valentine` |
 | 39 | St Patricks Day Luck | `stpatrick` | shamrock → luckypot | 42 | 190s | 360 | 9 | 0.7 | 0.2 | yes | squirrel, hamster, weed | `stpatrick` |
 | 40 | April Fools Day Pranks | `aprilfools` | pranktoy → prankbox | 43 | 193s | 370 | 9 | 0.7 | 0.2 | yes | chomper, roomba, bubble | `aprilfools` |
 | 41 | Easter Egg Hunt | `easter` | easteregg → eggbasket | 44 | 196s | 380 | 9 | 0.7 | 0.2 | yes | hamster, squirrel, bee | `easter` |
-| 42 | Mother'S Day Blooms | `mothersday` | bouquet → momvase | 45 | 199s | 390 | 10 | 0.7 | 0.2 | yes | bee, hamster, squirrel | `mothersday` |
+| 42 | Mother'S Day Blooms | `mothersday` | bouquet → momvase | 45 | 199s | 390 | 9 | 0.7 | 0.2 | yes | bee, hamster, squirrel | `mothersday` |
 | 43 | Father'S Day Surprise | `fathersday` | necktie → dadrack | 46 | 202s | 400 | 10 | 0.7 | 0.2 | yes | roomba, dog, hamster | `fathersday` |
-| 44 | Balcony Reading Break | `balcony` | reading (newspaper + magazine) → readingbasket | 22 | 185s | 235 | 5 | 0.4 | 0 | yes | bee, squirrel | `blockgarden` |
+| 44 | Balcony Reading Break | `balcony` | reading (newspaper + magazine) → readingbasket | 22 | 185s | 235 | 10 | 0.4 | 0 | yes | bee, squirrel | `blockgarden` |
 | 45 | The Whole House!! | `house` | mix → couch | 52 | 220s | 250 | 10 | 0.75 | 0.5 | yes | all critters | `mix` |
 
 ## Level Data Format

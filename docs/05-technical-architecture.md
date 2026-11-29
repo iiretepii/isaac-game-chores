@@ -172,3 +172,8 @@ Open **Bad Pickup Lab (V)** on the title screen or choose it in Level Select. Af
 The 15 added bad types use personal movement/gravity/jump modifiers, held crouch, sliding target response, per-character render jitter, player-only fog/blindfold overlays, collection gating and combat-aura/Sleep gating. The lab selector reads `BAD_DEFS` dynamically, so all 23 effects are testable on all six characters. Normal rooms retain equal good/bad pickup counts.
 
 `drain` (5s) doubles only its owner’s active power timer usage; stored OFF timers remain untouched. `lure` (6s) steers nearby awake critters toward the nearest afflicted actor within 128px and tile line-of-sight. Bad lab tests seed Speed Boost or a practice roach respectively. There are exactly 23 `POWER_DEFS` and 23 `BAD_DEFS` entries.
+
+## Level Select and Title Layout
+
+`drawSelect` shows a compact grid: `SEL_COLS = 8` cards of 59 px, each with just the level number and its item icon. The optional practice rooms (Training, Power-Up Lab, Bad Pickup Lab) are tinted teal. The highlighted level's full name and chore show in a panel under the grid, so long names never have to fit inside a card. Mouse hover (not touch) highlights a card. On the title, `drawMenuSiblings` takes a custom `offsets` list and `hideName`: the crew jumps below the subtitle without name tags, and Annie (with her balloon) stands at the side so nothing overlaps the title text.
+

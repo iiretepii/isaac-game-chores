@@ -120,6 +120,8 @@ document.getElementById('test-again').addEventListener('click',e=>{e.preventDefa
 document.getElementById('exit-lab').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();state='title';stateT=0;stopMusic();syncPlayTools();});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;jumpPressed=false;});
 
+document.addEventListener('pointermove',e=>{if(state!=='select'||e.pointerType==='touch')return;const r=cv.getBoundingClientRect(),cx=(e.clientX-r.left)*W/r.width,cy=(e.clientY-r.top)*H/r.height;
+  for(let i=0;i<LEVELS.length;i++)if(inBox(cx,cy,selRect(i))){selIdx=i;break;}});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#touch, #play-tools, #power-lab'))return;initAudio();
   const r=cv.getBoundingClientRect(),cx=(e.clientX-r.left)*W/r.width,cy=(e.clientY-r.top)*H/r.height;
   if(tapPlayerPower(cx,cy)){e.preventDefault();return;}
@@ -1325,11 +1327,11 @@ const LEVELS=[
  {"name":"LAUNDRY ROOM PEE-YEW!","chore":"Get the stinky undies in the washer","drop":"washer","item":"undies","seed":8881,"count":18,"time":119,"len":189,"gap":5,"enemies":["bubble","dust","roach"],"density":0.64,"lego":0.3,"movers":1,"theme":"laundry","music":"polka","text":"MOM: Who left STINKY UNDIES all over the laundry room?! P.U.!!","difficultyIndex":7},
  {"name":"BATHROOM BLUNDER","chore":"Flush the runaway poops down the toilet","drop":"toilet","item":"poop","seed":9894,"count":19,"time":122,"len":191,"gap":5,"enemies":["bubble","roach","spider"],"density":0.66,"lego":0.3,"movers":1,"theme":"bathroom","music":"crooner","text":"UNCLE PETE: The dog had an 'accident' in the bathroom. Flush it ALL. Good luck.","difficultyIndex":7},
  {"name":"HOME OFFICE HAVOC","chore":"Put the old work papers in the recycle bin","drop":"recycle","item":"paper","seed":10907,"count":20,"time":125,"len":194,"gap":5,"enemies":["ant","spider","hamster"],"density":0.68,"lego":0.3,"movers":1,"theme":"office","music":"muzak","text":"MOM: My OLD WORK PAPERS are all over the office. And the class hamster escaped. Again.","difficultyIndex":8},
- {"name":"LIBRARY BOOK ROUNDUP","chore":"Pick up the books and put them back on the shelves","drop":"libraryshelf","item":"book","seed":11920,"count":21,"time":128,"len":197,"gap":6,"enemies":["dust","spider","hamster"],"density":0.45,"lego":0,"movers":1,"theme":"library","music":"library","text":"MOM: Shhh! You, Isaac and Annie: return every book to the shelves. Even the hamster's bedtime story!","difficultyIndex":9,"playerIntro":"YOU: Quiet cleanup mode! Even my bike is whispering."},
+ {"name":"LIBRARY BOOK ROUNDUP","chore":"Pick up the books and put them back on the shelves","drop":"libraryshelf","item":"book","seed":11920,"count":21,"time":128,"len":197,"gap":5,"enemies":["dust","spider","hamster"],"density":0.45,"lego":0,"movers":1,"theme":"library","music":"library","text":"MOM: Shhh! You, Isaac and Annie: return every book to the shelves. Even the hamster's bedtime story!","difficultyIndex":8,"playerIntro":"YOU: Quiet cleanup mode! Even my bike is whispering."},
  {"name":"MUSIC ROOM MAYHEM","chore":"Put the old piano scores back on the bookshelf","drop":"bookshelf","item":"score","seed":12933,"count":22,"time":131,"len":197,"gap":6,"enemies":["cat","spider","roach"],"density":0.7,"lego":0.3,"movers":1,"theme":"musicroom","music":"practice","text":"MOM: Your old piano music is ALL over the floor. Shelve it! ...And did you practice?","difficultyIndex":9},
- {"name":"ARTS & CRAFTS CHAOS","chore":"Put the paint buckets back on the shelves","drop":"paintshelf","item":"paint","seed":13946,"count":23,"time":134,"len":199,"gap":6,"enemies":["ant","cat","bubble"],"density":0.7,"lego":0.35,"movers":1,"theme":"arts","music":"punkska","text":"MOM: Who painted a mustache on the cat?! Paint buckets back on the shelves. Lids ON.","difficultyIndex":10},
+ {"name":"ARTS & CRAFTS CHAOS","chore":"Put the paint buckets back on the shelves","drop":"paintshelf","item":"paint","seed":13946,"count":23,"time":134,"len":199,"gap":6,"enemies":["ant","cat","bubble"],"density":0.7,"lego":0.35,"movers":1,"theme":"arts","music":"punkska","text":"MOM: Who painted a mustache on the cat?! Paint buckets back on the shelves. Lids ON.","difficultyIndex":9},
  {"name":"TECH ROOM TROUBLE","chore":"Bring the robot parts to the robot workbench","drop":"workbench","item":"robot","seed":14959,"count":24,"time":137,"len":202,"gap":6,"enemies":["zap"],"density":0.75,"lego":0.35,"movers":1,"theme":"tech","music":"silly","text":"UNCLE PETE: Isaac took the robot apart AGAIN. Put it back together before Mom sees the sparks!","difficultyIndex":10},
- {"name":"SCIENCE LAB SCRAMBLE","chore":"Collect the test tubes and return them to the lab rack","drop":"labrack","item":"testtube","seed":15972,"count":25,"time":140,"len":204,"gap":6,"enemies":["slime","bubble","zap"],"density":0.7,"lego":0.2,"movers":1,"theme":"science","music":"science","text":"UNCLE PETE: The experiment went BOING! You, Isaac and Annie: test tubes back in the rack. Watch out for runaway slime!","difficultyIndex":11},
+ {"name":"SCIENCE LAB SCRAMBLE","chore":"Collect the test tubes and return them to the lab rack","drop":"labrack","item":"testtube","seed":15972,"count":25,"time":140,"len":204,"gap":6,"enemies":["slime","bubble","zap"],"density":0.7,"lego":0.2,"movers":1,"theme":"science","music":"science","text":"UNCLE PETE: The experiment went BOING! You, Isaac and Annie: test tubes back in the rack. Watch out for runaway slime!","difficultyIndex":10},
  {"name":"WORKOUT ROOM WORKOUT","chore":"Put the weights back on the weight rack","drop":"weightrack","item":"weight","seed":16985,"count":26,"time":143,"len":205,"gap":6,"enemies":["rat","cat","dog","mite"],"density":0.76,"lego":0.35,"movers":1,"theme":"gym","music":"workout","text":"UNCLE PETE: I left my weights ALL over the workout room. Rack 'em up! Feel the burn!","difficultyIndex":11},
  {"name":"THE SPOOKY BASEMENT","chore":"Move the wet shirts to the dryer","drop":"dryer","item":"shirt","seed":17998,"count":27,"time":146,"len":207,"gap":7,"enemies":["spider","rat","dust"],"density":0.66,"lego":0.3,"movers":1,"theme":"basement","music":"romantic","text":"UNCLE PETE: The washer is in the basement. Don't mind the spiders. Mostly.","difficultyIndex":12},
  {"name":"ATTIC OF ANTIQUES","chore":"Pack the ornaments in the old trunk","drop":"trunk","item":"ornament","seed":19011,"count":28,"time":149,"len":210,"gap":7,"enemies":["bat","spider","rat"],"density":0.7,"lego":0.35,"movers":1,"theme":"attic","music":"baroque","text":"MOM: Holiday ornaments go back in the attic trunk. Watch out for bats!","difficultyIndex":12},
@@ -1338,21 +1340,21 @@ const LEVELS=[
  {"name":"GAME ROOM GLITCH","chore":"Put the game controllers back on the game shelf","drop":"gameshelf","item":"videogame","seed":22043,"count":31,"time":157,"len":216,"gap":7,"enemies":["invader","chomper","ghosty"],"density":0.72,"lego":0.3,"movers":1,"theme":"gameroom","music":"chiptune","text":"UNCLE PETE: I said ONE more game! Now there are controllers everywhere... and something just crawled out of the TV!","difficultyIndex":14},
  {"name":"MONEY ROOM MILLIONS","chore":"Pick up the coins and put them back in the coin chest","drop":"coinchest","item":"coin","seed":25089,"count":32,"time":160,"len":260,"gap":7,"enemies":["hamster","roomba","slime"],"density":0.7,"lego":0.25,"movers":1,"theme":"money","music":"money","text":"UNCLE PETE: The coin chest tipped over! You, Isaac and Annie: every coin back in the chest. Time to cash in!","difficultyIndex":14},
  {"name":"MARIOKART TOY ROOM","chore":"Put the toy karts and bikes back in the display garage","drop":"kartgarage","item":"kartbike","seed":27115,"count":33,"time":163,"len":270,"gap":8,"enemies":["roomba","squirrel","ghosty"],"density":0.7,"lego":0.25,"movers":1,"theme":"kartroom","music":"grandprix","text":"MOM: You, Isaac and Annie left MarioKart toy karts AND bikes everywhere! Park them in the display garage. Ready, set, tidy!","difficultyIndex":15,"playerIntro":"YOU: Ready, set, tidy! I'm parking every toy kart and bike."},
- {"name":"MINECRAFT BLOCK ROOM","chore":"Put the toy diamond blocks back in the storage chest","drop":"blockchest","item":"diamondblock","seed":29143,"count":34,"time":166,"len":280,"gap":8,"enemies":["bzombie","bskel","bspider","hisser"],"density":0.7,"lego":0.2,"movers":1,"theme":"blockroom","music":"blockgarden","text":"UNCLE PETE: You, Isaac and Annie built a Minecraft world across the room! Toy diamond blocks back in the chest before Mom steps on one!","difficultyIndex":16,"playerIntro":"YOU: Diamond blocks in the chest! No creeper is stopping this cleanup."},
+ {"name":"MINECRAFT BLOCK ROOM","chore":"Put the toy diamond blocks back in the storage chest","drop":"blockchest","item":"diamondblock","seed":29143,"count":34,"time":166,"len":280,"gap":8,"enemies":["bzombie","bskel","bspider","hisser"],"density":0.7,"lego":0.2,"movers":1,"theme":"blockroom","music":"blockgarden","text":"UNCLE PETE: You, Isaac and Annie built a Minecraft world across the room! Toy diamond blocks back in the chest before Mom steps on one!","difficultyIndex":15,"playerIntro":"YOU: Diamond blocks in the chest! No creeper is stopping this cleanup."},
  {"name":"ROBLOX AVATAR ROUNDUP","chore":"Put the toy Roblox avatars back on the display shelf","drop":"avatarshelf","item":"avatar","seed":31181,"count":35,"time":169,"len":290,"gap":8,"enemies":["roomba","invader","ghosty"],"density":0.7,"lego":0.2,"movers":1,"theme":"obbyroom","music":"obby","text":"MOM: You, Isaac and Annie left Roblox avatar toys all over the room! Return every little builder to the shelf. Checkpoint: tidy!","difficultyIndex":16},
- {"name":"GTA V + VI TOY ROOM","chore":"Put the toy sports cars and bikes back in the city garage","drop":"citygarage","item":"citytoys","seed":33223,"count":36,"time":172,"len":300,"gap":8,"enemies":["roomba","dog","rat"],"density":0.7,"lego":0.2,"movers":1,"theme":"cityroom","music":"cityradio","text":"UNCLE PETE: You, Isaac and Annie left toy supercars and bikes from your two cities everywhere! Park them in the garage. Sunset tidy-up!","difficultyIndex":17},
+ {"name":"GTA V + VI TOY ROOM","chore":"Put the toy sports cars and bikes back in the city garage","drop":"citygarage","item":"citytoys","seed":33223,"count":36,"time":172,"len":300,"gap":8,"enemies":["roomba","dog","rat"],"density":0.7,"lego":0.2,"movers":1,"theme":"cityroom","music":"cityradio","text":"UNCLE PETE: You, Isaac and Annie left toy supercars and bikes from your two cities everywhere! Park them in the garage. Sunset tidy-up!","difficultyIndex":16},
  {"name":"CHARGING ROOM CHAOS","chore":"Put the charging cables back on the cable organizer","drop":"cabledock","item":"chargecable","seed":35267,"count":37,"time":175,"len":310,"gap":8,"enemies":["zap","roomba","ant"],"density":0.7,"lego":0.2,"movers":1,"theme":"chargingroom","music":"charging","text":"MOM: You, Isaac and Annie left charging cables EVERYWHERE! Coil them up and put them on the organizer. Let's get this room fully charged!","difficultyIndex":17},
- {"name":"LEGO BUILDERS ROOM","chore":"Put the loose LEGO bricks in the storage bin","drop":"legobin","item":"legobrick","seed":11262026,"count":20,"time":180,"len":230,"gap":8,"enemies":["roomba","slime"],"density":0.5,"lego":0.15,"movers":1,"theme":"legoroom","music":"legosnap","text":"ISAAC: Our LEGO builds are everywhere! Pick up the colorful bricks and put them in the LEGO bin. We will help!","difficultyIndex":18,"playerIntro":"YOU: Let's build a clean room! Every brick goes in the LEGO bin."},
+ {"name":"LEGO BUILDERS ROOM","chore":"Put the loose LEGO bricks in the storage bin","drop":"legobin","item":"legobrick","seed":11262026,"count":20,"time":180,"len":230,"gap":8,"enemies":["roomba","slime"],"density":0.5,"lego":0.15,"movers":1,"theme":"legoroom","music":"legosnap","text":"ISAAC: Our LEGO builds are everywhere! Pick up the colorful bricks and put them in the LEGO bin. We will help!","difficultyIndex":17,"playerIntro":"YOU: Let's build a clean room! Every brick goes in the LEGO bin."},
  {"name":"HALLOWEEN HAUNT","chore":"Put the carved pumpkins in the pumpkin bucket","drop":"pumpkinbucket","item":"carvedpumpkin","seed":40001,"count":38,"time":178,"len":320,"gap":8,"enemies":["bat","spider","ghosty"],"density":0.7,"lego":0.2,"movers":1,"theme":"halloween","music":"halloween","text":"MOM: You, Isaac and Annie: put the carved pumpkins in the pumpkin bucket. Holiday cleanup time!","difficultyIndex":18},
- {"name":"THANKSGIVING FEAST","chore":"Return the pie slices to the feast table","drop":"pietable","item":"pieslice","seed":41014,"count":39,"time":181,"len":330,"gap":9,"enemies":["turkey"],"density":0.7,"lego":0.2,"movers":1,"theme":"thanksgiving","music":"thanksgiving","text":"MOM: You, Isaac and Annie: return the pie slices to the feast table. Holiday cleanup time!","difficultyIndex":19},
+ {"name":"THANKSGIVING FEAST","chore":"Return the pie slices to the feast table","drop":"pietable","item":"pieslice","seed":41014,"count":39,"time":181,"len":330,"gap":8,"enemies":["turkey"],"density":0.7,"lego":0.2,"movers":1,"theme":"thanksgiving","music":"thanksgiving","text":"MOM: You, Isaac and Annie: return the pie slices to the feast table. Holiday cleanup time!","difficultyIndex":18},
  {"name":"CHRISTMAS CHEER","chore":"Put the presents under the Christmas tree","drop":"gifttree","item":"gift","seed":42027,"count":40,"time":184,"len":340,"gap":9,"enemies":["roomba","cat","hamster"],"density":0.7,"lego":0.2,"movers":1,"theme":"christmas","music":"christmas","text":"MOM: You, Isaac and Annie: put the presents under the christmas tree. Holiday cleanup time!","difficultyIndex":19},
- {"name":"VALENTINES DAY LOVE","chore":"Put the valentines in the heart mailbox","drop":"heartbox","item":"valentinecard","seed":43040,"count":41,"time":187,"len":350,"gap":9,"enemies":["bubble","hamster","cat"],"density":0.7,"lego":0.2,"movers":1,"theme":"valentine","music":"valentine","text":"MOM: You, Isaac and Annie: put the valentines in the heart mailbox. Holiday cleanup time!","difficultyIndex":20},
+ {"name":"VALENTINES DAY LOVE","chore":"Put the valentines in the heart mailbox","drop":"heartbox","item":"valentinecard","seed":43040,"count":41,"time":187,"len":350,"gap":9,"enemies":["bubble","hamster","cat"],"density":0.7,"lego":0.2,"movers":1,"theme":"valentine","music":"valentine","text":"MOM: You, Isaac and Annie: put the valentines in the heart mailbox. Holiday cleanup time!","difficultyIndex":19},
  {"name":"ST PATRICKS DAY LUCK","chore":"Gather the shamrocks into the lucky pot","drop":"luckypot","item":"shamrock","seed":44053,"count":42,"time":190,"len":360,"gap":9,"enemies":["squirrel","hamster","weed"],"density":0.7,"lego":0.2,"movers":1,"theme":"stpatrick","music":"stpatrick","text":"MOM: You, Isaac and Annie: gather the shamrocks into the lucky pot. Holiday cleanup time!","difficultyIndex":20},
- {"name":"APRIL FOOLS DAY PRANKS","chore":"Put the prank toys back in the joke box","drop":"prankbox","item":"pranktoy","seed":45066,"count":43,"time":193,"len":370,"gap":9,"enemies":["chomper","roomba","bubble"],"density":0.7,"lego":0.2,"movers":1,"theme":"aprilfools","music":"aprilfools","text":"MOM: You, Isaac and Annie: put the prank toys back in the joke box. Holiday cleanup time!","difficultyIndex":21},
+ {"name":"APRIL FOOLS DAY PRANKS","chore":"Put the prank toys back in the joke box","drop":"prankbox","item":"pranktoy","seed":45066,"count":43,"time":193,"len":370,"gap":9,"enemies":["chomper","roomba","bubble"],"density":0.7,"lego":0.2,"movers":1,"theme":"aprilfools","music":"aprilfools","text":"MOM: You, Isaac and Annie: put the prank toys back in the joke box. Holiday cleanup time!","difficultyIndex":20},
  {"name":"EASTER EGG HUNT","chore":"Return the painted eggs to the Easter basket","drop":"eggbasket","item":"easteregg","seed":46079,"count":44,"time":196,"len":380,"gap":9,"enemies":["hamster","squirrel","bee"],"density":0.7,"lego":0.2,"movers":1,"theme":"easter","music":"easter","text":"MOM: You, Isaac and Annie: return the painted eggs to the easter basket. Holiday cleanup time!","difficultyIndex":21},
- {"name":"MOTHER'S DAY BLOOMS","chore":"Put the flower bouquets in Mom's vase","drop":"momvase","item":"bouquet","seed":48107,"count":45,"time":199,"len":390,"gap":10,"enemies":["bee","hamster","squirrel"],"density":0.7,"lego":0.2,"movers":1,"theme":"mothersday","music":"mothersday","text":"MOM: What lovely flowers! You, Isaac and Annie: gather the bouquets into my vase!","difficultyIndex":22},
+ {"name":"MOTHER'S DAY BLOOMS","chore":"Put the flower bouquets in Mom's vase","drop":"momvase","item":"bouquet","seed":48107,"count":45,"time":199,"len":390,"gap":9,"enemies":["bee","hamster","squirrel"],"density":0.7,"lego":0.2,"movers":1,"theme":"mothersday","music":"mothersday","text":"MOM: What lovely flowers! You, Isaac and Annie: gather the bouquets into my vase!","difficultyIndex":21},
  {"name":"FATHER'S DAY SURPRISE","chore":"Put the colorful ties on Dad's gift rack","drop":"dadrack","item":"necktie","seed":50147,"count":46,"time":202,"len":400,"gap":10,"enemies":["roomba","dog","hamster"],"density":0.7,"lego":0.2,"movers":1,"theme":"fathersday","music":"fathersday","text":"UNCLE PETE: So many ties! You, Isaac and Annie: put them on Dad's gift rack for Father's Day!","difficultyIndex":22},
- {"name":"BALCONY READING BREAK","chore":"Put the newspapers and magazines in the reading basket","drop":"readingbasket","item":"reading","seed":11272026,"count":22,"time":185,"len":235,"gap":5,"enemies":["bee","squirrel"],"density":0.4,"lego":0,"movers":1,"theme":"balcony","music":"blockgarden","difficultyIndex":9,"text":"MOM: We read on the balcony earlier! Put the newspapers and magazines in the basket before the breeze takes them away.","playerIntro":"YOU: Fresh air, a relaxing tune, and a little cleanup. Let's tidy the balcony!"},
+ {"name":"BALCONY READING BREAK","chore":"Put the newspapers and magazines in the reading basket","drop":"readingbasket","item":"reading","seed":11272026,"count":22,"time":185,"len":235,"gap":10,"enemies":["bee","squirrel"],"density":0.4,"lego":0,"movers":1,"theme":"balcony","music":"blockgarden","difficultyIndex":22,"text":"MOM: We read on the balcony earlier! Put the newspapers and magazines in the basket before the breeze takes them away.","playerIntro":"YOU: Fresh air, a relaxing tune, and a little cleanup. Let's tidy the balcony!"},
  {"name":"THE WHOLE HOUSE!!","chore":"Grab everything & dive on the couch","drop":"couch","item":"mix","seed":20024,"count":52,"time":220,"len":250,"gap":10,"enemies":["dust","roach","roomba","cat","dog","bee","rat","spider","bat","bubble","ant","hamster","zap","bzombie","bskel","bspider","tabby","husky","pom","mite","duck","goose","squirrel","weed","slime","hisser","swan","invader","chomper","ghosty","turkey"],"density":0.75,"lego":0.5,"movers":1,"theme":"house","music":"mix","text":"BOTH: We're turning onto our street RIGHT NOW.","difficultyIndex":23,"playerIntro":"YOU: Whole crew, one last cleanup! We've got this!"},
 ];
 // Optional practice room: appended so all existing room numbers stay unchanged.
@@ -3580,7 +3582,8 @@ function drawSibling(s,t){
           R(F(wx+2,3),oy+14,3,3,gl?N2:N);}                                                                   // glowing disc wheels
             }else{drawKidRaw(ox,oy,s.face,s.anim/2,!s.on,s.d.pal);R(ox-2,oy+15,15,2,s.k<2?"#ab47bc":s.d.pal.shirt);R(ox,oy+17,2,2,"#212121");R(ox+9,oy+17,2,2,"#212121");}
     });g.restore();
-    if(s.d.neon){text(s.d.name,s.x+6,by-11,6,"#e53935","center");text(s.d.name,s.x+5,by-12,6,"#42a5f5","center",false);} // Isaac: blue with a red shadow, his favorite colors
+    if(s.hideName){}
+    else if(s.d.neon){text(s.d.name,s.x+6,by-11,6,"#e53935","center");text(s.d.name,s.x+5,by-12,6,"#42a5f5","center",false);} // Isaac: blue with a red shadow, his favorite colors
     else text(s.d.name,s.x+5,by-(s.d.balloon?33:12),6,s.d.color,"center");
     const active=Object.keys(POWER_DEFS).filter(k=>s.powers?.[k]>0).map(k=>POWER_DEFS[k].code+Math.ceil(s.powers[k]));
     const status=active.slice(0,3).join(' ')+(active.length>3?' +'+(active.length-3):'');
@@ -3601,11 +3604,16 @@ function drawSpeechBubble(actor,line,world=true,width=124,size=6,accent){
  lines.forEach((l,i)=>text(l,x+w/2+1,y+3+i*(size+3),size,'#2b2140','center',false));
 }
 function drawRescueThanks(actor){
+ // Same look as drawSpeechBubble, but below the rescued character (Andrew is carrying them from above), tail pointing up.
  if(!(actor.rescueThanks>0))return;
- const w=84,x=Math.max(cam+2,Math.min(cam+W-w-2,actor.x+5-w/2)),y=Math.min(H-20,actor.y+(actor.h||20)+8);
- R(x-1,y-1,w+2,17,'#182b42');R(x,y,w,15,'#fff');
- R(actor.x+3,y-4,4,4,'#fff');text('W Andrew!',x+w/2,y+4,8,'#17635b','center',false);
+ g.font='6px '+FONT;const line='W Andrew!',w=Math.ceil(g.measureText(line).width)+12,h=14;
+ const x=Math.round(Math.max(cam+2,Math.min(cam+W-w-2,actor.x+5-w/2))),y=Math.round(Math.min(H-20,actor.y+(actor.h||20)+8)),tx=Math.round(Math.max(x+4,Math.min(x+w-8,actor.x+3)));
+ R(x+1,y-1,w-2,h+2,'#2b2140');R(x-1,y+1,w+2,h-2,'#2b2140');R(x+1,y,w-2,h,'#fffbef');R(x,y+1,w,h-2,'#fffbef');R(x+1,y+h-2,w-2,1,'#efe3c8');
+ R(x+1,y+1,2,h-2,'#a7ddff');
+ R(tx,y-2,4,2,'#fffbef');R(tx+1,y-4,2,2,'#fffbef');R(tx-1,y-2,1,2,'#2b2140');R(tx+4,y-2,1,2,'#2b2140');R(tx,y-4,1,2,'#2b2140');R(tx+3,y-4,1,2,'#2b2140');R(tx+1,y-5,2,1,'#2b2140');
+ text(line,x+w/2+1,y+4,6,'#2b2140','center',false);
 }
+
 function drawPlay(t){
   const th=lvl.theme;
   drawBackground(th,t);
@@ -3668,10 +3676,9 @@ function drawSplash(t){
     text("BELVOIR",W/2,46,24,"#ffffff","center");text("S T U D I O S",W/2,84,10,"#81d4fa","center");R(W/2-90,100,180,2,"#81d4fa");}
   g.globalAlpha=1;g.drawImage(fx,0,0);
 }
-function drawMenuSiblings(t,y,scale=1,jump=0){
-  const offsets=[-80,40,-40,80,-150];
+function drawMenuSiblings(t,y,scale=1,jump=0,offsets=[-80,40,-40,80,-150],hideName=false){
   g.save();g.translate(W/2,y);g.scale(scale,scale);
-  SIBS.forEach((d,k)=>drawSibling({k,d,x:offsets[k],y:jump/scale,face:offsets[k]>0?-1:1,anim:t*40,on:jump===0,inv:0},t));
+  SIBS.forEach((d,k)=>drawSibling({k,d,x:offsets[k],y:jump/scale,face:offsets[k]>0?-1:1,anim:t*40,on:jump===0,inv:0,hideName},t));
   g.restore();
 }
 function drawTitle(t){
@@ -3681,12 +3688,13 @@ function drawTitle(t){
   for(let y=170;y<H;y+=8)R(0,y,W,1,"#e5393566");
   const wob=Math.sin(t*3)*3;
   belvoirBadge(W/2-60,14);
-  text("CHORE",W/2,40+wob,32,"#ffeb3b","center");
-  text("RUSH!",W/2,78-wob,32,"#e53935","center");
-  text("BEAT THE PARENTS HOME",W/2,124,8,"#fff","center");
-  drawKid(W/2-5,150+Math.abs(Math.sin(t*5))*-14,1,t*40,Math.sin(t*5)>0.3,0);
-  drawMenuSiblings(t,148,1,-Math.abs(Math.sin(t*5))*14);
-  drawItem("toy",W/2-200,160+Math.cos(t*3)*3);drawItem("leaf",W/2+150,160+Math.sin(t*3)*3);
+  text("CHORE",W/2,36+wob,32,"#ffeb3b","center");
+  text("RUSH!",W/2,72-wob,32,"#e53935","center");
+  text("BEAT THE PARENTS HOME",W/2,110,8,"#fff","center");
+  // The crew jumps below the subtitle: no name tags here, and Annie (with her tall balloon) stands out at the side.
+  drawKid(W/2-5,150+Math.abs(Math.sin(t*5))*-9,1,t*40,Math.sin(t*5)>0.3,0);
+  drawMenuSiblings(t,148,1,-Math.abs(Math.sin(t*5))*9,[150,-40,-95,40,-150],true);
+  drawItem("toy",W/2-210,160+Math.cos(t*3)*3);drawItem("leaf",W/2+190,160+Math.sin(t*3)*3);
   if(!soundGate){const b=TRAINING_BTN;R(b.x,b.y,b.w,b.h,"#17635b");text("TRAINING ROOM (T)",W/2,b.y+4,6,"#b6fff1","center",false);}
   if(!soundGate){const b=POWER_LAB_BTN;R(b.x,b.y,b.w,b.h,"#274c73");text("POWER-UP LAB (B)",b.x+b.w/2,b.y+4,6,"#b6fff1","center",false);}
   if(!soundGate){const b=BAD_LAB_BTN;R(b.x,b.y,b.w,b.h,"#653753");text("BAD PICKUP LAB (V)",b.x+b.w/2,b.y+4,6,"#ffd4e9","center",false);}
@@ -3831,7 +3839,7 @@ function drawEnd(t){
 const BAD_LAB_BTN={x:30,y:180,w:132,h:14};
 const POWER_LAB_BTN={x:W/2+78,y:180,w:132,h:14};
 const TRAINING_BTN={x:W/2-66,y:180,w:132,h:14};
-const SELECT_BTN={x:W/2-62,y:209,w:124,h:13},CLEAR_SEL_BTN={x:W/2-62,y:232,w:124,h:13},SEL_COLS=6,SEL_W=78,SEL_H=Math.min(46,Math.floor((H-70)/Math.ceil(LEVELS.length/SEL_COLS))),SEL_X=(W-SEL_COLS*SEL_W)/2+2,SEL_Y=40;
+const SELECT_BTN={x:W/2-62,y:209,w:124,h:13},CLEAR_SEL_BTN={x:W/2-62,y:232,w:124,h:13},SEL_COLS=8,SEL_W=59,SEL_H=Math.min(34,Math.floor(180/Math.ceil(LEVELS.length/SEL_COLS))),SEL_X=(W-SEL_COLS*SEL_W)/2+3,SEL_Y=30;
 let selIdx=0;
 const inBox=(x,y,b)=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;
 const selRect=i=>({x:SEL_X+(i%SEL_COLS)*SEL_W,y:SEL_Y+Math.floor(i/SEL_COLS)*SEL_H,w:SEL_W-6,h:SEL_H-6});
@@ -3852,17 +3860,20 @@ function selectTap(x,y){
   for(let i=0;i<LEVELS.length;i++)if(inBox(x,y,selRect(i))){if(selIdx===i||stateT>0.2)playFromSelect(i);return;}
   if(y>H-24){state='title';stateT=0;}
 }
+// Level select: a compact grid (number + item icon per card) with the highlighted level's full name and chore in a
+//  panel below, so long names are never squeezed into the cards. Optional practice rooms are tinted teal.
 function drawSelect(t){
   R(0,0,W,H,"#1a1040");for(let i=0;i<40;i++){const x=(i*97+t*15)%W,y=(i*53)%H;R(x,y,1,1,"#5c4db1");}
-  text("LEVEL SELECT",W/2,12,12,"#ffeb3b","center");
-  LEVELS.forEach((L,i)=>{const b=selRect(i),on=i===selIdx;
-    R(b.x-1,b.y-1,b.w+2,b.h+2,on?"#ffeb3b":"#000");R(b.x,b.y,b.w,b.h,on?"#3d2a8a":"#261a5c");
-    text(String(i+1),b.x+4,b.y+4,8,on?"#ffeb3b":"#fff","left",false);
-    drawItem(L.item==='mix'?'trash':L.item,b.x+b.w-20,b.y+3,t,false);
-    g.font='6px '+FONT;const words=L.name.split(' ');let line='',yy=b.y+(SEL_H<40?17:21);
-    for(const w of words){const test=line?line+' '+w:w;if(g.measureText(test).width>b.w-6&&line){text(line,b.x+3,yy,6,"#cfd8dc","left",false);line=w;yy+=SEL_H<40?6:8;}else line=test;}
-    if(line&&yy<b.y+b.h-4)text(line,b.x+3,yy,6,"#cfd8dc","left",false);});
-  text("ARROWS + ENTER TO PLAY   ESC OR TAP HERE: BACK",W/2,H-14,6,"#aaa","center",false);
+  text("LEVEL SELECT",W/2,8,12,"#ffeb3b","center");
+  LEVELS.forEach((L,i)=>{const b=selRect(i),on=i===selIdx,extra=L.training||L.testLab;
+    R(b.x-1,b.y-1,b.w+2,b.h+2,on?"#ffeb3b":"#000");R(b.x,b.y,b.w,b.h,on?"#3d2a8a":extra?"#14423f":"#261a5c");
+    text(String(i+1),b.x+4,b.y+4,8,on?"#ffeb3b":extra?"#b6fff1":"#fff","left",false);
+    drawItem(L.item==='mix'?'trash':L.item,b.x+b.w-19,b.y+Math.max(2,(b.h-16)/2),t,false);});
+  const L=LEVELS[selIdx],py=SEL_Y+Math.ceil(LEVELS.length/SEL_COLS)*SEL_H+2;
+  R(14,py,W-28,38,"#000");R(15,py+1,W-30,36,"#2a1d66");
+  text((L.training||L.testLab?"PRACTICE":"LEVEL "+(selIdx+1))+":  "+L.name,W/2,py+6,8,"#ffeb3b","center",false);
+  text(L.chore,W/2,py+22,6,"#cfd8dc","center",false);
+  text("ARROWS + ENTER TO PLAY   ESC OR TAP HERE: BACK",W/2,H-10,6,"#aaa","center",false);
   g.drawImage(fx,0,0);
 }
 

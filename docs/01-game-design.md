@@ -48,7 +48,7 @@ Every 2D room has five bonuses placed above flat ground: shield, speed, magnet a
 | Double jump | Jump again in mid-air | JUMP again |
 | Duck | Down or S | DUCK |
 | Start / continue | Enter, Space, click or tap | Tap |
-| Level select (title or Chore Complete screen) | L, arrows, Enter, Esc | Tap LEVEL SELECT, tap a level |
+| Level select (title or Chore Complete screen) | L, arrows, Enter, Esc; mouse hover highlights a level | Tap LEVEL SELECT, tap a level |
 | Pause | P or Esc | — |
 | Mute | M | — |
 

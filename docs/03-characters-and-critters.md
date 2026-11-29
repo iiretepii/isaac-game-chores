@@ -73,37 +73,37 @@ Speeds are in pixels per second; critters run about 6% faster per `difficultyInd
 
 | Key | Critter | Movement | Speed | Levels |
 |---|---|---|---|---|
-| `dust` | Dust bunny | walk | 30 | 8, 14, 17, 23, 44 |
-| `roach` | Cockroach | walk | 55 | 8, 14, 15, 18, 44 |
-| `roomba` | Robot vacuum | walk | 75 | 3, 7, 9, 13, 26, 28, 29, 31, 32, 33, 34, 37, 40, 43, 44 |
-| `cat` | Cat | walk | 50 | 6, 9, 18, 19, 22, 37, 38, 44 |
-| `dog` | Dog | walk + hop | 90 | 7, 10, 22, 32, 43, 44 |
-| `rat` | Rat | walk | 65 | 3, 13, 22, 23, 24, 32, 44 |
-| `bee` | Bee | fly | 40 | 5, 10, 13, 41, 42, 44 |
-| `spider` | Spider | walk | 60 | 15, 16, 17, 18, 23, 24, 35, 44 |
-| `bat` | Bat | fly | 55 | 5, 24, 35, 44 |
-| `bubble` | Soap bubble | fly | 35 | 4, 5, 6, 14, 15, 19, 21, 38, 40, 44 |
-| `zap` | Lightning bolt | fly (jittery) | 65 | 20, 21, 33, 44 |
-| `ant` | Ant | walk | 70 | 16, 19, 33, 44 |
-| `hamster` | Hamster | walk + hop | 85 | 6, 16, 17, 25, 28, 37, 38, 39, 41, 42, 43, 44 |
-| `mite` | Dust mite | walk | 45 | 22, 44 |
-| `bzombie` | Blocky zombie | walk | 32 | 1, 30, 44 |
-| `bskel` | Blocky skeleton | walk | 42 | 1, 30, 44 |
-| `bspider` | Blocky spider | walk | 62 | 1, 30, 44 |
-| `hisser` | Hissing bush-block (original; flashes when near) | walk | 38 | 1, 30, 44 |
-| `tabby` | Orange tabby cat | walk | 50 | 2, 25, 44 |
-| `husky` | Husky | walk + hop | 72 | 2, 44 |
-| `pom` | Pomeranian | walk + hop | 80 | 2, 25, 44 |
-| `duck` | Duck | walk | 40 | 4, 12, 44 |
-| `turkey` | Turkey (fan tail, blue head, red wattle) | walk | 52 | 7, 36, 44 |
-| `goose` | Goose (flashes HONK) | walk | 60 | 12, 26, 44 |
-| `swan` | Swan | walk | 35 | 12, 44 |
-| `invader` | Pixel space invader (original 8-bit alien, legs flick every frame) | fly | 45 | 27, 31, 44 |
-| `chomper` | Yellow chomper that opens and closes its mouth, munching dots | walk | 72 | 3, 27, 40, 44 |
-| `ghosty` | Cyan arcade ghost with a wavy hem and eyes that look where it goes | walk | 52 | 27, 29, 31, 35, 44 |
-| `squirrel` | Squirrel | walk + hop | 85 | 4, 12, 26, 29, 39, 41, 42, 44 |
-| `weed` | Walking weed | walk | 38 | 11, 39, 44 |
-| `slime` | Slime | walk | 42 | 21, 28, 34, 44 |
+| `dust` | Dust bunny | walk | 30 | 8, 14, 17, 23, 45 |
+| `roach` | Cockroach | walk | 55 | 8, 14, 15, 18, 45 |
+| `roomba` | Robot vacuum | walk | 75 | 3, 7, 9, 13, 26, 28, 29, 31, 32, 33, 34, 37, 40, 43, 45 |
+| `cat` | Cat | walk | 50 | 6, 9, 18, 19, 22, 37, 38, 45 |
+| `dog` | Dog | walk + hop | 90 | 7, 10, 22, 32, 43, 45 |
+| `rat` | Rat | walk | 65 | 3, 13, 22, 23, 24, 32, 45 |
+| `bee` | Bee | fly | 40 | 5, 10, 13, 41, 42, 44, 45 |
+| `spider` | Spider | walk | 60 | 15, 16, 17, 18, 23, 24, 35, 45 |
+| `bat` | Bat | fly | 55 | 5, 24, 35, 45 |
+| `bubble` | Soap bubble | fly | 35 | 4, 5, 6, 14, 15, 19, 21, 38, 40, 45 |
+| `zap` | Lightning bolt | fly (jittery) | 65 | 20, 21, 33, 45 |
+| `ant` | Ant | walk | 70 | 16, 19, 33, 45 |
+| `hamster` | Hamster | walk + hop | 85 | 6, 16, 17, 25, 28, 37, 38, 39, 41, 42, 43, 45 |
+| `mite` | Dust mite | walk | 45 | 22, 45 |
+| `bzombie` | Blocky zombie | walk | 32 | 1, 30, 45 |
+| `bskel` | Blocky skeleton | walk | 42 | 1, 30, 45 |
+| `bspider` | Blocky spider | walk | 62 | 1, 30, 45 |
+| `hisser` | Hissing bush-block (original; flashes when near) | walk | 38 | 1, 30, 45 |
+| `tabby` | Orange tabby cat | walk | 50 | 2, 25, 45 |
+| `husky` | Husky | walk + hop | 72 | 2, 45 |
+| `pom` | Pomeranian | walk + hop | 80 | 2, 25, 45 |
+| `duck` | Duck | walk | 40 | 4, 12, 45 |
+| `turkey` | Turkey (fan tail, blue head, red wattle) | walk | 52 | 7, 36, 45 |
+| `goose` | Goose (flashes HONK) | walk | 60 | 12, 26, 45 |
+| `swan` | Swan | walk | 35 | 12, 45 |
+| `invader` | Pixel space invader (original 8-bit alien, legs flick every frame) | fly | 45 | 27, 31, 45 |
+| `chomper` | Yellow chomper that opens and closes its mouth, munching dots | walk | 72 | 3, 27, 40, 45 |
+| `ghosty` | Cyan arcade ghost with a wavy hem and eyes that look where it goes | walk | 52 | 27, 29, 31, 35, 45 |
+| `squirrel` | Squirrel | walk + hop | 85 | 4, 12, 26, 29, 39, 41, 42, 44, 45 |
+| `weed` | Walking weed | walk | 38 | 11, 39, 45 |
+| `slime` | Slime | walk | 42 | 21, 28, 34, 45 |
 
 ## Chore Items and Drop-offs
 
@@ -152,8 +152,11 @@ Speeds are in pixels per second; critters run about 6% faster per `difficultyInd
 | Mother's Day Blooms | `bouquet` (colorful tied flowers) | `momvase` (Mom's vase on a table) |
 | Father's Day Surprise | `necktie` (striped ties in four colors) | `dadrack` (Dad's gift rack) |
 | Andrew's Sky Room | `flyingtoy` (toy planes, helicopters and kites) | `toyhangar` |
+| Balcony Reading Break | `reading`: alternating `newspaper` / `magazine` | `readingbasket` (reading basket) |
 | The Whole House!! | `mix` (including the same colorful `pillow` collectibles as Living Room) | `couch` (reuses `creamcouch` with matching red, yellow and blue throw pillows) |
 | Training Room (optional) | `toy` | `toychest` |
+| Power-Up Testing Room (optional) | `toy` | `toychest` |
+| Bad Pickup Testing Lab (optional) | `toy` | `toychest` |
 
 Some sprites change by position (`itemSeed`), including paint-bucket colors, robot-part shapes (gear, head, claw, battery), weight types (dumbbell, kettlebell, plate), towel colors, pillows and game controllers.
 

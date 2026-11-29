@@ -44,7 +44,7 @@ Each entry in `STYLES` is `{name, bpm, spb, bar, bars, play(step, time, stepDura
 | `legosnap` | *Snap Together Stomp* (original) | 132 | 4 | 16 | 16 | LEGO Builders Room | `music/34-lego-room.mp3` |
 | `money` | *Winter (8-Bit) – Vivaldi* | 116 | 4 | 16 | 16 | Money Room Millions | `music/28-money-room.mp3` |
 | `grandprix` | *Castle Cup Celebration* (original) | 144 | 2 | 8 | 16 | MarioKart Toy Room | `music/29-kart-toy-room.mp3` |
-| `blockgarden` | *Lanterns in the Block Garden* (original) | 72 | 2 | 8 | 8 | Minecraft Block Room | `music/30-minecraft-room.mp3` |
+| `blockgarden` | *Lanterns in the Block Garden* (original) | 72 | 2 | 8 | 8 | Minecraft Block Room, Balcony Reading Break | `music/30-minecraft-room.mp3` |
 | `obby` | *Checkpoint Champions* (original) | 132 | 4 | 16 | 16 | Roblox Avatar Roundup | `music/31-roblox-room.mp3` |
 | `cityradio` | *Two Cities, One Sunset* (original) | 108 | 4 | 16 | 16 | GTA V + VI Toy Room | `music/32-gta-room.mp3` |
 | `charging` | *Fully Charged* (original) | 128 | 4 | 16 | 16 | Charging Room Chaos | `music/33-charging-room.mp3` |
@@ -57,9 +57,9 @@ Each entry in `STYLES` is `{name, bpm, spb, bar, bars, play(step, time, stepDura
 | `easter` | *Springtime Hop* (original) | 120 | 4 | 16 | 16 | Easter Egg Hunt | `music/41-easter.mp3` |
 | `mothersday` | *Bouquets for Mom* (original) | 96 | 4 | 16 | 16 | Mother'S Day Blooms | `music/42-mothersday.mp3` |
 | `fathersday` | *Dads Day Groove* (original) | 124 | 4 | 16 | 16 | Father'S Day Surprise | `music/43-fathersday.mp3` |
-| `mix` | *Greatest Hits Medley* | — | — | — | — | The Whole House!! | `music/44-whole-house-medley.mp3` |
-| `finale` | *Jubilee for a Job Well Done* | 148 | 2 | 8 | 24 | Ending screen | `music/45-ending-jubilee.mp3` |
-| `sad` | *Grounded Until Forever* | 66 | 2 | 8 | 8 | "Parents are home!" fail screen (starts about 3 s after the honk and the lose jingle) | `music/46-fail-screen.mp3` |
+| `mix` | *Greatest Hits Medley* | — | — | — | — | The Whole House!! | `music/45-whole-house-medley.mp3` |
+| `finale` | *Jubilee for a Job Well Done* | 148 | 2 | 8 | 24 | Ending screen | `music/46-ending-jubilee.mp3` |
+| `sad` | *Grounded Until Forever* | 66 | 2 | 8 | 8 | "Parents are home!" fail screen (starts about 3 s after the honk and the lose jingle) | `music/47-fail-screen.mp3` |
 
 ## Volume Leveling
 
@@ -69,7 +69,7 @@ Each style has a `gain` trim (the `STYLE_GAIN` table) so that every song plays a
 
 `MIX` is the Whole House medley: a short "greatest hits" list of nine iconic songs, *Radical Rock* (Isaac's Room), *Once Upon a Tidy Room* (Annie's Room), *Paint the Town (Tie-Dye)!* (Arts & Crafts), *Wag Wag Woof Woof!* (Pet Room), *Radical Race Rock* (Race Track), *Press Start to Clean!* (Game Room), *Winter (8-Bit) – Vivaldi* (Money Room), *Snap Together Stomp* (LEGO Room) and *A Very Merry Medley* (Christmas). The scheduler plays one song at a time: the first `SAMPLER_BARS = 4` bars of each, at that song's own tempo, time signature, rubato and gain trim, with a record scratch and cymbal crash at each change. The loop is about 54 seconds and must stay under 1 minute. Individual rooms keep their full songs. Title, victory and fail-screen songs are not part of it. The last-15-seconds speedup still applies.
 
-**Rule:** keep `MIX` short. The medley loop (the sum of 4 bars of each song) must stay under 60 seconds; check it before adding a song, and re-record `music/44-whole-house-medley.mp3` after any change. The 3D fork retains its separate audio snapshot unless explicitly updated.
+**Rule:** keep `MIX` short. The medley loop (the sum of 4 bars of each song) must stay under 60 seconds; check it before adding a song, and re-record `music/45-whole-house-medley.mp3` after any change. The 3D fork retains its separate audio snapshot unless explicitly updated.
 
 ## Instruments
 

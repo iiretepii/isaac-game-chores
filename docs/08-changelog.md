@@ -584,3 +584,11 @@ Grouped by milestone. See `git log` for every commit.
 ## 2026-11-28 — Twenty-three bad pickup types
 
 - Added Power Drain and Critter Lure, bringing bad types to 23 to match the 23 good power-up types. Included illustrative lab setups and retained equal per-room good/bad counts.
+
+### Review fixes after the power-up, bad-pickup and Balcony update
+- **Difficulty:** the Balcony Reading Break (Level 44) had 5-tile gaps next to 10-tile neighbors. Every room's `difficultyIndex` and `gap` were recomputed for 45 levels, so the climb is steady again. Checks: every pit and climb is clearable, every level has its full item count, and every drop-off sits on solid ground.
+- **MP3 numbering:** files were renumbered to match levels after the Balcony insertion: `45-whole-house-medley.mp3`, `46-ending-jubilee.mp3`, `47-fail-screen.mp3`. The Balcony shares the Minecraft room's song.
+- **Level select redesign:** an 8-column grid of number + icon cards, with the highlighted level's full name and chore in a panel below. Names were being cut off or not shown (Level 6 had no name) with 48 entries. Practice rooms are tinted teal, and mouse hover highlights cards.
+- **Title screen:** the crew no longer overlaps "BEAT THE PARENTS HOME". Name tags are hidden on the title only, Annie and her balloon stand at the side, the jump is lower and the title text moved up a little.
+- **W Andrew! bubble:** restyled to match the other speech bubbles (cream, outline, color stripe, upward tail), still below the rescued character.
+- **Docs:** critter level lists regenerated; items table rows added for the Balcony and both labs; level-select layout documented.
