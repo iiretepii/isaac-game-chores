@@ -381,7 +381,7 @@ The toy chest accepts delivery on contact with its visible lid or body once all 
 
 ### Bad pickups
 
-Normal chore rooms now have the same number of bad pickups as good power-up pickups, separate from chores and power-ups. They have a red warning mark. Whoever touches one gets its penalty; helpers never pass theirs to the player.
+Bad pickups are rare: **1 per level at the start, rising to 2 and then 3 near the end** (never more than the good power-ups), separate from chores and power-ups. Each one glows with a **pulsing red aura and a red outline**, so it is easy to tell apart and avoid. Whoever touches one gets its penalty; helpers never pass theirs to the player.
 
 | Bad pickup | Effect | Time |
 |---|---|---|
@@ -425,4 +425,4 @@ These bring the total to **23 bad pickups**. Each penalty belongs only to its co
 | Power Drain | Active good-power timers run twice as fast. Disabled powers keep their saved time. | 5 |
 | Critter Lure | Nearby awake critters move toward the collector through clear paths. | 6 |
 
-There are now **23 good power-up types and 23 bad pickup types**. Normal rooms still contain equal numbers of good and bad pickups. In the bad lab, Power Drain grants the tester Speed Boost so its faster timer is visible, and Critter Lure spawns a practice critter.
+There are now **23 good power-up types and 23 bad pickup types**. Normal rooms have only a few bad pickups (1–3 per level), far fewer than good ones. In the bad lab, Power Drain grants the tester Speed Boost so its faster timer is visible, and Critter Lure spawns a practice critter.

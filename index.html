@@ -1647,7 +1647,8 @@ function badOn(a,kind){return (a.bad?.[kind]||0)>0;}
 function makeBadPickups(level){
  if(level.L.training)return [];
  const out=[],kinds=Object.keys(BAD_DEFS),used=[];
- const count=level.powerups.length;
+ // Only a few bad pickups: 1 per level early on, rising to 3 by the end (difficulty step 0-23), never more than the good ones.
+ const count=Math.min(level.powerups.length,1+Math.round(2*Math.min(1,(level.L.difficultyIndex??level.idx)/23)));
  for(let i=0;i<count;i++){
   const desired=Math.round(level.cols*(i+1)/(count+1)),options=[];
   for(let c=12;c<level.cols-14;c++){const h=level.ground[c],r=ROWS-h;
@@ -3620,7 +3621,12 @@ function drawPlay(t){
   drawTiles(th,t);
   g.save();g.translate(-Math.round(cam),0);
   drawDrop(lvl.drop,P.carry>=lvl.total,t);
-  for(const trap of lvl.badPickups||[])if(!trap.got&&Math.abs(trap.x-cam-W/2)<W)outlined(trap.x,trap.y,(x,y)=>drawBadIcon(trap.kind,x,y));
+  for(const trap of lvl.badPickups||[])if(!trap.got&&Math.abs(trap.x-cam-W/2)<W){
+    // A pulsing red aura and red outline mark every bad pickup as "don't touch".
+    const pulse=0.5+0.5*Math.sin(t*6+trap.x*0.05),cx=trap.x+8,cy=trap.y+8;
+    g.save();g.globalAlpha=0.35+0.25*pulse;const rg=g.createRadialGradient(cx,cy,2,cx,cy,15+3*pulse);
+    rg.addColorStop(0,'rgba(255,40,40,0.95)');rg.addColorStop(0.55,'rgba(230,0,20,0.55)');rg.addColorStop(1,'rgba(200,0,0,0)');g.fillStyle=rg;g.fillRect(cx-20,cy-20,40,40);g.restore();
+    outlined(trap.x,trap.y,(x,y)=>drawBadIcon(trap.kind,x,y),1,1,'#c4001a');}
   for(const bonus of lvl.powerups||[])if(!bonus.got&&Math.abs(bonus.x-cam-W/2)<W)outlined(bonus.x,bonus.y+Math.round(Math.sin(t*3)*1),(x,y)=>drawPowerIcon(bonus.kind,x,y));
   for(const it of lvl.items)if(!it.got&&Math.abs(it.x-cam-W/2)<W)drawItem(it.kind,it.x,it.y+Math.sin(t*4+it.bob)*2,t);
   for(const e of lvl.enemies)if(Math.abs(e.x-cam-W/2)<W)drawEnemy(e,t);

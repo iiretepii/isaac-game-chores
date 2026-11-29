@@ -592,3 +592,7 @@ Grouped by milestone. See `git log` for every commit.
 - **Title screen:** the crew no longer overlaps "BEAT THE PARENTS HOME". Name tags are hidden on the title only, Annie and her balloon stand at the side, the jump is lower and the title text moved up a little.
 - **W Andrew! bubble:** restyled to match the other speech bubbles (cream, outline, color stripe, upward tail), still below the rescued character.
 - **Docs:** critter level lists regenerated; items table rows added for the Balcony and both labs; level-select layout documented.
+
+### Fewer, clearly marked bad pickups
+- Bad pickups are much rarer: 1 per level for Levels 1–11, 2 for Levels 12–34, and 3 for Levels 35–45. Before, each room had as many bad pickups as good ones (5–15). The count follows the difficulty curve and never exceeds the good power-ups.
+- Every bad pickup now has a pulsing red aura and a red outline, so it is obvious it should be avoided.
