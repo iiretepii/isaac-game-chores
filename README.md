@@ -172,7 +172,7 @@ Daniel’s Monster Jam Room is level 3, and Colin’s Surf Shack is level 4, And
 | 36 | **Thanksgiving Feast** | Return the pie slices to the feast table | 39 | 181s | turkey | Original Harvest Home Hop |
 | 37 | **Christmas Cheer** | Put the presents under the Christmas tree | 40 | 184s | roomba, cat, hamster | Festive Christmas carol medley |
 | 38 | **Valentines Day Love** | Put the valentines in the heart mailbox | 41 | 187s | bubble, hamster, cat | Original Hearts Together |
-| 39 | **St Patricks Day Luck** | Gather the shamrocks into the lucky pot | 42 | 190s | squirrel, hamster, weed | Original Lucky Clover Jig |
+| 39 | **St Patricks Day Luck** | Gather the shamrocks into the lucky pot | 42 | 190s | squirrel, hamster, weed | Irish folk medley (jig, polka, reel) |
 | 40 | **April Fools Day Pranks** | Put the prank toys back in the joke box | 43 | 193s | chomper, roomba, bubble | Original Whoops-a-Daisy |
 | 41 | **Easter Egg Hunt** | Return the painted eggs to the Easter basket | 44 | 196s | hamster, squirrel, bee | Original Springtime Hop |
 | 42 | **Mother'S Day Blooms** | Put the flower bouquets in Mom's vase | 45 | 199s | bee, hamster, squirrel | Bouquets for Mom |
@@ -235,7 +235,7 @@ Inside the game itself, all the music is generated live in the browser with the 
 | Thanksgiving Feast | [*Harvest Home Hop*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/36-thanksgiving.mp3) | Original holiday tune |
 | Christmas Cheer | [*A Very Merry Medley*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/37-christmas.mp3) | A fast, festive medley of public-domain carols: *Jingle Bells*, a calmer *Silent Night*, *Deck the Halls*, *We Wish You a Merry Christmas* (with galloping reindeer bells) and a big brassy *Joy to the World* finale. Sleigh bells run all the way through and harp sweeps link the songs |
 | Valentines Day Love | [*Hearts Together*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/38-valentine.mp3) | Original holiday tune |
-| St Patricks Day Luck | [*Lucky Clover Jig*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/39-stpatrick.mp3) | Original holiday tune |
+| St Patricks Day Luck | [*Céilí in the Kitchen*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/39-stpatrick.mp3) | A lively medley of traditional Irish folk tunes (public domain): *The Irish Washerwoman* (jig), *The Rakes of Mallow* (polka) and *Drowsy Maggie* (reel). Fiddle with quick grace-note "cuts", a tin whistle joining the second time through, bouzouki-style strums, bass and a bodhrán frame drum, with a drum roll between tunes |
 | April Fools Day Pranks | [*Whoops-a-Daisy*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/40-aprilfools.mp3) | Original holiday tune |
 | Easter Egg Hunt | [*Springtime Hop*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/41-easter.mp3) | Original holiday tune |
 | Mother'S Day Blooms | [*Bouquets for Mom*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/42-mothersday.mp3) | Original gentle flower-day melody |

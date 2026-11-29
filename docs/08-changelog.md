@@ -602,3 +602,7 @@ Grouped by milestone. See `git log` for every commit.
 - Ground helpers now cross pits with a guaranteed "big hop" arc to the far bank (`startHelperLeap`). A safety catch (`helperFallingIntoPit`) hops a helper who is falling with nothing below to the nearest bank. In the same 30 s test, rescues dropped to 0 on every tested level.
 - Andrew's rescue messages ("I GOT YOU!", "W Andrew!", "SAVED BY ANDREW!", "Happy to help!") now appear only when he rescues the player; helper rescues are quiet.
 - Side effect: helpers no longer lose time falling, so they collect more when they rush near the end of the timer.
+
+### St. Patrick's Day: Irish folk medley
+- St Patricks Day Luck now plays *Céilí in the Kitchen*, a lively medley of traditional Irish tunes (public domain): *The Irish Washerwoman* (jig), *The Rakes of Mallow* (polka) and *Drowsy Maggie* (reel), each played twice. It has a fiddle with grace-note cuts, a tin whistle on the repeats, bouzouki-style strums, bass and bodhrán. It replaces *Lucky Clover Jig*.
+- Each tune was checked to fill its bars exactly. Chords were fixed so every note on a beat fits (A minor in the Washerwoman, C under the polka's "ed", and E minor 7 / D in the reel). Trim 1.86 (about −34.6 dB RMS). Re-recorded `music/39-stpatrick.mp3`.

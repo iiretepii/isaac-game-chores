@@ -52,7 +52,7 @@ Each entry in `STYLES` is `{name, bpm, spb, bar, bars, play(step, time, stepDura
 | `thanksgiving` | *Harvest Home Hop* (original) | 106 | 4 | 16 | 16 | Thanksgiving Feast | `music/36-thanksgiving.mp3` |
 | `christmas` | *A Very Merry Medley* (public-domain carols) | 160 | 4 | 16 | 41 | Christmas Cheer | `music/37-christmas.mp3` |
 | `valentine` | *Hearts Together* (original) | 96 | 4 | 16 | 16 | Valentines Day Love | `music/38-valentine.mp3` |
-| `stpatrick` | *Lucky Clover Jig* (original) | 144 | 4 | 16 | 16 | St Patricks Day Luck | `music/39-stpatrick.mp3` |
+| `stpatrick` | *Céilí in the Kitchen* (traditional Irish, public domain) | 120 | 4 | 16 | 30 | St Patricks Day Luck | `music/39-stpatrick.mp3` |
 | `aprilfools` | *Whoops-a-Daisy* (original) | 138 | 4 | 16 | 16 | April Fools Day Pranks | `music/40-aprilfools.mp3` |
 | `easter` | *Springtime Hop* (original) | 120 | 4 | 16 | 16 | Easter Egg Hunt | `music/41-easter.mp3` |
 | `mothersday` | *Bouquets for Mom* (original) | 96 | 4 | 16 | 16 | Mother'S Day Blooms | `music/42-mothersday.mp3` |
@@ -137,4 +137,16 @@ The new Mom’s Room and Uncle Pete’s Room recordings measured approximately �
 ### Christmas medley
 
 `STYLES.christmas` is *A Very Merry Medley*: Jingle Bells, Silent Night, Deck the Halls, We Wish You a Merry Christmas and Joy to the World, all public domain. *Rudolph the Red-Nosed Reindeer* (1949) is still under copyright, so *We Wish You a Merry Christmas* stands in for it. Each carol is a `SONGS` entry with a melody (`[midi, sixteenths]`) that fills whole bars exactly, plus one chord string per bar. `"F/G"` splits a bar into equal parts, and `"C/G7/C/C"` gives one chord per beat. *We Wish* has a one-beat `pickup`. Per-song speed (`rub`) keeps Silent Night calmer. Before changing it, check three things: each melody's length equals `pickup + bars × bar length`, the chord list has one entry per bar, and every melody note on a beat belongs to its chord. Trim `gain: 1.95` (about −34.5 dB RMS, like the other holiday songs).
+
+### St. Patrick's Day medley
+
+`STYLES.stpatrick` is *Céilí in the Kitchen*, built from three traditional Irish tunes in `IRISH_TUNES`. Each tune is written in folk-tune shorthand (ABC notation), converted to `[midi, sixteenths]`, and played twice:
+
+| Tune | Type | Key | Bar | Speed (`rub`) |
+|---|---|---|---|---|
+| *The Irish Washerwoman* | jig (6/8, 2-eighth pickup) | G | 12 sixteenths | 0.6 |
+| *The Rakes of Mallow* | polka (2/4) | G | 8 sixteenths | 0.8 |
+| *Drowsy Maggie* | reel (4/4) | E dorian | 16 sixteenths | 0.56 |
+
+The fiddle (`fiddle`) adds a short grace-note "cut" before notes of a quarter or longer. A tin whistle (`flute` an octave up) joins the second time through. Accompaniment is a bass note and a `bodhran` hit on each beat, with bouzouki-style `pluck` chords between. Chords are one string per bar (`"Em/D"` splits it), using G, D, C, Am, Em and Em7. Before changing it, check that each tune fills `pickup + bars × bar` exactly and that every melody note on a beat belongs to its chord. A four-step bodhrán roll links the tunes, and a final E minor chord closes the loop (about 42 s). Trim `gain: 1.86` (about −34.6 dB RMS).
 
