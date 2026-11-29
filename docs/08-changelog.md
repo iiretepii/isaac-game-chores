@@ -596,3 +596,9 @@ Grouped by milestone. See `git log` for every commit.
 ### Fewer, clearly marked bad pickups
 - Bad pickups are much rarer: 1 per level for Levels 1–11, 2 for Levels 12–34, and 3 for Levels 35–45. Before, each room had as many bad pickups as good ones (5–15). The count follows the difficulty curve and never exceeds the good power-ups.
 - Every bad pickup now has a pulsing red aura and a red outline, so it is obvious it should be avoided.
+
+### Helpers stop falling into gaps; quieter rescues
+- On harder levels, helpers fell into the wide gaps constantly: about 38 Andrew rescues in 30 s of rush time on Easter, and 17 in the Whole House. Each rescue put up to four messages on screen, and rescued helpers were dropped back behind the same gap.
+- Ground helpers now cross pits with a guaranteed "big hop" arc to the far bank (`startHelperLeap`). A safety catch (`helperFallingIntoPit`) hops a helper who is falling with nothing below to the nearest bank. In the same 30 s test, rescues dropped to 0 on every tested level.
+- Andrew's rescue messages ("I GOT YOU!", "W Andrew!", "SAVED BY ANDREW!", "Happy to help!") now appear only when he rescues the player; helper rescues are quiet.
+- Side effect: helpers no longer lose time falling, so they collect more when they rush near the end of the timer.

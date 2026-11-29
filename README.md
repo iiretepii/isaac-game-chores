@@ -323,11 +323,13 @@ During a rescue the passenger stays visible below Andrew, follows his slow retur
 
 Choose **Training Room (T)** on the title screen, press **T**, or pick it in Level Select. Practice moving, double jumping, ducking and power-ups, then collect six toys and deliver them to the chest. There is no time limit, no critters or LEGO hazards, and Andrew can rescue you over the two practice gaps. The family follows along while leaving the toys for you to collect. Completing training returns to the title; the original 45-room adventure keeps its order and ending. Training uses the existing *Press Start to Clean!* music.
 
-Whoever Andrew rescues says **“W Andrew!”** in a speech bubble attached to that character during the carry and briefly after landing.
+**Helpers don't fall into gaps.** When a ground helper (Annie, Isaac, Daniel or Colin) reaches a pit, they cross it with a guaranteed "big hop": a smooth arc to the far bank. If a normal jump ever leaves one falling with nothing below, they hop to the nearest solid ground instead. The wide late-game gaps stay a challenge for you, while the helpers keep up without needing constant rescues.
+
+When Andrew rescues **you**, he calls "I GOT YOU!", you say **“W Andrew!”** in a speech bubble during the carry and briefly after landing, and a "SAVED BY ANDREW!" note floats up. Rescues of other helpers are quiet: just a puff and the carry back, with no messages.
 
 Sibling and cousin greetings, cleanup lines, power-up announcements and Andrew’s rescue calls appear in small speech bubbles attached to their speaker. Helpers **take turns**: only one helper bubble shows at a time, other lines wait in a short queue (stale lines are dropped), and each line shows for at most about 2 seconds. Bubbles are compact cream boxes in a small font with a thin outline, a tail, and a stripe in the speaker's color. A helper's pickup floats a small "+1" in their color. Family room introductions show a speech bubble beside the speaking character; parent phone messages stay in the intro panel.
 
-After the rescued character says “W Andrew!”, Andrew replies **“Happy to help!”** in his own speech bubble. The reply follows after a short pause and pauses with the game.
+After you say “W Andrew!”, Andrew replies **“Happy to help!”** in his own speech bubble. The reply follows after a short pause and pauses with the game.
 
 ### Crew artwork gallery
 

@@ -1846,15 +1846,14 @@ function andrewRescue(actor){
  const from={x:actor.x,y:Math.min(actor.y,H-48)};
  actor.h=actor===P?14:20;actor.duck=false;actor.jumps=0;
  const to={x:lastSafe.x,y:lastSafe.y+14-actor.h-4};
- actor.rescueThanks=3.6;
+ actor.rescueThanks=actor===P?3.6:0;
  actor.rescueCarry={from,to,elapsed:0};actor.x=from.x;actor.y=from.y;
  actor.vx=actor.vy=0;actor.on=false;actor.ride=null;actor.inv=2;
  andrew.rest=0;andrew.rescueT=ANDREW_RESCUE_TIME;
  updateAndrewCarries(0);
  puff(from.x,from.y,'#d2efff',14,90);
- const name=actor===P?'YOU':actor.d.name;say('ANDREW: I GOT '+name+'!',2);
- andrew.rescueReplyDelay=.9;
- popText(actor.x-12,actor.y-16,'SAVED BY ANDREW!','#d2efff');SFX.boing();return true;
+ if(actor===P){say('ANDREW: I GOT YOU!',2);andrew.rescueReplyDelay=.9;popText(actor.x-12,actor.y-16,'SAVED BY ANDREW!','#d2efff');}   // helper rescues are quiet: just the puff and carry
+ SFX.boing();return true;
 }
 function updateAndrewCarries(dt){
  const andrew=sibs.find(s=>s.d.name==='ANDREW');if(!andrew)return;
@@ -2020,7 +2019,35 @@ function moveFlyingHelper(s,dt,tx,moving){
   }
 }
 // Sibling vehicles share terrain physics: gravity, solid walls, hops and moving platforms.
+// Helpers (not the player) cross pits with a guaranteed "big hop": a smooth arc from the edge to the far bank. The
+//  wide late-game gaps stay a challenge for the player, but helpers no longer fall in and need rescuing over and over.
+function startHelperLeap(s,dir){
+ const w=10,c0=Math.floor((s.x+w/2)/T);let c=c0+dir,n=0;
+ while(c>0&&c<lvl.cols-1&&lvl.ground[c]&&n<3){c+=dir;n++;}                 // walk to the first open column ahead
+ if(lvl.ground[c])return false;
+ let bank=c;while(bank>0&&bank<lvl.cols-1&&!lvl.ground[bank]&&Math.abs(bank-c)<18)bank+=dir;
+ if(!lvl.ground[bank])return false;
+ const toX=(dir>0?bank*T+4:(bank+1)*T-w-4),toY=(ROWS-lvl.ground[bank])*T-(s.h||20),dist=Math.abs(toX-s.x);
+ s.leap={fromX:s.x,fromY:s.y,toX,toY,t:0,dur:Math.max(0.45,Math.min(1,dist/220)),peak:34+dist*0.08};
+ s.face=dir;s.on=false;s.ride=null;s.vy=0;puff(s.x+5,s.y+(s.h||20),'#ffffff',4,40);return true;
+}
+// Safety catch: a helper falling with no ground or moving platform below hops to the nearest bank (ahead first).
+function helperFallingIntoPit(s){
+ if(s.on||s.ride||!(s.vy>120)||s.rescueCarry)return false;
+ const c=Math.floor((s.x+5)/T);if(lvl.ground[c])return false;
+ if(lvl.movers.some(m=>s.x+10>m.x-8&&s.x<m.x+m.w+8&&m.y>=s.y))return false;
+ for(const dir of [s.face||1,-(s.face||1)]){let bank=c;while(bank>0&&bank<lvl.cols-1&&!lvl.ground[bank]&&Math.abs(bank-c)<18)bank+=dir;
+  if(lvl.ground[bank]){const w=10,toX=dir>0?bank*T+4:(bank+1)*T-w-4,toY=(ROWS-lvl.ground[bank])*T-(s.h||20),dist=Math.abs(toX-s.x);
+   s.leap={fromX:s.x,fromY:s.y,toX,toY,t:0,dur:Math.max(0.4,Math.min(0.9,dist/220)),peak:Math.max(20,s.y-toY+24)};s.face=dir;s.vy=0;puff(s.x+5,s.y+10,'#ffffff',4,40);return true;}}
+ return false;
+}
+function updateHelperLeap(s,dt){
+ const L=s.leap;L.t=Math.min(L.dur,L.t+dt);const f=L.t/L.dur;
+ s.x=L.fromX+(L.toX-L.fromX)*f;s.y=L.fromY+(L.toY-L.fromY)*f-Math.sin(f*Math.PI)*L.peak;s.anim+=dt*60;
+ if(f>=1){s.leap=null;s.y=L.toY;s.vy=0;s.on=true;s.jumps=0;}
+}
 function moveSibling(s,dt,tx,moving){
+  if(s.leap||helperFallingIntoPit(s)){updateHelperLeap(s,dt);return;}
   if(badOn(s,'turbo')||badOn(s,'wind')){tx=s.x+(badOn(s,'wind')?1:s.face||1)*80;moving=true;}
   if(badOn(s,'ice')){s.slideTx=s.slideTx??s.x;s.slideTx+=(tx-s.slideTx)*Math.min(1,dt*2);tx=s.slideTx;}else s.slideTx=null;
   if(s.d.fly&&!['race','kartroom'].includes(lvl.L.theme)){moveFlyingHelper(s,dt,tx,moving);return;}
@@ -2043,6 +2070,7 @@ function moveSibling(s,dt,tx,moving){
     const rampAhead=ghostRampY(s,s.x+w/2)!==null;
     const wall=!rampAhead&&(solid(front,foot-1)||solid(front,foot-2));
     const gap=tileAt(front,foot)==='.'&&tileAt(front,foot+1)==='.'&&ghostBridgeY(s,front*T+T/2)===null;
+    if(gap&&s.on&&dir&&moving&&!s.duck&&!badOn(s,'nojump')&&startHelperLeap(s,dir))return;
     const above=!rampAhead&&s.target&&s.target.y+16<s.y&&Math.abs(dx)<64;
     const critter=lvl.enemies.some(e=>e.alive&&(e.x+e.w/2-(s.x+w/2))*dir>0&&Math.abs(e.x-s.x)<(s.d.ace?70:44)&&Math.abs(e.y-(s.y+h))<24);
     const legoCol=Math.floor((s.x+w/2+dir*(sp*0.14+8))/T);
