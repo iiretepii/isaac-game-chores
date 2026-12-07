@@ -1304,6 +1304,30 @@ STYLES.legosnap={name:"SNAP TOGETHER STOMP",bpm:132,spb:4,bar:16,bars:16,gain:1.
    if(s16%4===2)brickSnap(t,build?1.3:1);
    if(bar===11&&s16>=8)brickSnap(t,0.8+0.1*(s16-8));                      // snapping faster into the return of the tune
    if(last&&s16===4){for(let k=0;k<6;k++)brickSnap(t+k*d*0.5,1.4);ch.forEach(x=>pluck(x+12,d*6,t+d*3,0.03,0.3,5200));}}};
+// TROPHIES AND MEDALS ROOM: "Champions' Parade", an original triumphant march in B-flat major: a fanfare opening, a
+//  bold trumpet tune doubled by horns, an oom-pah tuba, marching snare with rolls, bass drum, crash cymbals, a broad
+//  rising second strain with glockenspiel sparkle, and a big final chord with a timpani roll.
+const CHAMP_CH={Bb:[58,62,65],F:[57,60,65],Eb:[58,63,67],Gm:[58,62,67],Cm:[60,63,67]},CHAMP_RT={Bb:34,F:41,Eb:39,Gm:43,Cm:36};
+const CHAMP_CHORDS=['Bb','F','Bb','Eb','Bb','F','Gm','F','Bb','Eb','Bb','Cm','Bb','F','Eb/F','Bb'];
+const CHAMP_MEL=[[70,0,70,74,77,-1,-1,-1],[72,0,72,77,81,-1,-1,-1],[82,-1,77,-1,74,77,82,-1],[79,-1,75,-1,70,-1,0,0],
+ [77,0,77,79,77,-1,74,-1],[72,-1,77,-1,81,-1,84,-1],[82,-1,79,-1,74,-1,79,-1],[81,-1,-1,-1,77,0,0,0],
+ [70,0,74,77,82,-1,77,-1],[75,-1,79,-1,82,-1,79,-1],[77,-1,82,-1,86,-1,82,-1],[84,-1,79,-1,75,-1,79,-1],
+ [77,-1,74,77,82,-1,86,-1],[84,-1,81,-1,77,-1,72,-1],[82,-1,79,-1,81,-1,84,-1],[82,-1,-1,-1,0,0,0,0]];
+const champChord=(bar,e)=>{const parts=CHAMP_CHORDS[bar].split('/');return parts[Math.floor(e/(8/parts.length))];};
+STYLES.champions={name:"CHAMPIONS' PARADE",bpm:116,spb:2,bar:8,bars:16,gain:0.77,
+  play(i,t,d){const li=i%128,e=li%8,bar=li>>3,cn=champChord(bar,e),ch=CHAMP_CH[cn],r=CHAMP_RT[cn],strain2=bar>=8,last=bar===15;
+   // trumpet melody doubled by horns a sixth below; glockenspiel sparkle in the second strain
+   const m=CHAMP_MEL[bar][e];if(m>0){let n=1;while(e+n<8&&CHAMP_MEL[bar][e+n]===-1)n++;const len=d*n*(n>1?0.95:0.7);
+     trumpet(m,len,t,0.06);let h=m-3;while(h>m-9&&!ch.some(x=>x%12===h%12))h--;horn(h,len,t,0.025);if(strain2)celesta(m+12,len,t,0.018);}
+   // oom-pah: tuba on beats 1 and 3, brass chord stabs on 2 and 4
+   if(!last||e===0){if(e===0||e===4)tuba(r+(e===4?7:0),d*1.6,t,0.22);if(e===2||e===6)ch.forEach(x=>horn(x,d*0.9,t,0.016));}
+   // marching percussion
+   if(e===0||e===4)kick(t,0.3);
+   if(e%2===1)snare(t,0.07);if(e===2||e===6)snare(t,0.12);
+   if(bar===7&&e>=4)for(let k=0;k<4;k++)snare(t+k*d/4,0.05+0.02*k);                    // roll into the second strain
+   if(e===0&&(bar===0||bar===2||bar===8||bar===14))crash(t);
+   if(last&&e===0){crash(t);[46,58,62,65,70,74,77,82].forEach(x=>x<55?tuba(x,d*6,t,0.2):trumpet(x,d*6,t,0.03));for(let k=0;k<12;k++)tom(t+k*d*0.25,90);}}};
+
 // Whole House medley: a short "greatest hits" of iconic songs from the game, 4 bars each, about 54 s per loop.
 const MIX=["rock","princess","punkska","pets","racerock","chiptune","money","legosnap","christmas"];
 let music={on:false,style:'pop',step:0,next:0,seg:0,segStep:0,cycle:0};
@@ -1356,18 +1380,19 @@ const LEVELS=[
  {"name":"TECH ROOM TROUBLE","chore":"Bring the robot parts to the robot workbench","drop":"workbench","item":"robot","seed":14959,"count":24,"time":137,"len":202,"gap":6,"enemies":["zap"],"density":0.75,"lego":0.35,"movers":1,"theme":"tech","music":"silly","text":"UNCLE PETE: Isaac took the robot apart AGAIN. Put it back together before Mom sees the sparks!","difficultyIndex":10},
  {"name":"SCIENCE LAB SCRAMBLE","chore":"Collect the test tubes and return them to the lab rack","drop":"labrack","item":"testtube","seed":15972,"count":25,"time":140,"len":204,"gap":6,"enemies":["slime","bubble","zap"],"density":0.7,"lego":0.2,"movers":1,"theme":"science","music":"science","text":"UNCLE PETE: The experiment went BOING! You, Isaac and Annie: test tubes back in the rack. Watch out for runaway slime!","difficultyIndex":10},
  {"name":"WORKOUT ROOM WORKOUT","chore":"Put the weights back on the weight rack","drop":"weightrack","item":"weight","seed":16985,"count":26,"time":143,"len":205,"gap":6,"enemies":["rat","cat","dog","mite"],"density":0.76,"lego":0.35,"movers":1,"theme":"gym","music":"workout","text":"UNCLE PETE: I left my weights ALL over the workout room. Rack 'em up! Feel the burn!","difficultyIndex":11},
- {"name":"THE SPOOKY BASEMENT","chore":"Move the wet shirts to the dryer","drop":"dryer","item":"shirt","seed":17998,"count":27,"time":146,"len":207,"gap":7,"enemies":["spider","rat","dust"],"density":0.66,"lego":0.3,"movers":1,"theme":"basement","music":"romantic","text":"UNCLE PETE: The washer is in the basement. Don't mind the spiders. Mostly.","difficultyIndex":12},
+ {"name":"THE SPOOKY BASEMENT","chore":"Move the wet shirts to the dryer","drop":"dryer","item":"shirt","seed":17998,"count":27,"time":146,"len":207,"gap":6,"enemies":["spider","rat","dust"],"density":0.66,"lego":0.3,"movers":1,"theme":"basement","music":"romantic","text":"UNCLE PETE: The washer is in the basement. Don't mind the spiders. Mostly.","difficultyIndex":11},
  {"name":"ATTIC OF ANTIQUES","chore":"Pack the ornaments in the old trunk","drop":"trunk","item":"ornament","seed":19011,"count":28,"time":149,"len":210,"gap":7,"enemies":["bat","spider","rat"],"density":0.7,"lego":0.35,"movers":1,"theme":"attic","music":"baroque","text":"MOM: Holiday ornaments go back in the attic trunk. Watch out for bats!","difficultyIndex":12},
- {"name":"PET ROOM PANDEMONIUM","chore":"Gather the pet toys and put them in the pet toy basket","drop":"petbasket","item":"chewtoy","seed":20017,"count":29,"time":152,"len":212,"gap":7,"enemies":["hamster","tabby","pom"],"density":0.66,"lego":0.3,"movers":1,"theme":"pets","music":"pets","text":"MOM: The pets threw a party! Squeaky toys EVERYWHERE. Basket, please. And the hamster got out AGAIN!","difficultyIndex":13},
+ {"name":"PET ROOM PANDEMONIUM","chore":"Gather the pet toys and put them in the pet toy basket","drop":"petbasket","item":"chewtoy","seed":20017,"count":29,"time":152,"len":212,"gap":7,"enemies":["hamster","tabby","pom"],"density":0.66,"lego":0.3,"movers":1,"theme":"pets","music":"pets","text":"MOM: The pets threw a party! Squeaky toys EVERYWHERE. Basket, please. And the hamster got out AGAIN!","difficultyIndex":12},
  {"name":"RACE TRACK RUMBLE","chore":"Roll the tires back onto the tire shelf","drop":"tirerack","item":"tire","seed":21030,"count":30,"time":154,"len":214,"gap":7,"enemies":["roomba","squirrel","goose"],"density":0.7,"lego":0.3,"movers":1,"theme":"race","music":"racerock","text":"UNCLE PETE: Pit stop chaos! Tires all over the track. Get them back on the shelf before the next lap!","difficultyIndex":13,"playerIntro":"YOU: Pit crew, let's roll! These tires belong on the shelf."},
- {"name":"GAME ROOM GLITCH","chore":"Put the game controllers back on the game shelf","drop":"gameshelf","item":"videogame","seed":22043,"count":31,"time":157,"len":216,"gap":7,"enemies":["invader","chomper","ghosty"],"density":0.72,"lego":0.3,"movers":1,"theme":"gameroom","music":"chiptune","text":"UNCLE PETE: I said ONE more game! Now there are controllers everywhere... and something just crawled out of the TV!","difficultyIndex":14},
+ {"name":"GAME ROOM GLITCH","chore":"Put the game controllers back on the game shelf","drop":"gameshelf","item":"videogame","seed":22043,"count":31,"time":157,"len":216,"gap":7,"enemies":["invader","chomper","ghosty"],"density":0.72,"lego":0.3,"movers":1,"theme":"gameroom","music":"chiptune","text":"UNCLE PETE: I said ONE more game! Now there are controllers everywhere... and something just crawled out of the TV!","difficultyIndex":13},
  {"name":"MONEY ROOM MILLIONS","chore":"Pick up the coins and put them back in the coin chest","drop":"coinchest","item":"coin","seed":25089,"count":32,"time":160,"len":260,"gap":7,"enemies":["hamster","roomba","slime"],"density":0.7,"lego":0.25,"movers":1,"theme":"money","music":"money","text":"UNCLE PETE: The coin chest tipped over! You, Isaac and Annie: every coin back in the chest. Time to cash in!","difficultyIndex":14},
- {"name":"MARIOKART TOY ROOM","chore":"Put the toy karts and bikes back in the display garage","drop":"kartgarage","item":"kartbike","seed":27115,"count":33,"time":163,"len":270,"gap":8,"enemies":["roomba","squirrel","ghosty"],"density":0.7,"lego":0.25,"movers":1,"theme":"kartroom","music":"grandprix","text":"MOM: You, Isaac and Annie left MarioKart toy karts AND bikes everywhere! Park them in the display garage. Ready, set, tidy!","difficultyIndex":15,"playerIntro":"YOU: Ready, set, tidy! I'm parking every toy kart and bike."},
+ {"name":"MARIOKART TOY ROOM","chore":"Put the toy karts and bikes back in the display garage","drop":"kartgarage","item":"kartbike","seed":27115,"count":33,"time":163,"len":270,"gap":7,"enemies":["roomba","squirrel","ghosty"],"density":0.7,"lego":0.25,"movers":1,"theme":"kartroom","music":"grandprix","text":"MOM: You, Isaac and Annie left MarioKart toy karts AND bikes everywhere! Park them in the display garage. Ready, set, tidy!","difficultyIndex":14,"playerIntro":"YOU: Ready, set, tidy! I'm parking every toy kart and bike."},
  {"name":"MINECRAFT BLOCK ROOM","chore":"Put the toy diamond blocks back in the storage chest","drop":"blockchest","item":"diamondblock","seed":29143,"count":34,"time":166,"len":280,"gap":8,"enemies":["bzombie","bskel","bspider","hisser"],"density":0.7,"lego":0.2,"movers":1,"theme":"blockroom","music":"blockgarden","text":"UNCLE PETE: You, Isaac and Annie built a Minecraft world across the room! Toy diamond blocks back in the chest before Mom steps on one!","difficultyIndex":15,"playerIntro":"YOU: Diamond blocks in the chest! No creeper is stopping this cleanup."},
- {"name":"ROBLOX AVATAR ROUNDUP","chore":"Put the toy Roblox avatars back on the display shelf","drop":"avatarshelf","item":"avatar","seed":31181,"count":35,"time":169,"len":290,"gap":8,"enemies":["roomba","invader","ghosty"],"density":0.7,"lego":0.2,"movers":1,"theme":"obbyroom","music":"obby","text":"MOM: You, Isaac and Annie left Roblox avatar toys all over the room! Return every little builder to the shelf. Checkpoint: tidy!","difficultyIndex":16},
+ {"name":"ROBLOX AVATAR ROUNDUP","chore":"Put the toy Roblox avatars back on the display shelf","drop":"avatarshelf","item":"avatar","seed":31181,"count":35,"time":169,"len":290,"gap":8,"enemies":["roomba","invader","ghosty"],"density":0.7,"lego":0.2,"movers":1,"theme":"obbyroom","music":"obby","text":"MOM: You, Isaac and Annie left Roblox avatar toys all over the room! Return every little builder to the shelf. Checkpoint: tidy!","difficultyIndex":15},
  {"name":"GTA V + VI TOY ROOM","chore":"Put the toy sports cars and bikes back in the city garage","drop":"citygarage","item":"citytoys","seed":33223,"count":36,"time":172,"len":300,"gap":8,"enemies":["roomba","dog","rat"],"density":0.7,"lego":0.2,"movers":1,"theme":"cityroom","music":"cityradio","text":"UNCLE PETE: You, Isaac and Annie left toy supercars and bikes from your two cities everywhere! Park them in the garage. Sunset tidy-up!","difficultyIndex":16},
- {"name":"CHARGING ROOM CHAOS","chore":"Put the charging cables back on the cable organizer","drop":"cabledock","item":"chargecable","seed":35267,"count":37,"time":175,"len":310,"gap":8,"enemies":["zap","roomba","ant"],"density":0.7,"lego":0.2,"movers":1,"theme":"chargingroom","music":"charging","text":"MOM: You, Isaac and Annie left charging cables EVERYWHERE! Coil them up and put them on the organizer. Let's get this room fully charged!","difficultyIndex":17},
+ {"name":"CHARGING ROOM CHAOS","chore":"Put the charging cables back on the cable organizer","drop":"cabledock","item":"chargecable","seed":35267,"count":37,"time":175,"len":310,"gap":8,"enemies":["zap","roomba","ant"],"density":0.7,"lego":0.2,"movers":1,"theme":"chargingroom","music":"charging","text":"MOM: You, Isaac and Annie left charging cables EVERYWHERE! Coil them up and put them on the organizer. Let's get this room fully charged!","difficultyIndex":16},
  {"name":"LEGO BUILDERS ROOM","chore":"Put the loose LEGO bricks in the storage bin","drop":"legobin","item":"legobrick","seed":11262026,"count":20,"time":180,"len":230,"gap":8,"enemies":["roomba","slime"],"density":0.5,"lego":0.15,"movers":1,"theme":"legoroom","music":"legosnap","text":"ISAAC: Our LEGO builds are everywhere! Pick up the colorful bricks and put them in the LEGO bin. We will help!","difficultyIndex":17,"playerIntro":"YOU: Let's build a clean room! Every brick goes in the LEGO bin."},
+ {"name":"TROPHIES AND MEDALS ROOM","chore":"Put the trophies and medals back on the trophy shelf","drop":"trophyshelf","item":"awards","seed":12072026,"count":24,"time":188,"len":240,"gap":8,"enemies":["mouse","cat","dog","hamster","parrot"],"density":0.6,"lego":0.15,"movers":1,"theme":"trophyroom","music":"champions","text":"MOM: All your trophies and medals fell off the shelf! Every one goes back on the trophy shelf, champ!","difficultyIndex":17},
  {"name":"HALLOWEEN HAUNT","chore":"Put the carved pumpkins in the pumpkin bucket","drop":"pumpkinbucket","item":"carvedpumpkin","seed":40001,"count":38,"time":178,"len":320,"gap":8,"enemies":["bat","spider","ghosty"],"density":0.7,"lego":0.2,"movers":1,"theme":"halloween","music":"halloween","text":"MOM: You, Isaac and Annie: put the carved pumpkins in the pumpkin bucket. Holiday cleanup time!","difficultyIndex":18},
  {"name":"THANKSGIVING FEAST","chore":"Return the pie slices to the feast table","drop":"pietable","item":"pieslice","seed":41014,"count":39,"time":181,"len":330,"gap":8,"enemies":["turkey"],"density":0.7,"lego":0.2,"movers":1,"theme":"thanksgiving","music":"thanksgiving","text":"MOM: You, Isaac and Annie: return the pie slices to the feast table. Holiday cleanup time!","difficultyIndex":18},
  {"name":"CHRISTMAS CHEER","chore":"Put the presents under the Christmas tree","drop":"gifttree","item":"gift","seed":42027,"count":40,"time":184,"len":340,"gap":9,"enemies":["roomba","cat","hamster"],"density":0.7,"lego":0.2,"movers":1,"theme":"christmas","music":"christmas","text":"MOM: You, Isaac and Annie: put the presents under the christmas tree. Holiday cleanup time!","difficultyIndex":19},
@@ -1378,7 +1403,7 @@ const LEVELS=[
  {"name":"MOTHER'S DAY BLOOMS","chore":"Put the flower bouquets in Mom's vase","drop":"momvase","item":"bouquet","seed":48107,"count":45,"time":199,"len":390,"gap":9,"enemies":["bee","hamster","squirrel"],"density":0.7,"lego":0.2,"movers":1,"theme":"mothersday","music":"mothersday","text":"MOM: What lovely flowers! You, Isaac and Annie: gather the bouquets into my vase!","difficultyIndex":21},
  {"name":"FATHER'S DAY SURPRISE","chore":"Put the colorful ties on Dad's gift rack","drop":"dadrack","item":"necktie","seed":50147,"count":46,"time":202,"len":400,"gap":10,"enemies":["roomba","dog","hamster"],"density":0.7,"lego":0.2,"movers":1,"theme":"fathersday","music":"fathersday","text":"UNCLE PETE: So many ties! You, Isaac and Annie: put them on Dad's gift rack for Father's Day!","difficultyIndex":22},
  {"name":"BALCONY READING BREAK","chore":"Put the newspapers and magazines in the reading basket","drop":"readingbasket","item":"reading","seed":11272026,"count":22,"time":185,"len":235,"gap":10,"enemies":["bee","squirrel"],"density":0.4,"lego":0,"movers":1,"theme":"balcony","music":"blockgarden","difficultyIndex":22,"text":"MOM: We read on the balcony earlier! Put the newspapers and magazines in the basket before the breeze takes them away.","playerIntro":"YOU: Fresh air, a relaxing tune, and a little cleanup. Let's tidy the balcony!"},
- {"name":"THE WHOLE HOUSE!!","chore":"Grab everything & dive on the couch","drop":"couch","item":"mix","seed":20024,"count":52,"time":220,"len":250,"gap":10,"enemies":["dust","roach","roomba","cat","dog","bee","rat","spider","bat","bubble","ant","hamster","zap","bzombie","bskel","bspider","tabby","husky","pom","mite","duck","goose","squirrel","weed","slime","hisser","swan","invader","chomper","ghosty","turkey"],"density":0.75,"lego":0.5,"movers":1,"theme":"house","music":"mix","text":"BOTH: We're turning onto our street RIGHT NOW.","difficultyIndex":23,"playerIntro":"YOU: Whole crew, one last cleanup! We've got this!"},
+ {"name":"THE WHOLE HOUSE!!","chore":"Grab everything & dive on the couch","drop":"couch","item":"mix","seed":20024,"count":52,"time":220,"len":250,"gap":10,"enemies":["dust","roach","roomba","cat","dog","bee","rat","spider","bat","bubble","ant","hamster","zap","bzombie","bskel","bspider","tabby","husky","pom","mite","duck","goose","squirrel","weed","slime","hisser","swan","invader","chomper","ghosty","turkey","mouse","parrot"],"density":0.75,"lego":0.5,"movers":1,"theme":"house","music":"mix","text":"BOTH: We're turning onto our street RIGHT NOW.","difficultyIndex":23,"playerIntro":"YOU: Whole crew, one last cleanup! We've got this!"},
 ];
 // Optional practice room: appended so all existing room numbers stay unchanged.
 LEVELS.push({name:'TRAINING ROOM',training:true,chore:'Collect 6 toys and put them in the chest',drop:'toychest',item:'toy',seed:1126,count:6,time:300,len:110,gap:6,enemies:[],density:0,lego:0,movers:0,theme:'living',music:'chiptune',difficultyIndex:0,text:'ANDREW: Let us practice! Move, jump twice, duck and try the power-ups. I will catch you over gaps. No time limit!'});
@@ -1390,6 +1415,7 @@ const BAD_LAB_IDX=LEVELS.length-1;
 
 const THEMES={
  balcony:{sky:"#b7dcf2",wall2:"#91bad8",ground:"#a87953",top:"#e8bd87",plat:"#8f714f",ptop:"#f0d4aa"},
+ trophyroom:{sky:"#3a2346",wall2:"#2c1a36",ground:"#7a4a2c",top:"#e0b33f",plat:"#8a5a32",ptop:"#f3d36b"},
  legoroom:{sky:"#bce6f7",wall2:"#91c8df",ground:"#348148",top:"#72bc50",plat:"#d64b39",ptop:"#ffce54"},
  andrewroom:{sky:"#89c9e8",wall2:"#70b3dc",ground:"#b5906e",top:"#f1dfb6",plat:"#7d9fc1",ptop:"#d6eff9"},
  momroom:{sky:"#c5a5cc",wall2:"#b08ab9",ground:"#806174",top:"#f2d4e7",plat:"#b79066",ptop:"#f3d4a3"},
@@ -1435,7 +1461,7 @@ const THEMES={
  gameroom:{sky:"#1a1033",wall2:"#140c29",ground:"#311b92",top:"#00e5ff",plat:"#ff4081",ptop:"#ff80ab"},
  house:{sky:"#2b2d6e",wall2:"#25275e",ground:"#5d3a8a",top:"#b388ff",plat:"#00897b",ptop:"#4db6ac"},
 };
-const ITEM_NAMES={reading:"newspapers and magazines",newspaper:"newspapers",magazine:"magazines",legobrick:"LEGO bricks",flyingtoy:"flying toys",jewelry:"jewelry pieces",bearsgear:"Bears gear",monstertrucktoy:"toy monster trucks",surfboardtoy:"toy surfboards",bouquet:"flower bouquets",necktie:"colorful ties","carvedpumpkin":"carved pumpkins","pieslice":"pie slices","gift":"presents","valentinecard":"valentines","shamrock":"shamrocks","pranktoy":"prank toys","easteregg":"painted Easter eggs",chargecable:"charging cables",citytoys:"toy sports cars and bikes",sportscar:"toy sports cars",cruiserbike:"toy bikes",avatar:"toy Roblox avatars",diamondblock:"toy diamond blocks",kartbike:"toy karts and bikes",toykart:"toy karts",toybike:"toy bikes",coin:"coins",pillow:"pillows",videogame:"game controllers",tire:"tires",chewtoy:"pet toys",book:"books",testtube:"test tubes",oldflower:"weeds",paint:"paint buckets",robot:"robot parts",weight:"weights",towel:"towels",dragon:"dragons",doll:"dolls",sock:"socks",dish:"dishes",toy:"toys",leaf:"leaves",trash:"trash",shirt:"shirts",undies:"undies",poop:"poops",paper:"papers",score:"scores",ornament:"ornaments",mix:"things"};
+const ITEM_NAMES={awards:"trophies and medals",trophy:"trophies",medal:"medals",reading:"newspapers and magazines",newspaper:"newspapers",magazine:"magazines",legobrick:"LEGO bricks",flyingtoy:"flying toys",jewelry:"jewelry pieces",bearsgear:"Bears gear",monstertrucktoy:"toy monster trucks",surfboardtoy:"toy surfboards",bouquet:"flower bouquets",necktie:"colorful ties","carvedpumpkin":"carved pumpkins","pieslice":"pie slices","gift":"presents","valentinecard":"valentines","shamrock":"shamrocks","pranktoy":"prank toys","easteregg":"painted Easter eggs",chargecable:"charging cables",citytoys:"toy sports cars and bikes",sportscar:"toy sports cars",cruiserbike:"toy bikes",avatar:"toy Roblox avatars",diamondblock:"toy diamond blocks",kartbike:"toy karts and bikes",toykart:"toy karts",toybike:"toy bikes",coin:"coins",pillow:"pillows",videogame:"game controllers",tire:"tires",chewtoy:"pet toys",book:"books",testtube:"test tubes",oldflower:"weeds",paint:"paint buckets",robot:"robot parts",weight:"weights",towel:"towels",dragon:"dragons",doll:"dolls",sock:"socks",dish:"dishes",toy:"toys",leaf:"leaves",trash:"trash",shirt:"shirts",undies:"undies",poop:"poops",paper:"papers",score:"scores",ornament:"ornaments",mix:"things"};
 
 function rngf(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
@@ -1526,13 +1552,14 @@ function buildLevel(idx){
   const items=[],n=Math.min(L.count,cand.length);
   const used=new Set();
   for(let i=0;i<n;i++){let k=Math.round(i*(cand.length-1)/Math.max(1,n-1));while(used.has(k))k++;used.add(k);const s=cand[k];
-    const kinds=["dragon","doll","dish","toy","leaf","trash","shirt","ornament","undies","poop","paper","score","paint","robot","weight","towel","oldflower","testtube","book","chewtoy","tire","videogame","pillow","coin","toykart","toybike","diamondblock","avatar","sportscar","cruiserbike","chargecable","carvedpumpkin","pieslice","gift","valentinecard","shamrock","pranktoy","easteregg","bouquet","necktie","monstertrucktoy","surfboardtoy","jewelry","bearsgear","flyingtoy"];
-    items.push({x:s.x*T,y:s.row*T-1,w:16,h:16,kind:L.item==='reading'?(i%2?'magazine':'newspaper'):L.item==='mix'?kinds[i%kinds.length]:L.item==='kartbike'?(i%2?'toybike':'toykart'):L.item==='citytoys'?(i%2?'cruiserbike':'sportscar'):L.item,got:false,bob:rng()*6});}
+    const kinds=["trophy","medal","dragon","doll","dish","toy","leaf","trash","shirt","ornament","undies","poop","paper","score","paint","robot","weight","towel","oldflower","testtube","book","chewtoy","tire","videogame","pillow","coin","toykart","toybike","diamondblock","avatar","sportscar","cruiserbike","chargecable","carvedpumpkin","pieslice","gift","valentinecard","shamrock","pranktoy","easteregg","bouquet","necktie","monstertrucktoy","surfboardtoy","jewelry","bearsgear","flyingtoy"];
+    items.push({x:s.x*T,y:s.row*T-1,w:16,h:16,kind:L.item==='reading'?(i%2?'magazine':'newspaper'):L.item==='mix'?kinds[i%kinds.length]:L.item==='awards'?(i%2?'medal':'trophy'):L.item==='kartbike'?(i%2?'toybike':'toykart'):L.item==='citytoys'?(i%2?'cruiserbike':'sportscar'):L.item,got:false,bob:rng()*6});}
   const enemies=[];
-  eSpots.filter(s=>s.x>14&&s.x<cols-10).forEach(s=>{
-    const type=L.enemies[ri(0,L.enemies.length-1)];
+  // The first critters cycle through the level's list so every listed type shows up; the rest are random.
+  eSpots.filter(s=>s.x>14&&s.x<cols-10).forEach((s,n)=>{
+    const pick=ri(0,L.enemies.length-1),type=n<L.enemies.length?L.enemies[n]:L.enemies[pick];
     const e={type,x:s.x*T,y:s.row*T+4,w:14,h:12,vx:-1,vy:0,alive:true,t:rng()*6,dead:0};
-    if(type==='bee'||type==='bat'||type==='bubble'||type==='zap'||type==='invader'){e.y=(s.row-2)*T;e.by=e.y;e.vx=-1;}
+    if(type==='bee'||type==='bat'||type==='bubble'||type==='zap'||type==='invader'||type==='parrot'){e.y=(s.row-2)*T;e.by=e.y;e.vx=-1;}
     enemies.push(e);
   });
   const dh=ground[cols-6];
@@ -1968,8 +1995,8 @@ function updateEnemies(dt){
     if(lure)e.vx=lure.x+5>=e.x+e.w/2?1:-1;
     const enemyDt=dt*enemyPowerScale(e);
     e.t+=enemyDt;
-    const sp={turkey:52,invader:45,chomper:72,ghosty:52,slime:42,weed:38,dust:30,roach:55,roomba:75,cat:50,dog:90,rat:65,duck:40,goose:60,swan:35,squirrel:85,mite:45,bee:40,spider:60,bat:55,bubble:35,zap:65,bzombie:32,bskel:42,bspider:62,hisser:38,tabby:50,husky:72,pom:80,ant:70,hamster:85}[e.type]*(1+(lvl.L.difficultyIndex??levelIdx)*0.06);
-    if((e.type==='bee'||e.type==='bat'||e.type==='bubble'||e.type==='zap'||e.type==='invader')){e.x+=e.vx*sp*enemyDt;e.y=e.by+Math.sin(e.t*3)*22+(e.type==='zap'?Math.sin(e.t*37)*2:0);if(Math.abs(e.x-e.ox)>60||e.ox===undefined){if(e.ox===undefined)e.ox=e.x;else{e.vx*=-1;e.x+=e.vx*2;}}}
+    const sp={mouse:72,parrot:50,turkey:52,invader:45,chomper:72,ghosty:52,slime:42,weed:38,dust:30,roach:55,roomba:75,cat:50,dog:90,rat:65,duck:40,goose:60,swan:35,squirrel:85,mite:45,bee:40,spider:60,bat:55,bubble:35,zap:65,bzombie:32,bskel:42,bspider:62,hisser:38,tabby:50,husky:72,pom:80,ant:70,hamster:85}[e.type]*(1+(lvl.L.difficultyIndex??levelIdx)*0.06);
+    if((e.type==='bee'||e.type==='bat'||e.type==='bubble'||e.type==='zap'||e.type==='invader'||e.type==='parrot')){e.x+=e.vx*sp*enemyDt;e.y=e.by+Math.sin(e.t*3)*22+(e.type==='zap'?Math.sin(e.t*37)*2:0);if(Math.abs(e.x-e.ox)>60||e.ox===undefined){if(e.ox===undefined)e.ox=e.x;else{e.vx*=-1;e.x+=e.vx*2;}}}
     else{
       if(e.type==='cat'&&Math.sin(e.t*1.3)>0.6){/* cat sits and licks paw */}
       else e.x+=e.vx*sp*enemyDt;
@@ -2531,6 +2558,15 @@ function drawItemRaw(k,x,y,animated=true){
     R(x+3,y+4,10,2,mag?'#fff1b2':'#4c5665');R(x+3,y+8,5,4,mag?'#79c7dd':'#9cabb4');
     for(let yy=8;yy<13;yy+=2)R(x+9,y+yy,4,1,mag?'#fff0da':'#7c8390');R(x+3,y+13,9,1,mag?'#fff0da':'#7c8390');return;
   }
+  if(k==='trophy'||k==='medal'){                                          // gold, silver or bronze, picked per item
+    const tier=Math.abs(Math.round(itemSeed/16))%3,c=['#f2c230','#cfd8dc','#cd7f45'][tier],dk=shade(c,-55),lt=shade(c,60);
+    if(k==='trophy'){R(x+3,y+13,10,3,'#5d4037');R(x+4,y+12,8,1,'#8d6e63');R(x+6,y+9,4,3,c);R(x+7,y+8,2,2,dk);   // base and stem
+      R(x+3,y+1,10,7,c);R(x+4,y+8,8,1,c);R(x+1,y+2,2,4,c);R(x+13,y+2,2,4,c);R(x,y+2,1,2,dk);R(x+15,y+2,1,2,dk);  // cup and handles
+      R(x+4,y+2,2,4,lt);R(x+11,y+2,1,5,dk);R(x+3,y+1,10,1,lt);}
+    else{R(x+3,y,4,7,'#e53935');R(x+9,y,4,7,'#1e88e5');R(x+6,y+5,4,3,'#fafafa');                              // ribbon
+      R(x+4,y+7,8,8,c);R(x+3,y+8,10,6,c);R(x+5,y+6,6,1,c);R(x+5,y+15,6,1,dk);R(x+12,y+9,1,4,dk);
+      R(x+7,y+8,2,6,lt);R(x+5,y+10,6,2,lt);R(x+5,y+8,2,2,lt);}                                                 // star
+    return;}
   if(k==='legobrick'){
     const color=['#e64739','#247dd3','#ffd34f','#49a65a','#a76cc6'][Math.abs(Math.round(itemSeed/16))%5];
     R(x+1,y+6,14,8,color);R(x+1,y+12,14,2,shade(color,-45));R(x+1,y+6,14,1,shade(color,35));
@@ -2670,11 +2706,11 @@ function drawItemRaw(k,x,y,animated=true){
 }
 
 // Drop-off size: most sprites are drawn at 28 px and scaled up 2x; a few are drawn full-size already.
-const DROP_SCALE={readingbasket:1,legobin:1,toyhangar:1,jewelrybox:1,bearslocker:1,monsterarena:1,surfrack:1,momvase:1,dadrack:1,pumpkinbucket:1,pietable:1,gifttree:1,heartbox:1,luckypot:1,prankbox:1,eggbasket:1,cabledock:1,citygarage:1,avatarshelf:1,blockchest:1,kartgarage:1,coinchest:1,creamcouch:1,gameshelf:1,tirerack:1,petbasket:1,dollhouse:1,toychest:1,dishwasher:1,bag:1,compost:1,towelbasket:1,recycle:1,libraryshelf:1,bookshelf:1,paintshelf:1,labrack:1,weightrack:1,trunk:1,couch:1,toybox:1,washer:1,dryer:1,workbench:1,can:1};
+const DROP_SCALE={trophyshelf:1,readingbasket:1,legobin:1,toyhangar:1,jewelrybox:1,bearslocker:1,monsterarena:1,surfrack:1,momvase:1,dadrack:1,pumpkinbucket:1,pietable:1,gifttree:1,heartbox:1,luckypot:1,prankbox:1,eggbasket:1,cabledock:1,citygarage:1,avatarshelf:1,blockchest:1,kartgarage:1,coinchest:1,creamcouch:1,gameshelf:1,tirerack:1,petbasket:1,dollhouse:1,toychest:1,dishwasher:1,bag:1,compost:1,towelbasket:1,recycle:1,libraryshelf:1,bookshelf:1,paintshelf:1,labrack:1,weightrack:1,trunk:1,couch:1,toybox:1,washer:1,dryer:1,workbench:1,can:1};
 // Normal height, much wider: these sprites are stretched sideways only.
 const DROP_WIDE={}; // (no longer used: wide drop-offs are drawn at full width)
-const DROP_W={readingbasket:70,legobin:70,toyhangar:70,jewelrybox:70,bearslocker:70,monsterarena:70,surfrack:70,momvase:70,dadrack:70,pumpkinbucket:70,pietable:70,gifttree:70,heartbox:70,luckypot:70,prankbox:70,eggbasket:70,cabledock:70,citygarage:70,avatarshelf:70,blockchest:70,kartgarage:70,coinchest:70,creamcouch:56,gameshelf:70,tirerack:70,petbasket:70,dollhouse:70,weightrack:70,toychest:70,dishwasher:70,bag:70,compost:70,towelbasket:70,can:70,recycle:70,libraryshelf:70,bookshelf:70,paintshelf:70,labrack:70,trunk:70,couch:56,toybox:48,washer:70,dryer:70,workbench:56};
-const DROP_TOP={toyhangar:24,jewelrybox:24,bearslocker:24,monsterarena:24,surfrack:24,momvase:30,dadrack:30,pumpkinbucket:24,pietable:24,gifttree:24,heartbox:24,luckypot:24,prankbox:24,eggbasket:24,cabledock:14,citygarage:18,avatarshelf:18,blockchest:11,kartgarage:18,coinchest:10,creamcouch:0,gameshelf:22,tirerack:16,petbasket:8,dollhouse:32,weightrack:0,toychest:14,dishwasher:0,bag:0,compost:0,towelbasket:0,can:6,recycle:0,labrack:0,trunk:0,bookshelf:28,paintshelf:26,libraryshelf:24,workbench:44,washer:0,dryer:0,couch:0,toybox:2}; // extra height above the box, for the HERE! label
+const DROP_W={trophyshelf:70,readingbasket:70,legobin:70,toyhangar:70,jewelrybox:70,bearslocker:70,monsterarena:70,surfrack:70,momvase:70,dadrack:70,pumpkinbucket:70,pietable:70,gifttree:70,heartbox:70,luckypot:70,prankbox:70,eggbasket:70,cabledock:70,citygarage:70,avatarshelf:70,blockchest:70,kartgarage:70,coinchest:70,creamcouch:56,gameshelf:70,tirerack:70,petbasket:70,dollhouse:70,weightrack:70,toychest:70,dishwasher:70,bag:70,compost:70,towelbasket:70,can:70,recycle:70,libraryshelf:70,bookshelf:70,paintshelf:70,labrack:70,trunk:70,couch:56,toybox:48,washer:70,dryer:70,workbench:56};
+const DROP_TOP={trophyshelf:18,toyhangar:24,jewelrybox:24,bearslocker:24,monsterarena:24,surfrack:24,momvase:30,dadrack:30,pumpkinbucket:24,pietable:24,gifttree:24,heartbox:24,luckypot:24,prankbox:24,eggbasket:24,cabledock:14,citygarage:18,avatarshelf:18,blockchest:11,kartgarage:18,coinchest:10,creamcouch:0,gameshelf:22,tirerack:16,petbasket:8,dollhouse:32,weightrack:0,toychest:14,dishwasher:0,bag:0,compost:0,towelbasket:0,can:6,recycle:0,labrack:0,trunk:0,bookshelf:28,paintshelf:26,libraryshelf:24,workbench:44,washer:0,dryer:0,couch:0,toybox:2}; // extra height above the box, for the HERE! label
 function drawDrop(d,ready,t){
   const x=Math.round(d.x),y=Math.round(d.y),k=d.kind;
   if(ready){g.save();g.globalAlpha=0.35+0.2*Math.sin(t*8);const rg=g.createRadialGradient(x+14,y+12,2,x+14,y+12,34);rg.addColorStop(0,'#fff59d');rg.addColorStop(1,'rgba(255,235,59,0)');g.fillStyle=rg;g.fillRect(x-24,y-24,76,72);g.restore();}
@@ -2710,6 +2746,12 @@ function drawDropRaw(k,x,y){
     R(x+9,y-6,20,11,'#eee7d5');R(x+12,y-3,14,2,'#647281');R(x+38,y-8,20,13,'#dc6b8e');R(x+41,y-5,14,2,'#fff1b2');
     R(x+23,y+11,24,9,'#fff1d0');text('READ',x+35,y+13,6,'#5a4b44','center',false);return;
   }
+  if(k==='trophyshelf'){                                                    // wooden trophy cabinet with glass shelves and a gold plaque
+    R(x,y-16,70,40,'#6d4029');R(x+2,y-14,66,36,'#3b2a3f');R(x,y+21,70,3,'#4a2b1b');
+    for(const sy of [y-3,y+9])R(x+2,sy,66,2,'#9fd3e6');R(x+3,y-14,2,34,'#ffffff30');
+    for(let n=0;n<4;n++){const sx=x+8+n*16;R(sx,y-11,8,6,'#f2c230');R(sx+3,y-5,2,2,'#f2c230');R(sx+2,y-4,6,1,'#5d4037');}
+    R(x+6,y+2,10,6,'#cfd8dc');R(x+48,y+2,12,6,'#cd7f45');R(x+22,y+12,26,7,'#f2c230');R(x+23,y+13,24,1,'#fff3b0');
+    R(x+25,y+15,20,2,'#8a6d1d');return;}
   if(k==='legobin'){
     R(x,y+4,70,20,'#247dd3');R(x,y+21,70,3,'#174c91');R(x-2,y+1,74,5,'#ffd34f');
     for(let n=0;n<6;n++){R(x+4+n*11,y-2,7,4,'#ffd34f');R(x+4+n*11,y-2,7,1,'#fff0a1');}
@@ -2973,7 +3015,7 @@ function drawEnemy(e,t){
   }
   if(!e.alive&&e.auraDefeat){drawAuraDefeat(e,t);return;}
   if(!e.alive){if(e.dead>0){g.globalAlpha=e.dead*2;R(Math.round(e.x),Math.round(e.y)+8,14,4,"#999");g.globalAlpha=1;}return;}
-  const gy=groundBelow(e.x+7,e.y+e.h-2);if(gy!==null)shadow(e.x+7,gy,7,((e.type==='bee'||e.type==='bat'||e.type==='bubble'||e.type==='zap'||e.type==='invader'))?0.18:0.3);
+  const gy=groundBelow(e.x+7,e.y+e.h-2);if(gy!==null)shadow(e.x+7,gy,7,((e.type==='bee'||e.type==='bat'||e.type==='bubble'||e.type==='zap'||e.type==='invader'||e.type==='parrot'))?0.18:0.3);
   const sq=1+Math.sin(e.t*12)*0.06;
   outlined(e.x,e.y,(ox,oy)=>drawEnemyRaw(e,t,ox,oy),2-sq,sq);
 }
@@ -3007,6 +3049,13 @@ function drawEnemyRaw(e,t,x,y){
       R(x+3,y,8,2,"#00e5ff");R(x+1,y+2,12,8,"#00e5ff");R(x+2,y+1,10,1,"#00e5ff");
       for(let q=0;q<4;q++)R(x+1+q*3+((bob+q)%2),y+10,2,2,"#00e5ff");R(x+2,y+3,1,4,"#84ffff");
       R(x+3,y+3,3,4,"#fff");R(x+8,y+3,3,4,"#fff");R(x+(f?5:3),y+4,1,2,"#1a237e");R(x+(f?10:8),y+4,1,2,"#1a237e");break;
+    case'mouse': // small gray mouse with big pink ears and a long tail
+      R(x+3,y+7,9,5,"#9e9e9e");R(x+(f?9:2),y+5,4,5,"#9e9e9e");R(x+(f?10:1),y+3,3,3,"#f8bbd0");R(x+(f?12:2),y+8,1,1,"#212121");
+      R(x+(f?13:1),y+9,1,1,"#f06292");R(x+(f?-3:12),y+10+bob,5,1,"#f8bbd0");R(x+4,y+12,2,1,"#757575");R(x+9,y+12,2,1,"#757575");break;
+    case'parrot': // bright green parrot with a red head, yellow beak and flapping blue-tipped wings
+      R(x+3,y+4,8,7,"#43a047");R(x+(f?9:1),y+1,5,5,"#e53935");R(x+(f?13:0),y+3,2,2,"#fdd835");R(x+(f?11:2),y+2,1,1,"#212121");
+      if(bob){R(x+2,y+1,5,4,"#2e7d32");R(x+2,y+1,2,2,"#1e88e5");}else{R(x+2,y+7,6,4,"#2e7d32");R(x+2,y+10,2,2,"#1e88e5");}
+      R(x+(f?0:10),y+10,4,3,"#e53935");R(x+(f?-2:12),y+12,3,2,"#1e88e5");break;
     case'bee':R(x+2,y+4,10,7,"#ffd600");R(x+5,y+4,2,7,"#212121");R(x+9,y+4,1,7,"#212121");R(x+3,y-1+bob,4,4,"#e3f2fd");R(x+7,y-1-bob+1,4,4,"#e3f2fd");R(x+(f?12:0),y+6,2,2,"#000");R(x+(f?-1:13),y+7,2,1,"#212121");break;
     case'bzombie':{const a=bob;R(x+3,y-6,8,8,"#558b2f");R(x+3,y-6,8,2,"#33691e");R(x+4,y-3,2,2,"#1b1b1b");R(x+8,y-3,2,2,"#1b1b1b");R(x+5,y,4,1,"#33691e");
       R(x+3,y+2,8,6,"#00897b");R(x+(f?11:-3),y+2+a,6,2,"#558b2f");R(x+(f?11:-3),y+4-a,6,2,"#00897b");R(x+3,y+8,8,4,"#283593");R(x+3,y+12,3,1,"#424242");R(x+8,y+12,3,1,"#424242");break;}
@@ -3092,6 +3141,21 @@ function drawBackground(th,t){
     for(let j=-1;j<5;j++){const x=j*160-(cam*.35%160);R(x+14,131,43,5,'#765b48');R(x+18,135,4,33,'#765b48');R(x+50,135,4,33,'#765b48');R(x+29,119,13,12,'#fff1cf');R(x+42,122,4,5,'#fff1cf');
       R(x+73,118,28,24,'#769e9a');R(x+70,141,34,6,'#769e9a');R(x+74,146,4,22,'#5b7774');R(x+97,146,4,22,'#5b7774');
       R(x+120,149,21,19,'#b86e52');R(x+116,145,29,5,'#e6a47d');for(let q=0;q<4;q++){R(x+122+q*5,133-q%2*7,3,13+q%2*7,'#5b975c');R(x+119+q*5,130-q%2*7,8,4,'#79b876');}}
+    return;
+  }
+  if(lvl.L.theme==='trophyroom'){
+    // Trophy room: rich purple wall with gold trim, CHAMPIONS banners and pennants, glass display cases and a winners' podium.
+    const wall=g.createLinearGradient(0,0,0,H);wall.addColorStop(0,'#4a2c5c');wall.addColorStop(1,'#24132e');g.fillStyle=wall;g.fillRect(0,0,W,H);
+    R(0,150,W,4,'#e0b33f');R(0,154,W,H-154,'#3a2346');
+    for(let n=-1;n<6;n++){const x=n*120-(cam*.22%120);
+      R(x+10,44,100,18,'#b71c1c');R(x+10,44,100,2,'#e0b33f');R(x+10,60,100,2,'#e0b33f');text('CHAMPIONS',x+60,49,8,'#fff3b0','center',false);
+      for(let k=0;k<5;k++){const px=x+14+k*20,pc=['#e53935','#1e88e5','#fdd835','#43a047','#ffffff'][(k+n+10)%5];R(px,64,14,4,pc);R(px+4,68,6,4,pc);}
+      R(x+14,80,40,66,'#5d4037');R(x+16,82,36,62,'#9fd3e6');R(x+16,82,36,62,'#ffffff18');
+      for(let k=0;k<3;k++){R(x+16,100+k*20,36,2,'#5d4037');R(x+26,91+k*20,8,8,['#f2c230','#cfd8dc','#cd7f45'][k]);R(x+29,99+k*20,2,1,'#f2c230');}
+      R(x+70,86,34,24,'#e0b33f');R(x+72,88,30,20,'#2c1a36');text('#1',x+87,94,8,'#f2c230','center',false);}
+    const px=200-(cam*.1%600);R(px,122,30,28,'#cfd8dc');R(px+30,108,30,42,'#f2c230');R(px+60,130,30,20,'#cd7f45');
+    text('2',px+15,128,8,'#455a64','center',false);text('1',px+45,114,8,'#8a6d1d','center',false);text('3',px+75,134,8,'#6d3e1d','center',false);
+    for(let k=0;k<3;k++){g.globalAlpha=0.08;g.fillStyle='#fff8c4';g.beginPath();const sx=60+k*180-(cam*.05%180);g.moveTo(sx,0);g.lineTo(sx+30,0);g.lineTo(sx+90,150);g.lineTo(sx-30,150);g.fill();g.globalAlpha=1;}
     return;
   }
   if(lvl.L.theme==='legoroom'){

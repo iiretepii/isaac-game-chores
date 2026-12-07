@@ -73,37 +73,39 @@ Speeds are in pixels per second; critters run about 6% faster per `difficultyInd
 
 | Key | Critter | Movement | Speed | Levels |
 |---|---|---|---|---|
-| `dust` | Dust bunny | walk | 30 | 8, 14, 17, 23, 45 |
-| `roach` | Cockroach | walk | 55 | 8, 14, 15, 18, 45 |
-| `roomba` | Robot vacuum | walk | 75 | 3, 7, 9, 13, 26, 28, 29, 31, 32, 33, 34, 37, 40, 43, 45 |
-| `cat` | Cat | walk | 50 | 6, 9, 18, 19, 22, 37, 38, 45 |
-| `dog` | Dog | walk + hop | 90 | 7, 10, 22, 32, 43, 45 |
-| `rat` | Rat | walk | 65 | 3, 13, 22, 23, 24, 32, 45 |
-| `bee` | Bee | fly | 40 | 5, 10, 13, 41, 42, 44, 45 |
-| `spider` | Spider | walk | 60 | 15, 16, 17, 18, 23, 24, 35, 45 |
-| `bat` | Bat | fly | 55 | 5, 24, 35, 45 |
-| `bubble` | Soap bubble | fly | 35 | 4, 5, 6, 14, 15, 19, 21, 38, 40, 45 |
-| `zap` | Lightning bolt | fly (jittery) | 65 | 20, 21, 33, 45 |
-| `ant` | Ant | walk | 70 | 16, 19, 33, 45 |
-| `hamster` | Hamster | walk + hop | 85 | 6, 16, 17, 25, 28, 37, 38, 39, 41, 42, 43, 45 |
-| `mite` | Dust mite | walk | 45 | 22, 45 |
-| `bzombie` | Blocky zombie | walk | 32 | 1, 30, 45 |
-| `bskel` | Blocky skeleton | walk | 42 | 1, 30, 45 |
-| `bspider` | Blocky spider | walk | 62 | 1, 30, 45 |
-| `hisser` | Hissing bush-block (original; flashes when near) | walk | 38 | 1, 30, 45 |
-| `tabby` | Orange tabby cat | walk | 50 | 2, 25, 45 |
-| `husky` | Husky | walk + hop | 72 | 2, 45 |
-| `pom` | Pomeranian | walk + hop | 80 | 2, 25, 45 |
-| `duck` | Duck | walk | 40 | 4, 12, 45 |
-| `turkey` | Turkey (fan tail, blue head, red wattle) | walk | 52 | 7, 36, 45 |
-| `goose` | Goose (flashes HONK) | walk | 60 | 12, 26, 45 |
-| `swan` | Swan | walk | 35 | 12, 45 |
-| `invader` | Pixel space invader (original 8-bit alien, legs flick every frame) | fly | 45 | 27, 31, 45 |
-| `chomper` | Yellow chomper that opens and closes its mouth, munching dots | walk | 72 | 3, 27, 40, 45 |
-| `ghosty` | Cyan arcade ghost with a wavy hem and eyes that look where it goes | walk | 52 | 27, 29, 31, 35, 45 |
-| `squirrel` | Squirrel | walk + hop | 85 | 4, 12, 26, 29, 39, 41, 42, 44, 45 |
-| `weed` | Walking weed | walk | 38 | 11, 39, 45 |
-| `slime` | Slime | walk | 42 | 21, 28, 34, 45 |
+| `dust` | Dust bunny | walk | 30 | 8, 14, 17, 23, 46 |
+| `roach` | Cockroach | walk | 55 | 8, 14, 15, 18, 46 |
+| `roomba` | Robot vacuum | walk | 75 | 3, 7, 9, 13, 26, 28, 29, 31, 32, 33, 34, 38, 41, 44, 46 |
+| `cat` | Cat | walk | 50 | 6, 9, 18, 19, 22, 35, 38, 39, 46 |
+| `dog` | Dog | walk + hop | 90 | 7, 10, 22, 32, 35, 44, 46 |
+| `rat` | Rat | walk | 65 | 3, 13, 22, 23, 24, 32, 46 |
+| `mouse` | Mouse (small and gray, with big pink ears and a long tail) | walk | 72 | 35, 46 |
+| `parrot` | Parrot (green with a red head, flapping blue-tipped wings) | fly | 50 | 35, 46 |
+| `bee` | Bee | fly | 40 | 5, 10, 13, 42, 43, 45, 46 |
+| `spider` | Spider | walk | 60 | 15, 16, 17, 18, 23, 24, 36, 46 |
+| `bat` | Bat | fly | 55 | 5, 24, 36, 46 |
+| `bubble` | Soap bubble | fly | 35 | 4, 5, 6, 14, 15, 19, 21, 39, 41, 46 |
+| `zap` | Lightning bolt | fly (jittery) | 65 | 20, 21, 33, 46 |
+| `ant` | Ant | walk | 70 | 16, 19, 33, 46 |
+| `hamster` | Hamster | walk + hop | 85 | 6, 16, 17, 25, 28, 35, 38, 39, 40, 42, 43, 44, 46 |
+| `mite` | Dust mite | walk | 45 | 22, 46 |
+| `bzombie` | Blocky zombie | walk | 32 | 1, 30, 46 |
+| `bskel` | Blocky skeleton | walk | 42 | 1, 30, 46 |
+| `bspider` | Blocky spider | walk | 62 | 1, 30, 46 |
+| `hisser` | Hissing bush-block (original; flashes when near) | walk | 38 | 1, 30, 46 |
+| `tabby` | Orange tabby cat | walk | 50 | 2, 25, 46 |
+| `husky` | Husky | walk + hop | 72 | 2, 46 |
+| `pom` | Pomeranian | walk + hop | 80 | 2, 25, 46 |
+| `duck` | Duck | walk | 40 | 4, 12, 46 |
+| `turkey` | Turkey (fan tail, blue head, red wattle) | walk | 52 | 7, 37, 46 |
+| `goose` | Goose (flashes HONK) | walk | 60 | 12, 26, 46 |
+| `swan` | Swan | walk | 35 | 12, 46 |
+| `invader` | Pixel space invader (original 8-bit alien, legs flick every frame) | fly | 45 | 27, 31, 46 |
+| `chomper` | Yellow chomper that opens and closes its mouth, munching dots | walk | 72 | 3, 27, 41, 46 |
+| `ghosty` | Cyan arcade ghost with a wavy hem and eyes that look where it goes | walk | 52 | 27, 29, 31, 36, 46 |
+| `squirrel` | Squirrel | walk + hop | 85 | 4, 12, 26, 29, 40, 42, 43, 45, 46 |
+| `weed` | Walking weed | walk | 38 | 11, 40, 46 |
+| `slime` | Slime | walk | 42 | 21, 28, 34, 46 |
 
 ## Chore Items and Drop-offs
 
@@ -141,6 +143,7 @@ Speeds are in pixels per second; critters run about 6% faster per `difficultyInd
 | Roblox Avatar Roundup | `avatar` (classic yellow noobs, red-capped Guests, builders and modern hair avatars) | `avatarshelf` (two-tier display shelf) |
 | GTA V + VI Toy Room | `citytoys`: alternating `sportscar` / `cruiserbike` (colorful toy sports cars and motorcycles) | `citygarage` (neon two-tier display garage) |
 | LEGO Builders Room | `legobrick` (colorful LEGO-style bricks) | `legobin` (yellow-lidded LEGO storage bin) |
+| Trophies and Medals Room | `awards`: alternating `trophy` / `medal` (gold, silver or bronze) | `trophyshelf` (wooden trophy cabinet with glass shelves and a gold plaque) |
 | Charging Room Chaos | `chargecable` (coiled charging cables in four colors, with USB-style plugs) | `cabledock` (wall organizer with cable hooks and a charging strip) |
 | Halloween Haunt | `carvedpumpkin` | `pumpkinbucket` |
 | Thanksgiving Feast | `pieslice` | `pietable` |

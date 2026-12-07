@@ -37,7 +37,7 @@ On phones and tablets, the touch buttons support repeated Jump taps and holding 
 
 You ride a **bicycle** with spinning wheels and pedals, except on Race Track Rumble, where all three kids drive race cars, and MarioKart Toy Room, where you ride a Standard Kart, Isaac rides a Flame Rider with Hot Wheels and Annie rides a Sport Bike. Duck to squeeze under low spots, and use the double jump to clear wide gaps or reach high shelves.
 
-On the title screen you can also open **Level Select** to jump straight to any of the 45 chores or the optional Training Room. After you finish a chore, the "Chore Complete!" screen also has a **Level Select** button (or press **L**) so you can jump to any level from there.
+On the title screen you can also open **Level Select** to jump straight to any of the 46 chores or the optional Training Room. After you finish a chore, the "Chore Complete!" screen also has a **Level Select** button (or press **L**) so you can jump to any level from there.
 
 Browsers don't allow sound until you interact with the page, so the title screen asks you to **click or press any key for sound** first. After that, press Enter (or tap) to start.
 
@@ -168,17 +168,18 @@ Daniel’s Monster Jam Room is level 3, and Colin’s Surf Shack is level 4, And
 | 32 | **GTA V + VI Toy Room** | Toy sports cars and bikes → city garage | 36 | 172s | Robot vacuums, dogs, rats | Original sunset-city synth/funk radio groove |
 | 33 | **Charging Room Chaos** | Charging cables → cable organizer | 37 | 175s | Lightning bolts, robot vacuums, ants | Original electronic dance music |
 | 34 | **LEGO Builders Room** | LEGO bricks → LEGO storage bin | 20 | 180s | Roombas, slimes | Snap Together Stomp |
-| 35 | **Halloween Haunt** | Put the carved pumpkins in the pumpkin bucket | 38 | 178s | bat, spider, ghosty | Original Spooky Sugar Shuffle |
-| 36 | **Thanksgiving Feast** | Return the pie slices to the feast table | 39 | 181s | turkey | Original Harvest Home Hop |
-| 37 | **Christmas Cheer** | Put the presents under the Christmas tree | 40 | 184s | roomba, cat, hamster | Festive Christmas carol medley |
-| 38 | **Valentines Day Love** | Put the valentines in the heart mailbox | 41 | 187s | bubble, hamster, cat | Original Hearts Together |
-| 39 | **St Patricks Day Luck** | Gather the shamrocks into the lucky pot | 42 | 190s | squirrel, hamster, weed | Irish folk medley (jig, polka, reel) |
-| 40 | **April Fools Day Pranks** | Put the prank toys back in the joke box | 43 | 193s | chomper, roomba, bubble | Original Whoops-a-Daisy |
-| 41 | **Easter Egg Hunt** | Return the painted eggs to the Easter basket | 44 | 196s | hamster, squirrel, bee | Original Springtime Hop |
-| 42 | **Mother'S Day Blooms** | Put the flower bouquets in Mom's vase | 45 | 199s | bee, hamster, squirrel | Bouquets for Mom |
-| 43 | **Father'S Day Surprise** | Put the colorful ties on Dad's gift rack | 46 | 202s | roomba, dog, hamster | Dads Day Groove |
-| 44 | **Balcony Reading Break** | Newspapers and magazines → reading basket | 22 | 185s | Bees, squirrels | Lanterns in the Block Garden |
-| 45 | **The Whole House!!** | Everything → dive on the living room’s cream couch with matching colorful pillows | 52 | 220s | All of them | Greatest-hits medley of iconic songs |
+| 35 | **Trophies and Medals Room** | Trophies and medals → trophy shelf | 24 | 188s | Mice, cats, dogs, hamsters, parrots | Champions' Parade |
+| 36 | **Halloween Haunt** | Put the carved pumpkins in the pumpkin bucket | 38 | 178s | bat, spider, ghosty | Original Spooky Sugar Shuffle |
+| 37 | **Thanksgiving Feast** | Return the pie slices to the feast table | 39 | 181s | turkey | Original Harvest Home Hop |
+| 38 | **Christmas Cheer** | Put the presents under the Christmas tree | 40 | 184s | roomba, cat, hamster | Festive Christmas carol medley |
+| 39 | **Valentines Day Love** | Put the valentines in the heart mailbox | 41 | 187s | bubble, hamster, cat | Original Hearts Together |
+| 40 | **St Patricks Day Luck** | Gather the shamrocks into the lucky pot | 42 | 190s | squirrel, hamster, weed | Irish folk medley (jig, polka, reel) |
+| 41 | **April Fools Day Pranks** | Put the prank toys back in the joke box | 43 | 193s | chomper, roomba, bubble | Original Whoops-a-Daisy |
+| 42 | **Easter Egg Hunt** | Return the painted eggs to the Easter basket | 44 | 196s | hamster, squirrel, bee | Original Springtime Hop |
+| 43 | **Mother'S Day Blooms** | Put the flower bouquets in Mom's vase | 45 | 199s | bee, hamster, squirrel | Bouquets for Mom |
+| 44 | **Father'S Day Surprise** | Put the colorful ties on Dad's gift rack | 46 | 202s | roomba, dog, hamster | Dads Day Groove |
+| 45 | **Balcony Reading Break** | Newspapers and magazines → reading basket | 22 | 185s | Bees, squirrels | Lanterns in the Block Garden |
+| 46 | **The Whole House!!** | Everything → dive on the living room’s cream couch with matching colorful pillows | 52 | 220s | All of them | Greatest-hits medley of iconic songs |
 
 The basement is dark, with a pool of light that follows you around. At the pool, the floating platforms are striped lounge chairs and the gaps are the pool itself. In the music room, the floating platforms are piano keys. The arts & crafts room is covered in funny kid drawings: Uncle Pete's giant mustache, an eight-legged cat, a sun in sunglasses, a dinosaur eating a house, a potato "self portrait" and a cool dog on a skateboard.
 
@@ -223,6 +224,7 @@ Inside the game itself, all the music is generated live in the browser with the 
 | Race Track | [*Radical Race Rock*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/26-race-track.mp3) | Isaac's Room rock song at racing speed (240 BPM instead of 144), stretched to about a minute: the riff, a key change up, an engine-revving breakdown and a final lap a fourth higher |
 | Game Room | [*Press Start to Clean!*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/27-game-room.mp3) | The most video-game video-game music possible: NES-style pulse-wave lead with vibrato and echo, lightning-fast chord arpeggios, a bouncing triangle bass, noise drums, coin blings, a power-up sweep and a 1-UP jingle |
 | LEGO Builders Room | [*Snap Together Stomp*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/34-lego-room.mp3) | An original, bouncy building-block song: a bright xylophone melody, a funky bass and clicky "brick snap" percussion. In the middle the music builds like a tower, stacking one more note each bar, then the tune returns with a toy-piano sparkle and a final click-clack |
+| Trophies and Medals Room | [*Champions' Parade*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/35-trophy-room.mp3) | An original triumphant march in B-flat: a fanfare opening, a bold trumpet tune doubled by horns, oom-pah tuba, marching snare with rolls, bass drum and crash cymbals, a rising second strain with glockenspiel sparkle, and a big final chord with a timpani roll |
 | Balcony Reading Break | [*Lanterns in the Block Garden*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/30-minecraft-room.mp3) | Same calm song as the Minecraft Block Room |
 | Training Room | [*Press Start to Clean!*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/27-game-room.mp3) | Same song as the Game Room |
 | Money Room | [*Winter (8-Bit) – Vivaldi*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/28-money-room.mp3) | Antonio Vivaldi's "Winter" from *The Four Seasons* (1725, public domain), first movement, arranged from memory as NES-style video game music. It opens on the famous solo-violin arpeggios, then the repeated-note storm theme, the solo again, the shivering stacked chords with an icy trill building into a storm burst, and a plunging scale, played on pulse waves with a triangle bass and 8-bit drums |
@@ -231,18 +233,18 @@ Inside the game itself, all the music is generated live in the browser with the 
 | Roblox Avatar Roundup | [*Checkpoint Champions*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/31-roblox-room.mp3) | Original upbeat obby/tycoon-style electronic music with bright plucks, synth chords, bass and dance drums; not a recording from Roblox |
 | GTA V + VI Toy Room | [*Two Cities, One Sunset*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/32-gta-room.mp3) | Original sunset-driving synth/funk with electric piano, synth bass and saxophone; not a GTA soundtrack recording |
 | Charging Room | [*Fully Charged*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/33-charging-room.mp3) | Original electronic dance track with bright arpeggios, synth chords, bass and a steady beat |
-| Halloween Haunt | [*Spooky Sugar Shuffle*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/35-halloween.mp3) | Original holiday tune |
-| Thanksgiving Feast | [*Harvest Home Hop*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/36-thanksgiving.mp3) | Original holiday tune |
-| Christmas Cheer | [*A Very Merry Medley*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/37-christmas.mp3) | A fast, festive medley of public-domain carols: *Jingle Bells*, a calmer *Silent Night*, *Deck the Halls*, *We Wish You a Merry Christmas* (with galloping reindeer bells) and a big brassy *Joy to the World* finale. Sleigh bells run all the way through and harp sweeps link the songs |
-| Valentines Day Love | [*Hearts Together*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/38-valentine.mp3) | Original holiday tune |
-| St Patricks Day Luck | [*Céilí in the Kitchen*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/39-stpatrick.mp3) | A lively medley of traditional Irish folk tunes (public domain): *The Irish Washerwoman* (jig), *The Rakes of Mallow* (polka) and *Drowsy Maggie* (reel). Fiddle with quick grace-note "cuts", a tin whistle joining the second time through, bouzouki-style strums, bass and a bodhrán frame drum, with a drum roll between tunes |
-| April Fools Day Pranks | [*Whoops-a-Daisy*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/40-aprilfools.mp3) | Original holiday tune |
-| Easter Egg Hunt | [*Springtime Hop*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/41-easter.mp3) | Original holiday tune |
-| Mother'S Day Blooms | [*Bouquets for Mom*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/42-mothersday.mp3) | Original gentle flower-day melody |
-| Father'S Day Surprise | [*Dads Day Groove*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/43-fathersday.mp3) | Original upbeat family groove |
-| Whole House | [*Greatest Hits Medley*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/45-whole-house-medley.mp3) | A short "greatest hits" of the game: four bars each of *Radical Rock* (Isaac's Room), *Once Upon a Tidy Room* (Annie's Room), *Paint the Town (Tie-Dye)!* (Arts & Crafts), *Wag Wag Woof Woof!* (Pet Room), *Radical Race Rock* (Race Track), *Press Start to Clean!* (Game Room), *Winter (8-Bit) – Vivaldi* (Money Room), *Snap Together Stomp* (LEGO Room) and *A Very Merry Medley* (Christmas), one at a time at each song's own tempo, with a record scratch between songs. The loop is about 54 seconds |
-| Ending | [*Jubilee for a Job Well Done*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/46-ending-jubilee.mp3) | An upbeat, triumphant celebration of a job well done: big horn fanfare calls with tuba and bells, a marching jubilee tune on strings and horns with handclaps, tambourine and bell runs, a crowd cheer as the key lifts, and a huge final chord with one more cheer |
-| Fail screen | [*Grounded Until Forever*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/47-fail-screen.mp3) | A slow, sad piano lament in A minor that plays when the parents beat you home: a lonely melody that keeps sighing downward, soft strings and a few celesta "teardrops" |
+| Halloween Haunt | [*Spooky Sugar Shuffle*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/36-halloween.mp3) | Original holiday tune |
+| Thanksgiving Feast | [*Harvest Home Hop*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/37-thanksgiving.mp3) | Original holiday tune |
+| Christmas Cheer | [*A Very Merry Medley*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/38-christmas.mp3) | A fast, festive medley of public-domain carols: *Jingle Bells*, a calmer *Silent Night*, *Deck the Halls*, *We Wish You a Merry Christmas* (with galloping reindeer bells) and a big brassy *Joy to the World* finale. Sleigh bells run all the way through and harp sweeps link the songs |
+| Valentines Day Love | [*Hearts Together*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/39-valentine.mp3) | Original holiday tune |
+| St Patricks Day Luck | [*Céilí in the Kitchen*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/40-stpatrick.mp3) | A lively medley of traditional Irish folk tunes (public domain): *The Irish Washerwoman* (jig), *The Rakes of Mallow* (polka) and *Drowsy Maggie* (reel). Fiddle with quick grace-note "cuts", a tin whistle joining the second time through, bouzouki-style strums, bass and a bodhrán frame drum, with a drum roll between tunes |
+| April Fools Day Pranks | [*Whoops-a-Daisy*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/41-aprilfools.mp3) | Original holiday tune |
+| Easter Egg Hunt | [*Springtime Hop*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/42-easter.mp3) | Original holiday tune |
+| Mother'S Day Blooms | [*Bouquets for Mom*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/43-mothersday.mp3) | Original gentle flower-day melody |
+| Father'S Day Surprise | [*Dads Day Groove*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/44-fathersday.mp3) | Original upbeat family groove |
+| Whole House | [*Greatest Hits Medley*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/46-whole-house-medley.mp3) | A short "greatest hits" of the game: four bars each of *Radical Rock* (Isaac's Room), *Once Upon a Tidy Room* (Annie's Room), *Paint the Town (Tie-Dye)!* (Arts & Crafts), *Wag Wag Woof Woof!* (Pet Room), *Radical Race Rock* (Race Track), *Press Start to Clean!* (Game Room), *Winter (8-Bit) – Vivaldi* (Money Room), *Snap Together Stomp* (LEGO Room) and *A Very Merry Medley* (Christmas), one at a time at each song's own tempo, with a record scratch between songs. The loop is about 54 seconds |
+| Ending | [*Jubilee for a Job Well Done*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/47-ending-jubilee.mp3) | An upbeat, triumphant celebration of a job well done: big horn fanfare calls with tuba and bells, a marching jubilee tune on strings and horns with handclaps, tambourine and bell runs, a crowd cheer as the key lifts, and a huge final chord with one more cheer |
+| Fail screen | [*Grounded Until Forever*](https://raw.githubusercontent.com/iiretepii/isaac-game-chores/main/music/48-fail-screen.mp3) | A slow, sad piano lament in A minor that plays when the parents beat you home: a lonely melody that keeps sighing downward, soft strings and a few celesta "teardrops" |
 
 Sound effects include a slide whistle when you jump, a "boing" when you stomp, a car horn as the parents get close, a kazoo fanfare when you finish a level and a sad trombone when you get caught.
 
@@ -342,6 +344,10 @@ Collect 20 colorful LEGO bricks and put them in the yellow-lidded storage bin. T
 The player has room-specific “YOU SAY” intro dialogue in Living Room, Library, Race Track Rumble, MarioKart Toy Room, Minecraft, LEGO Builders Room and Whole House. Their bubble and portrait alternate with the existing room message every four seconds, starting with the player.
 
 During play, touch-friendly **Pause / Resume** and **Mute / Unmute** buttons appear in the upper-right corner. They also work with a mouse; P/Escape and M remain available. Pausing clears held movement, and tapping these controls does not trigger a jump or advance a screen. Labels and accessibility state follow keyboard changes too.
+
+### Trophies and Medals Room
+
+Right after the LEGO room. All your trophies and medals fell off the shelf: collect 24 gold, silver and bronze trophies and medals and put them back on the trophy shelf, a wooden cabinet with glass shelves and a gold plaque. The room has purple walls with gold trim, CHAMPIONS banners and pennants, glass display cases and a 1-2-3 winners' podium. Watch out for mice, cats, dogs, hamsters and parrots. The music is the triumphant march *Champions' Parade*.
 
 ### Balcony Reading Break
 

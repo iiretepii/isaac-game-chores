@@ -606,3 +606,9 @@ Grouped by milestone. See `git log` for every commit.
 ### St. Patrick's Day: Irish folk medley
 - St Patricks Day Luck now plays *Céilí in the Kitchen*, a lively medley of traditional Irish tunes (public domain): *The Irish Washerwoman* (jig), *The Rakes of Mallow* (polka) and *Drowsy Maggie* (reel), each played twice. It has a fiddle with grace-note cuts, a tin whistle on the repeats, bouzouki-style strums, bass and bodhrán. It replaces *Lucky Clover Jig*.
 - Each tune was checked to fill its bars exactly. Chords were fixed so every note on a beat fits (A minor in the Washerwoman, C under the polka's "ed", and E minor 7 / D in the reel). Trim 1.86 (about −34.6 dB RMS). Re-recorded `music/39-stpatrick.mp3`.
+
+### New level: Trophies and Medals Room
+- Level 35, right after the LEGO room: collect 24 gold, silver and bronze trophies and medals (`awards`, alternating `trophy`/`medal`) and put them back on the `trophyshelf`, a wooden cabinet with glass shelves and a gold plaque. The background has CHAMPIONS banners, pennants, display cases and a 1-2-3 podium. Critters: mice, cats, dogs, hamsters and parrots (new `mouse` walker and `parrot` flyer, also added to the Whole House).
+- New song *Champions' Parade* (`champions`, 116 BPM): an original triumphant march with a fanfare, trumpet tune with horns, oom-pah tuba, marching snare, crash cymbals and a timpani roll. Checked so every note on a beat fits its chord. Trim 0.77 (about −35 dB RMS). Recorded as `music/35-trophy-room.mp3`; later MP3s renumbered up by one.
+- Every room's difficulty step and widest gap were recomputed for 46 levels.
+- Critter placement now makes sure every critter type listed for a level appears at least once when there are enough spots. Only the Whole House, which lists more types than it has spots, is the exception.

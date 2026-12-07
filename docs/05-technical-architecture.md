@@ -74,7 +74,7 @@ Collision is tile-based: `#` is solid, `=` is a one-way platform (land from abov
 - **End zone:** after generation, `ground` is trimmed to `cols` and the last 16 columns are forced flat, so the drop-off always sits on solid ground.
 - **Item spots:** if the long pits leave too few spots, extra spots are added over solid ground until there are at least `count + 4`.
 - **Items:** chosen evenly from the candidate spots.
-- **Critters:** placed on spots past column 14, with types picked at random from the level's list.
+- **Critters:** placed on spots past column 14. The first ones cycle through the level's critter list so every listed type appears at least once (when there are enough spots); the rest are picked at random.
 
 See [02 – Levels](02-levels.md) for the rules.
 
