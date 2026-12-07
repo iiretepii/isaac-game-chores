@@ -614,3 +614,8 @@ Grouped by milestone. See `git log` for every commit.
 - Critter placement now makes sure every critter type listed for a level appears at least once when there are enough spots. Only the Whole House, which lists more types than it has spots, is the exception.
 - Fixed the missing icon for the Trophies and Medals Room on the level select, HUD counter and intro screen: the level's mixed `awards` item now draws as a trophy. A check confirms every level has a visible icon.
 - When Andrew rescues someone, he now carries them to the closest platform to where they fell, ahead or behind (`nearestSafeSpot`: flat ground at least 2 tiles wide, or a one-way shelf), instead of back to the last safe ground. In tests on six levels, the player landed 1–4 tiles past the pit they fell into.
+
+### Andrew flies more naturally
+- Andrew no longer mirrors the player. He used to fly straight to a fixed point 90 px behind and 40 px above you, so he swapped sides the instant you turned and copied every hop. Now, when he is just keeping you company, he follows a lazy anchor that trails behind you. Every 1.6–4 s he picks a new spot to hover: usually behind you, sometimes ahead or overhead, 26–60 px up. He drifts in a slow figure-eight and steers with momentum, so he eases in, overshoots slightly and settles. He looks at you while hovering, banks gently into turns, and stays on screen within 120 px of you.
+- Chasing items, rescues and bad pickups that steer him (turbo, wind, reverse, ice) still fly directly, with a quicker, tighter steer.
+- In a 20 s scripted run on six levels, the share of frames where his offset from the player stayed fixed dropped from 18–56% to 2–6%. There were no helper falls or errors, and player rescues still work.
