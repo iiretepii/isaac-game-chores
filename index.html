@@ -1888,6 +1888,18 @@ function needsAndrewRescue(actor){
  // A jump over a pit is not a fall: wait until the actor drops below the playable area.
  return !actor.on&&!actor.ride&&actor.vy>0&&actor.y>H-12;
 }
+// The closest safe place to drop a rescued rider: flat ground at least 2 tiles wide, or a one-way platform,
+//  whichever is nearest to where they fell (ahead or behind). Falls back to the last safe ground.
+function nearestSafeSpot(x,h){
+ const c0=Math.floor(x/T);let best=null;
+ for(let d=0;d<40&&!best;d++)for(const c of d?[c0+d,c0-d]:[c0]){
+  if(c<2||c>=lvl.cols-2||best)continue;
+  const g0=lvl.ground[c];
+  if(g0&&lvl.ground[c+1]===g0){best={x:c*T+8,y:(ROWS-g0)*T-h};break;}      // at least 2 tiles of flat ground
+  for(let r=3;r<ROWS-2;r++)if(lvl.map[r][c]==='='&&lvl.map[r][c-1]==='='&&lvl.map[r-1][c]==='.'&&lvl.map[r-2][c]==='.'){best={x:c*T+3,y:r*T-h};break;}
+ }
+ return best;
+}
 function andrewRescue(actor){
  if(lvl.L.testLab||['race','kartroom'].includes(lvl.L.theme))return false;
  const andrew=sibs.find(s=>s.d.name==='ANDREW'&&s!==actor);
@@ -1895,7 +1907,7 @@ function andrewRescue(actor){
  if(actor.rescueCarry)return true;
  const from={x:actor.x,y:Math.min(actor.y,H-48)};
  actor.h=actor===P?14:20;actor.duck=false;actor.jumps=0;
- const to={x:lastSafe.x,y:lastSafe.y+14-actor.h-4};
+ const to=nearestSafeSpot(actor.x+5,actor.h+4)||{x:lastSafe.x,y:lastSafe.y+14-actor.h-4};
  actor.rescueThanks=actor===P?3.6:0;
  actor.rescueCarry={from,to,elapsed:0};actor.x=from.x;actor.y=from.y;
  actor.vx=actor.vy=0;actor.on=false;actor.ride=null;actor.inv=2;
