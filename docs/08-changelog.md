@@ -612,3 +612,4 @@ Grouped by milestone. See `git log` for every commit.
 - New song *Champions' Parade* (`champions`, 116 BPM): an original triumphant march with a fanfare, trumpet tune with horns, oom-pah tuba, marching snare, crash cymbals and a timpani roll. Checked so every note on a beat fits its chord. Trim 0.77 (about −35 dB RMS). Recorded as `music/35-trophy-room.mp3`; later MP3s renumbered up by one.
 - Every room's difficulty step and widest gap were recomputed for 46 levels.
 - Critter placement now makes sure every critter type listed for a level appears at least once when there are enough spots. Only the Whole House, which lists more types than it has spots, is the exception.
+- Fixed the missing icon for the Trophies and Medals Room on the level select, HUD counter and intro screen: the level's mixed `awards` item now draws as a trophy. A check confirms every level has a visible icon.

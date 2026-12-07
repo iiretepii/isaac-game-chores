@@ -2558,6 +2558,7 @@ function drawItemRaw(k,x,y,animated=true){
     R(x+3,y+4,10,2,mag?'#fff1b2':'#4c5665');R(x+3,y+8,5,4,mag?'#79c7dd':'#9cabb4');
     for(let yy=8;yy<13;yy+=2)R(x+9,y+yy,4,1,mag?'#fff0da':'#7c8390');R(x+3,y+13,9,1,mag?'#fff0da':'#7c8390');return;
   }
+  if(k==='awards')k='trophy';                                              // the level's mixed item shows as a trophy (level select, HUD, intro)
   if(k==='trophy'||k==='medal'){                                          // gold, silver or bronze, picked per item
     const tier=Math.abs(Math.round(itemSeed/16))%3,c=['#f2c230','#cfd8dc','#cd7f45'][tier],dk=shade(c,-55),lt=shade(c,60);
     if(k==='trophy'){R(x+3,y+13,10,3,'#5d4037');R(x+4,y+12,8,1,'#8d6e63');R(x+6,y+9,4,3,c);R(x+7,y+8,2,2,dk);   // base and stem
