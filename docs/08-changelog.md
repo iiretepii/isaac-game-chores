@@ -619,3 +619,8 @@ Grouped by milestone. See `git log` for every commit.
 - Andrew no longer mirrors the player. He used to fly straight to a fixed point 90 px behind and 40 px above you, so he swapped sides the instant you turned and copied every hop. Now, when he is just keeping you company, he follows a lazy anchor that trails behind you. Every 1.6–4 s he picks a new spot to hover: usually behind you, sometimes ahead or overhead, 26–60 px up. He drifts in a slow figure-eight and steers with momentum, so he eases in, overshoots slightly and settles. He looks at you while hovering, banks gently into turns, and stays on screen within 120 px of you.
 - Chasing items, rescues and bad pickups that steer him (turbo, wind, reverse, ice) still fly directly, with a quicker, tighter steer.
 - In a 20 s scripted run on six levels, the share of frames where his offset from the player stayed fixed dropped from 18–56% to 2–6%. There were no helper falls or errors, and player rescues still work.
+
+## 2026-12-12 — Platform Phase bad pickup
+
+- Added a six-second personal pickup that makes any crew member fall through thin shelves and moving platforms. Solid floors still work; Andrew temporarily loses flight.
+- Added a downward-arrow icon and a safe thin-platform setup in the Bad Pickup Lab. There are now 24 bad pickup types and 23 good power-up types.

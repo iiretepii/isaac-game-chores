@@ -1688,7 +1688,7 @@ function makePowerups(level){
 // Bad pickups are personal temporary effects, separate from owned power-up timers.
 const BAD_DEFS={dark:{name:'BLACKOUT',duration:3,color:'#9b83cd'},glue:{name:'GLUE',duration:5,color:'#e7d499'},slow:{name:'SLOW FEET',duration:6,color:'#bfaa76'},reverse:{name:'REVERSE',duration:5,color:'#ed91d1'},nojump:{name:'NO JUMP',duration:5,color:'#ef986e'},bounce:{name:'BOUNCE',duration:5,color:'#9ce171'}};
 Object.assign(BAD_DEFS,{
- ice:{name:'ICE FEET',duration:6,color:'#a0e7ff'},heavy:{name:'HEAVY GRAVITY',duration:6,color:'#a59179'},weakjump:{name:'WEAK JUMP',duration:6,color:'#d2a3b0'},singlejump:{name:'SINGLE JUMP',duration:6,color:'#e3ba87'},duck:{name:'FORCED DUCK',duration:5,color:'#f3b673'},turbo:{name:'RUNAWAY',duration:5,color:'#ff9577'},blindfold:{name:'BLINDFOLD',duration:5,color:'#a693bd'},fog:{name:'FOG',duration:5,color:'#c9d9df'},quake:{name:'SHAKY',duration:5,color:'#debb83'},clumsy:{name:'BUTTERFINGERS',duration:5,color:'#e8d483'},jam:{name:'AURA JAM',duration:5,color:'#cb8fe3'},tired:{name:'TIRED',duration:6,color:'#b6a0bd'},anchor:{name:'ANCHOR',duration:4,color:'#9aaebe'},wind:{name:'GUST',duration:5,color:'#a4d9c7'},floaty:{name:'FLOATY',duration:5,color:'#c5b9f2'},drain:{name:'POWER DRAIN',duration:5,color:'#d28fa0'},lure:{name:'CRITTER LURE',duration:6,color:'#e4a861'}
+ ice:{name:'ICE FEET',duration:6,color:'#a0e7ff'},heavy:{name:'HEAVY GRAVITY',duration:6,color:'#a59179'},weakjump:{name:'WEAK JUMP',duration:6,color:'#d2a3b0'},singlejump:{name:'SINGLE JUMP',duration:6,color:'#e3ba87'},duck:{name:'FORCED DUCK',duration:5,color:'#f3b673'},turbo:{name:'RUNAWAY',duration:5,color:'#ff9577'},blindfold:{name:'BLINDFOLD',duration:5,color:'#a693bd'},fog:{name:'FOG',duration:5,color:'#c9d9df'},quake:{name:'SHAKY',duration:5,color:'#debb83'},clumsy:{name:'BUTTERFINGERS',duration:5,color:'#e8d483'},jam:{name:'AURA JAM',duration:5,color:'#cb8fe3'},tired:{name:'TIRED',duration:6,color:'#b6a0bd'},anchor:{name:'ANCHOR',duration:4,color:'#9aaebe'},wind:{name:'GUST',duration:5,color:'#a4d9c7'},floaty:{name:'FLOATY',duration:5,color:'#c5b9f2'},drain:{name:'POWER DRAIN',duration:5,color:'#d28fa0'},lure:{name:'CRITTER LURE',duration:6,color:'#e4a861'},phase:{name:'PLATFORM PHASE',duration:6,color:'#89b9df'}
 });
 function badMoveScale(a){return (badOn(a,'slow')?0.4:1)*(badOn(a,'tired')?0.6:1)*(a!==P&&badOn(a,'fog')?0.6:1)*(badOn(a,'anchor')?0:1)*(badOn(a,'turbo')?1.8:1);}
 function badGravity(a){return (badOn(a,'heavy')?2:1)*(badOn(a,'floaty')?0.3:1);}
@@ -1714,6 +1714,7 @@ function collectBadPickups(){
  for(const pickup of lvl.badPickups||[]){if(pickup.got)continue;
   const a=overlap(P,pickup)?P:sibs.find(s=>!s.observer&&overlap({x:s.x,y:s.y,w:10,h:s.h||20},pickup));if(!a)continue;
   pickup.got=true;(a.bad||(a.bad=freshBad()))[pickup.kind]=BAD_DEFS[pickup.kind].duration;
+  if(pickup.kind==='phase'){a.on=false;a.ride=null;a.leap=null;a.vy=Math.max(40,a.vy||0);}
   if(pickup.kind==='glue'){a.vx=a.vy=0;a.ride=null;}
   const line=BAD_DEFS[pickup.kind].name+'!';if(a.d)helperSays(a,line,2);else say(line,2);
   popText(a.x,a.y-10,line,BAD_DEFS[pickup.kind].color);
@@ -1722,6 +1723,7 @@ function collectBadPickups(){
 function drawBadIcon(kind,x,y){
  const c=BAD_DEFS[kind].color;
  if(kind==='dark'){R(x+2,y+2,12,12,'#21172d');R(x+4,y+5,3,2,c);R(x+10,y+5,3,2,c);}
+ else if(kind==='phase'){R(x+1,y+5,5,2,c);R(x+10,y+5,5,2,c);R(x+7,y+2,2,10,'#e3f5ff');R(x+5,y+10,6,2,c);R(x+6,y+12,4,2,c);}
  else if(kind==='glue'){R(x+5,y+1,6,3,'#eee');R(x+3,y+4,10,9,c);R(x+1,y+12,14,3,c);R(x+6,y+6,4,4,'#fff2c9');}
  else if(kind==='slow'){R(x+2,y+7,12,6,c);R(x+4,y+3,7,7,c);R(x+12,y+5,3,3,'#fff0cf');}
  else if(kind==='reverse'){R(x+1,y+4,13,2,c);R(x+1,y+2,3,6,c);R(x+2,y+10,13,2,c);R(x+12,y+8,3,6,c);}
@@ -1790,6 +1792,7 @@ function testBadPower(kind,target='player'){
  let actor=P;
  if(target!=='player'){const k=Number(target);actor={k,d:SIBS[k],bad:freshBad(),powers:freshPowers(),x:P.x+64,y:P.y-6,h:20,vy:0,on:true,ride:null,face:1,anim:0,target:null,observer:false,testSubject:true};sibs.push(actor);}
  if(target!=='4')labAndrew();
+ if(kind==='phase'){const row=ROWS-lvl.ground[Math.floor(actor.x/T)]-4;for(let c=8;c<28;c++)lvl.map[row][c]='=';actor.y=row*T-(actor.h||20);actor.vy=0;actor.on=true;}
  lvl.badPickups=[{kind,x:actor.x,y:actor.y,w:16,h:16,got:false}];collectBadPickups();
  if(kind==='lure')lvl.enemies=[{type:'roach',x:actor.x+72,y:(ROWS-3)*T-12,w:14,h:12,vx:1,vy:0,alive:true,t:0,dead:0}];
  if(kind==='drain')grantPower('boost',actor);
@@ -1952,6 +1955,7 @@ function updatePlayer(dt){
   if(!blocked){P.h=desiredH;P.y=newY;}
   P.duck=P.h<14;
   const dir=(badOn(P,'turbo')?(P.face||1):(keys.right?1:0)-(keys.left?1:0))*(badOn(P,'reverse')?-1:1);
+  if(badOn(P,'phase')&&P.ride){P.ride=null;P.on=false;}
   if(P.ride){P.x+=P.ride.dx;}
   const boost=(P.powers.boost>0?1.5:1)*badMoveScale(P),max=150*boost,acc=(P.on?1400:900)*boost;
   if(dir){P.vx+=dir*acc*dt;P.face=dir;}else{const f=(badOn(P,'ice')?60:P.on?1600:400)*dt;P.vx=Math.abs(P.vx)<=f?0:P.vx-Math.sign(P.vx)*f;}
@@ -1977,9 +1981,9 @@ function updatePlayer(dt){
   const c0=Math.floor(P.x/T),c1=Math.floor((P.x+P.w-0.01)/T);
   if(P.vy>=0){
     const r=Math.floor((P.y+P.h)/T);
-    for(let c=c0;c<=c1;c++){const t=tileAt(c,r);if(t==='#'||(t==='='&&prevB<=r*T+0.5)){P.y=r*T-P.h;P.vy=0;P.on=true;P.ride=null;break;}}
+    for(let c=c0;c<=c1;c++){const t=tileAt(c,r);if(t==='#'||(t==='='&&!badOn(P,'phase')&&prevB<=r*T+0.5)){P.y=r*T-P.h;P.vy=0;P.on=true;P.ride=null;break;}}
     if(!P.on)landOnGhostBridge(P,prevB,P.w);
-    if(!P.on)for(const m of lvl.movers){if(P.x+P.w>m.x&&P.x<m.x+m.w&&prevB<=m.y+1&&P.y+P.h>=m.y){P.y=m.y-P.h;P.vy=0;P.on=true;P.ride=m;break;}}
+    if(!P.on&&!badOn(P,'phase'))for(const m of lvl.movers){if(P.x+P.w>m.x&&P.x<m.x+m.w&&prevB<=m.y+1&&P.y+P.h>=m.y){P.y=m.y-P.h;P.vy=0;P.on=true;P.ride=m;break;}}
   }else{
     const r=Math.floor(P.y/T);for(let c=c0;c<=c1;c++)if(solid(c,r)){P.y=(r+1)*T;P.vy=0;break;}
   }
@@ -2146,10 +2150,11 @@ function updateHelperLeap(s,dt){
  if(f>=1){s.leap=null;s.y=L.toY;s.vy=0;s.on=true;s.jumps=0;}
 }
 function moveSibling(s,dt,tx,moving){
+  if(badOn(s,'phase')){if(s.ride)s.on=false;s.ride=null;s.leap=null;}
   if(s.leap||helperFallingIntoPit(s)){updateHelperLeap(s,dt);return;}
   if(badOn(s,'turbo')||badOn(s,'wind')){tx=s.x+(badOn(s,'wind')?1:s.face||1)*80;moving=true;}
   if(badOn(s,'ice')){s.slideTx=s.slideTx??s.x;s.slideTx+=(tx-s.slideTx)*Math.min(1,dt*2);tx=s.slideTx;}else s.slideTx=null;
-  if(s.d.fly&&!['race','kartroom'].includes(lvl.L.theme)){moveFlyingHelper(s,dt,tx,moving);return;}
+  if(s.d.fly&&!badOn(s,'phase')&&!['race','kartroom'].includes(lvl.L.theme)){moveFlyingHelper(s,dt,tx,moving);return;}
   s.inv=Math.max(0,(s.inv||0)-dt);
   s.h=s.h||20;s.jumps=s.jumps||0;
   const w=10,sp=moving?s.d.speed*(s.powers?.boost>0?1.5:1)*badMoveScale(s)*(s.target?1:0.8):0;
@@ -2191,9 +2196,9 @@ function moveSibling(s,dt,tx,moving){
     const c0=Math.floor(s.x/T),c1=Math.floor((s.x+w-0.01)/T);
     if(s.vy>=0){
       const r=Math.floor((s.y+h)/T);
-      for(let c=c0;c<=c1;c++){const t=tileAt(c,r);if(t==='#'||(t==='='&&prevB<=r*T+0.5)){s.y=r*T-h;s.vy=0;s.on=true;s.ride=null;break;}}
+      for(let c=c0;c<=c1;c++){const t=tileAt(c,r);if(t==='#'||(t==='='&&!badOn(s,'phase')&&prevB<=r*T+0.5)){s.y=r*T-h;s.vy=0;s.on=true;s.ride=null;break;}}
       if(!s.on)landOnGhostBridge(s,prevB,w);
-      if(!s.on)for(const m of lvl.movers){if(s.x+w>m.x&&s.x<m.x+m.w&&prevB<=m.y+1&&s.y+h>=m.y){s.y=m.y-h;s.vy=0;s.on=true;s.ride=m;break;}}
+      if(!s.on&&!badOn(s,'phase'))for(const m of lvl.movers){if(s.x+w>m.x&&s.x<m.x+m.w&&prevB<=m.y+1&&s.y+h>=m.y){s.y=m.y-h;s.vy=0;s.on=true;s.ride=m;break;}}
     }else{
       const r=Math.floor(s.y/T);for(let c=c0;c<=c1;c++)if(solid(c,r)){s.y=(r+1)*T;s.vy=0;break;}
     }

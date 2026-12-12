@@ -431,6 +431,9 @@ These bring the total to **23 bad pickups**. Each penalty belongs only to its co
 | Two additional bad pickups | Effect | Seconds |
 |---|---|---|
 | Power Drain | Active good-power timers run twice as fast. Disabled powers keep their saved time. | 5 |
+| Platform Phase | Fall through thin shelves and moving platforms; solid floors still hold you. Andrew temporarily loses flight too. | 6 |
 | Critter Lure | Nearby awake critters move toward the collector through clear paths. | 6 |
 
-There are now **23 good power-up types and 23 bad pickup types**. Normal rooms have only a few bad pickups (1–3 per level), far fewer than good ones. In the bad lab, Power Drain grants the tester Speed Boost so its faster timer is visible, and Critter Lure spawns a practice critter.
+There are now **23 good power-up types and 24 bad pickup types**. Normal rooms have only a few bad pickups (1–3 per level), far fewer than good ones. In the bad lab, Power Drain grants the tester Speed Boost so its faster timer is visible, and Critter Lure spawns a practice critter.
+
+Platform Phase can be tested on any crew member in the Bad Pickup Lab, which places the tester on a thin platform above a safe floor.
